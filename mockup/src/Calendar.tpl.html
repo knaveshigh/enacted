@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Calendar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+%%FONT%%
+<style>
+%%CSS%%
+.cal-cell{transition:background .12s ease}.cal-cell:hover{background:#F6F5F0!important}.cal-dots{display:none}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #FAFAF7; color: #16181D; font-family: Inter, system-ui, sans-serif; font-size: 15px">
+%%HEADER%%
+
+<main class="pg pt" style="max-width: 1280px; margin: 0 auto; padding: 36px 32px 72px; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 20px">
+<div style="flex: 1 1 360px">
+<h1 class="h1" style="margin: 0 0 8px; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 54px; line-height: 1.04">Calendar</h1>
+<p style="margin: 0; color: #6B7080">When passed laws take effect · {{sourceNote}}</p>
+</div>
+<div class="cal-ctl" style="display: flex; flex-wrap: wrap; gap: 8px">
+<div class="seg" role="group" aria-label="Show" style="display: flex; gap: 2px; padding: 4px; background: #EFEEE9; border-radius: 999px">
+<sc-for list="{{sources}}" as="o" hint-placeholder-count="2">
+<button onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" style="height: 36px; padding: 0 16px; border-radius: 999px; border: 1px solid {{o.border}}; background: {{o.bg}}; color: {{o.fg}}; font-size: 14px; font-weight: 500; white-space: nowrap">{{o.name}}</button>
+</sc-for>
+</div>
+<div class="seg" role="group" aria-label="View" style="display: flex; gap: 2px; padding: 4px; background: #EFEEE9; border-radius: 999px">
+<sc-for list="{{views}}" as="o" hint-placeholder-count="2">
+<button onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" style="height: 36px; padding: 0 16px; border-radius: 999px; border: 1px solid {{o.border}}; background: {{o.bg}}; color: {{o.fg}}; font-size: 14px; font-weight: 500">{{o.name}}</button>
+</sc-for>
+</div>
+</div>
+</div>
+
+<div class="cols" style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+<section aria-label="{{monthName}}" style="flex: 999 1 600px; min-width: 0; background: #FFFFFF; border: 1px solid #E7E6E1; border-radius: 22px; overflow: hidden">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 14px 16px 14px 22px; border-bottom: 1px solid #EFEEE9">
+<h2 class="cal-m" style="margin: 0; flex: 1 1 auto; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 32px">{{monthName}}</h2>
+<div class="cal-sum" style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{sum}}" as="x" hint-placeholder-count="4">
+<span style="display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; background: {{x.tint}}; color: {{x.deep}}; font-size: 12px; font-weight: 600"><span style="width: 6px; height: 6px; border-radius: 50%; background: {{x.hue}}"></span>{{x.n}} {{x.level}}</span>
+</sc-for>
+</div>
+<div style="display: flex; gap: 4px">
+<button onClick="{{prev}}" aria-label="Previous month" aria-disabled="{{prevOff}}" style="width: 40px; height: 40px; border-radius: 999px; border: 1px solid #E7E6E1; background: #FFFFFF; display: grid; place-items: center; opacity: {{prevOp}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16181D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<button onClick="{{next}}" aria-label="Next month" aria-disabled="{{nextOff}}" style="width: 40px; height: 40px; border-radius: 999px; border: 1px solid #E7E6E1; background: #FFFFFF; display: grid; place-items: center; opacity: {{nextOp}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16181D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+</div>
+</div>
+
+<sc-if value="{{isMonth}}" hint-placeholder-val="{{ true }}">
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-bottom: 1px solid #EFEEE9; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7080">
+<sc-for list="{{dows}}" as="w" hint-placeholder-count="7"><span style="padding: 10px 10px 8px">{{w.name}}</span></sc-for>
+</div>
+<div class="cal-grid {{swapCls}}" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr))">
+<sc-for list="{{cells}}" as="c" hint-placeholder-count="35">
+<button class="cal-cell" onClick="{{c.pick}}" aria-label="{{c.aria}}" aria-pressed="{{c.pressed}}" style="min-height: 116px; padding: 8px; border: 0; border-right: 1px solid #EFEEE9; border-bottom: 1px solid #EFEEE9; background: {{c.bg}}; display: flex; flex-direction: column; align-items: stretch; gap: 4px; text-align: left; box-shadow: {{c.ring}}; color: #16181D">
+<span style="display: flex; align-items: center; justify-content: space-between"><span class="{{c.todayCls}}" style="min-width: 26px; height: 26px; padding: 0 4px; box-sizing: border-box; border-radius: 999px; display: grid; place-items: center; font-size: 13px; font-weight: {{c.weight}}; color: {{c.numFg}}; background: {{c.numBg}}">{{c.day}}</span><sc-if value="{{c.hasCount}}" hint-placeholder-val="{{ false }}"><span class="cal-n" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6B7080">{{c.count}}</span></sc-if></span>
+<sc-for list="{{c.chips}}" as="ch" hint-placeholder-count="1">
+<span class="cal-chip" style="display: flex; align-items: flex-start; gap: 5px; padding: 4px 6px; border-radius: 6px; background: {{ch.tint}}; color: {{ch.deep}}; font-size: 11.5px; font-weight: 500; line-height: 1.3; overflow: hidden"><span style="width: 5px; height: 5px; flex: none; margin-top: 5px; border-radius: 50%; background: {{ch.hue}}"></span><span style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{ch.title}}</span></span>
+</sc-for>
+<sc-if value="{{c.hasMore}}" hint-placeholder-val="{{ false }}"><span class="cal-chip" style="padding: 0 6px; font-size: 11.5px; font-weight: 600; color: #3D404A">+{{c.more}} more</span></sc-if>
+<span class="cal-dots" style="gap: 3px; justify-content: center"><sc-for list="{{c.dots}}" as="dt" hint-placeholder-count="2"><span style="width: 6px; height: 6px; border-radius: 50%; background: {{dt.hue}}"></span></sc-for></span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{isList}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{agenda}}" as="g" hint-placeholder-count="3">
+<div style="display: flex; gap: 18px; padding: 16px 22px; border-bottom: 1px solid #EFEEE9">
+<span style="width: 56px; flex: none; display: flex; flex-direction: column; align-items: center"><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: #6B7080">{{g.dow}}</span><span style="font-family: 'Instrument Serif', serif; font-size: 34px; line-height: 1">{{g.day}}</span></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{g.items}}" as="it" hint-placeholder-count="2">
+<a href="Law.dc.html" style="display: flex; flex-direction: column; gap: 3px">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: #6B7080"><span style="display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px; background: {{it.tint}}; color: {{it.deep}}; font-weight: 600"><span style="width: 5px; height: 5px; border-radius: 50%; background: {{it.hue}}"></span>{{it.level}}</span>{{it.place}}</span>
+<span style="font-family: 'Instrument Serif', serif; font-size: 22px; line-height: 1.15">{{it.title}}</span>
+</a>
+</sc-for>
+</span>
+</div>
+</sc-for>
+<sc-if value="{{noAgenda}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 40px 22px; text-align: center; color: #6B7080">Nothing takes effect this month{{emptySuffix}}.</p></sc-if>
+</div>
+</sc-if>
+<div class="cal-legend" style="display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 12px 22px; font-size: 12px; color: #6B7080">
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; box-sizing: border-box; border-radius: 50%; border: 2px solid #16181D"></span>Today</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #5B5BD6"></span>Nation</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #0E9384"></span>State</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #E0A21B"></span>County</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #D6457A"></span>City</span>
+</div>
+</section>
+
+<aside class="rail-r" style="flex: 1 1 320px; max-width: 380px; display: flex; flex-direction: column; gap: 16px">
+<section aria-live="polite" style="padding: 20px; border-radius: 20px; background: #FFFFFF; border: 1px solid #E7E6E1">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7080">{{selDow}}</span>
+<h2 style="margin: 2px 0 14px; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 34px; line-height: 1">{{selLabel}}</h2>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{selItems}}" as="it" hint-placeholder-count="2">
+<a href="Law.dc.html" style="display: flex; flex-direction: column; gap: 6px; padding: 14px; border-radius: 14px; background: {{it.tint}}">
+<span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: {{it.deep}}; font-weight: 600"><span class="ic i-{{it.licon}}" style="width: 14px; height: 14px; opacity: 1"></span>{{it.level}} · {{it.place}}</span>
+<span style="font-family: 'Instrument Serif', serif; font-size: 22px; line-height: 1.15; color: #16181D">{{it.title}}</span>
+<span style="font-size: 13px; line-height: 1.45; color: #3D404A">{{it.summary}}</span>
+</a>
+</sc-for>
+<sc-if value="{{selEmpty}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; color: #6B7080">Nothing takes effect this day. Pick a date with a dot.</p></sc-if>
+</div>
+</section>
+
+<section style="padding: 20px; border-radius: 20px; background: #16181D; color: #FFFFFF; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 26px">Add to your calendar</h2>
+<p style="margin: 0; font-size: 13.5px; line-height: 1.5; color: #C9CAD1">The file is made on this device from your follows: {{icsCount}} upcoming dates. Download again after you follow more.</p>
+<button onClick="{{download}}" style="height: 46px; border: 0; border-radius: 999px; background: #F5B83D; color: #16181D; font-size: 14px; font-weight: 600">Download .ics file</button>
+<div style="border-top: 1px solid #2E3039">
+<button onClick="{{tgFeeds}}" aria-expanded="{{feedsExp}}" style="width: 100%; min-height: 48px; padding: 0; border: 0; background: none; display: flex; align-items: center; justify-content: space-between; color: #FFFFFF; font-size: 14px; font-weight: 600; text-align: left">Subscribe to a public feed<svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#C9CAD1" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="transform: rotate({{feedsRot}})"><path d="M6 9l6 6 6-6"></path></svg></button>
+<sc-if value="{{feedsOpen}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0 0 10px; font-size: 12.5px; line-height: 1.5; color: #C9CAD1">Each place has one public feed, the same for everyone, so subscribing says nothing about what else you follow.</p>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{feeds}}" as="f" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 12px; border-radius: 12px; background: #23252D">
+<span style="flex: 1; min-width: 0"><span style="display: block; font-size: 13.5px; font-weight: 600">{{f.name}}</span><span style="display: block; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9A9CA5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{f.path}}</span></span>
+<button onClick="{{f.copy}}" aria-label="Copy feed link for {{f.name}}" style="height: 34px; padding: 0 12px; border: 0; border-radius: 999px; background: #FFFFFF; color: #16181D; font-size: 12.5px; font-weight: 600">Copy</button>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</section>
+</aside>
+</div>
+</main>
+%%FOOTER%%
+%%NOTE%%
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { data: this.loadStore(), m: 1, src: 'mine', view: 'month', sel: '2026-12-01', feeds: false, note: null };
+  }
+%%STORE%%
+%%HELP%%
+  renderVals() {
+    const LAWS = %%LAWS%%;
+    const MONTHS = [[2026, 11], [2026, 12], [2027, 1], [2027, 2], [2027, 3], [2027, 4]];
+    const MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const TODAY = '2026-11-28';
+    const s = this.state;
+    const d = s.data;
+    const pad = (n) => (n < 10 ? '0' : '') + n;
+    const mine = (l) => d.follows.some((f) => this.matches(f, l)) && !d.hidden.includes(l.key) && !d.muted.includes(l.topic);
+    const pool = LAWS.filter((l) => l.eff && (s.src === 'all' || mine(l)));
+    const [yr, mo] = MONTHS[s.m];
+    const pre = yr + '-' + pad(mo) + '-';
+    const inMonth = pool.filter((l) => l.eff.startsWith(pre));
+    const onDay = (iso) => inMonth.filter((l) => l.eff === iso).map((l) => this.decoLaw(l));
+    const first = new Date(Date.UTC(yr, mo - 1, 1)).getUTCDay();
+    const dim = new Date(Date.UTC(yr, mo, 0)).getUTCDate();
+    const prevDim = new Date(Date.UTC(yr, mo - 1, 0)).getUTCDate();
+    const total = Math.ceil((first + dim) / 7) * 7;
+    const cells = [];
+    for (let i = 0; i < total; i++) {
+      const dn = i - first + 1;
+      const inside = dn >= 1 && dn <= dim;
+      const iso = inside ? pre + pad(dn) : null;
+      const items = iso ? onDay(iso) : [];
+      const isToday = iso === TODAY;
+      const isSel = iso && iso === s.sel;
+      cells.push({
+        day: inside ? dn : (dn < 1 ? prevDim + dn : dn - dim),
+        bg: inside ? (isSel ? '#F3F1EA' : '#FFFFFF') : '#FAFAF7',
+        ring: isSel ? 'inset 0 0 0 2px #16181D' : 'none',
+        numFg: inside ? (isToday ? '#FFFFFF' : '#16181D') : '#B4B6BD',
+        numBg: isToday ? '#16181D' : 'transparent',
+        weight: items.length || isToday ? '600' : '400',
+        hasCount: items.length > 2, count: items.length,
+        chips: items.slice(0, 2).map((x) => ({ title: x.title, tint: x.tint, deep: x.deep, hue: x.hue })),
+        hasMore: items.length > 2, more: items.length - 2,
+        dots: items.slice(0, 3).map((x) => ({ hue: x.hue })),
+        pressed: isSel ? 'true' : 'false',
+        todayCls: isToday ? 'today' : '',
+        aria: inside ? MN[mo - 1] + ' ' + dn + (items.length ? ', ' + items.length + (items.length === 1 ? ' law takes effect' : ' laws take effect') : '') : 'Outside this month',
+        pick: () => { if (inside) this.setState({ sel: iso }); }
+      });
+    }
+    const days = [...new Set(inMonth.map((l) => l.eff))].sort();
+    const agenda = days.map((iso) => { const dt = new Date(iso + 'T12:00:00Z'); return { dow: DOW[dt.getUTCDay()].toUpperCase(), day: Number(iso.slice(8, 10)), items: onDay(iso) }; });
+    const LV = { Nation: ['#5B5BD6', '#EEEEFB', '#3E3EA8'], State: ['#0E9384', '#E3F4F2', '#0A6B60'], County: ['#E0A21B', '#FCF1D6', '#7A5306'], City: ['#D6457A', '#FBE8EF', '#A02A58'] };
+    const sum = Object.keys(LV).map((lv) => ({ level: lv, n: inMonth.filter((l) => l.level === lv).length, hue: LV[lv][0], tint: LV[lv][1], deep: LV[lv][2] })).filter((x) => x.n > 0);
+    const selIn = s.sel && s.sel.startsWith(pre);
+    const selItems = selIn ? onDay(s.sel) : [];
+    const selDt = selIn ? new Date(s.sel + 'T12:00:00Z') : null;
+    const go = (k) => { const nm = Math.max(0, Math.min(MONTHS.length - 1, k)); const [y2, m2] = MONTHS[nm]; const p2 = y2 + '-' + pad(m2) + '-'; const firstHit = pool.filter((l) => l.eff.startsWith(p2)).map((l) => l.eff).sort()[0]; this.setState({ m: nm, sel: firstHit || p2 + '01' }); };
+    const on = (v) => ({ pressed: v ? 'true' : 'false', border: v ? '#E7E6E1' : 'transparent', bg: v ? '#FFFFFF' : 'transparent', fg: v ? '#16181D' : '#6B7080' });
+    const upcoming = LAWS.filter((l) => l.eff && l.eff > TODAY && mine(l)).length;
+    const FEEDS = [['DeKalb County', '/cal/us/ga/dekalb-county.ics'], ['Decatur', '/cal/us/ga/decatur.ics'], ['Georgia', '/cal/us/ga.ics'], ['Congress', '/cal/us.ics']];
+    return {
+      followCount: d.follows.length,
+      sourceNote: s.src === 'mine' ? 'from what you follow' : 'everywhere we track',
+      sources: [['mine', 'Your follows'], ['all', 'Everywhere']].map(([k, name]) => ({ name, ...on(s.src === k), pick: () => this.setState({ src: k }) })),
+      views: [['month', 'Month'], ['list', 'List']].map(([k, name]) => ({ name, ...on(s.view === k), pick: () => this.setState({ view: k }) })),
+      monthName: MN[mo - 1] + ' ' + yr,
+      swapCls: (s.m + (s.src === 'all' ? 1 : 0)) % 2 ? 'swapA' : 'swapB',
+      sum,
+      prev: () => go(s.m - 1), next: () => go(s.m + 1),
+      prevOff: s.m === 0 ? 'true' : 'false', nextOff: s.m === MONTHS.length - 1 ? 'true' : 'false',
+      prevOp: s.m === 0 ? '0.4' : '1', nextOp: s.m === MONTHS.length - 1 ? '0.4' : '1',
+      isMonth: s.view === 'month', isList: s.view === 'list',
+      dows: DOW.map((name) => ({ name })),
+      cells,
+      agenda,
+      noAgenda: agenda.length === 0,
+      emptySuffix: s.src === 'mine' ? ' in your follows' : '',
+      selDow: selDt ? DOW[selDt.getUTCDay()] : MN[mo - 1],
+      selLabel: selDt ? MN[mo - 1] + ' ' + Number(s.sel.slice(8, 10)) : 'Pick a date',
+      selItems: selItems.map((x) => ({ ...x })),
+      selEmpty: selItems.length === 0,
+      icsCount: upcoming,
+      download: () => this.note('Saved enacted-dates.ics with ' + upcoming + ' dates'),
+      feedsOpen: s.feeds, feedsExp: s.feeds ? 'true' : 'false', feedsRot: s.feeds ? '180deg' : '0deg', tgFeeds: () => this.setState({ feeds: !this.state.feeds }),
+      feeds: FEEDS.map(([name, path]) => ({ name, path, copy: () => this.note('Copied the ' + name + ' feed link') })),
+      hasNote: !!s.note,
+      noteText: s.note || ''
+    };
+  }
+}
+</script>
+</body>
+</html>

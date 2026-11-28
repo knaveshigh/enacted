@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your feed on a phone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAFAF7}
+a{color:#16181D;text-decoration:none}a:hover{color:#3E3EA8}
+button,input,select{font-family:inherit}button{cursor:pointer}
+.ic{display:inline-block;flex:none;width:18px;height:18px;background:currentColor;border-radius:50%;opacity:.35;-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
+.ph{background:#E9E7E0 center/cover no-repeat}
+.i-nation{-webkit-mask-image:url(/_blob/2586dbaa99849e18b613fe9e1dca84d7);mask-image:url(/_blob/2586dbaa99849e18b613fe9e1dca84d7);opacity:1;border-radius:0}
+.i-state{-webkit-mask-image:url(/_blob/ffec0df604d3348df2cd90dca4f840f5);mask-image:url(/_blob/ffec0df604d3348df2cd90dca4f840f5);opacity:1;border-radius:0}
+.i-county{-webkit-mask-image:url(/_blob/c0c85c2f1c8fc3a28babcb61ed734ccb);mask-image:url(/_blob/c0c85c2f1c8fc3a28babcb61ed734ccb);opacity:1;border-radius:0}
+.i-city{-webkit-mask-image:url(/_blob/47161e2860fbf29b2529512002fb2687);mask-image:url(/_blob/47161e2860fbf29b2529512002fb2687);opacity:1;border-radius:0}
+.i-housing{-webkit-mask-image:url(/_blob/dacd8d3f15153064870df9871c0e8edc);mask-image:url(/_blob/dacd8d3f15153064870df9871c0e8edc);opacity:1;border-radius:0}
+.i-taxes{-webkit-mask-image:url(/_blob/62e5096de7f068d41e43e926189c68e8);mask-image:url(/_blob/62e5096de7f068d41e43e926189c68e8);opacity:1;border-radius:0}
+.i-transportation{-webkit-mask-image:url(/_blob/add148a61a719c50db4666a1bf29b4c5);mask-image:url(/_blob/add148a61a719c50db4666a1bf29b4c5);opacity:1;border-radius:0}
+.i-environment{-webkit-mask-image:url(/_blob/bcda42ce25e8d8b9f9b33862f1d1c564);mask-image:url(/_blob/bcda42ce25e8d8b9f9b33862f1d1c564);opacity:1;border-radius:0}
+.i-labor{-webkit-mask-image:url(/_blob/f2dc9c27dd0a80e6607f9bcf00241a06);mask-image:url(/_blob/f2dc9c27dd0a80e6607f9bcf00241a06);opacity:1;border-radius:0}
+.i-health{-webkit-mask-image:url(/_blob/47f3aa5cf27b2c1b0c26ebe43722a4ad);mask-image:url(/_blob/47f3aa5cf27b2c1b0c26ebe43722a4ad);opacity:1;border-radius:0}
+.i-infrastructure{-webkit-mask-image:url(/_blob/4b10115c7a2de19616959a343d85967d);mask-image:url(/_blob/4b10115c7a2de19616959a343d85967d);opacity:1;border-radius:0}
+.i-veterans{-webkit-mask-image:url(/_blob/e889a65bf98b67f6a875d951d1e6c152);mask-image:url(/_blob/e889a65bf98b67f6a875d951d1e6c152);opacity:1;border-radius:0}
+.i-business{-webkit-mask-image:url(/_blob/34d131e69746aec5fb4c3e460d0739a8);mask-image:url(/_blob/34d131e69746aec5fb4c3e460d0739a8);opacity:1;border-radius:0}
+.i-safety{-webkit-mask-image:url(/_blob/444c66817631addb739704ac45fee246);mask-image:url(/_blob/444c66817631addb739704ac45fee246);opacity:1;border-radius:0}
+.i-education{-webkit-mask-image:url(/_blob/fd91bbdd796445fadfb5426ac68efd4f);mask-image:url(/_blob/fd91bbdd796445fadfb5426ac68efd4f);opacity:1;border-radius:0}
+.i-renters{-webkit-mask-image:url(/_blob/6826da3a9a3e9f47223f141078ede89e);mask-image:url(/_blob/6826da3a9a3e9f47223f141078ede89e);opacity:1;border-radius:0}
+.i-builders{-webkit-mask-image:url(/_blob/a8ddae3603a4fac15a50c3466bfa794b);mask-image:url(/_blob/a8ddae3603a4fac15a50c3466bfa794b);opacity:1;border-radius:0}
+.ph-georgia{background-image:url(/_blob/c5a93d64e66410b420d2896a3d8f5536)}
+.ph-rural{background-image:url(/_blob/a19c2de483b7dc3d1af8a8cd909583a0)}
+.ph-cottage{background-image:url(/_blob/1c601aa2527056fed4510db6b16663e4)}
+.ph-street{background-image:url(/_blob/b1b269b42fa27757657a6db71c9641ac)}
+.ph-meeting{background-image:url(/_blob/3fe7ce06828c921f026d203d7b61392b)}
+.i-law{-webkit-mask-image:url(/_blob/e5ba866fa1307ed3e2a2740e5b9f2e5e);mask-image:url(/_blob/e5ba866fa1307ed3e2a2740e5b9f2e5e);opacity:1;border-radius:0}
+.i-hide{-webkit-mask-image:url(/_blob/c84f404382c28dde2f633b4eb2209887);mask-image:url(/_blob/c84f404382c28dde2f633b4eb2209887);opacity:1;border-radius:0}
+.chev{transition:transform .2s ease}.tile{transition:transform .15s ease}.tile:hover{transform:translateY(-2px)}
+.frail{display:flex;flex-wrap:wrap;gap:8px}.mi:hover{background:#F3F1EA}
+/* Motion: small, purposeful, and off when the reader asks for reduced motion. */
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pageIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes dotIn{0%{opacity:0;transform:translateY(-7px) scale(.4)}70%{transform:translateY(1px) scale(1.15)}100%{opacity:1;transform:none}}
+@keyframes dotHop{0%,100%{transform:none}40%{transform:translateY(-5px)}}
+@keyframes popA{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes popB{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes toastIn{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+@keyframes accIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+@keyframes menuIn{from{opacity:0;transform:translateY(-4px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+@keyframes mark{to{background-size:100% 100%}}
+@keyframes develop{from{filter:saturate(.15) brightness(1.08);transform:scale(1.035)}to{filter:none;transform:none}}
+@keyframes drawA{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes drawB{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes chipA{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes chipB{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(22,24,29,.35)}100%{box-shadow:0 0 0 9px rgba(22,24,29,0)}}
+main{animation:pageIn .45s cubic-bezier(.2,.7,.2,1) backwards}
+.dots>span{animation:dotIn .5s cubic-bezier(.3,1.4,.5,1) both}.dots>span:nth-child(2){animation-delay:.07s}.dots>span:nth-child(3){animation-delay:.14s}.dots>span:nth-child(4){animation-delay:.21s}
+a:hover>.dots>span,a:focus-visible>.dots>span{animation:dotHop .5s ease both}a:hover>.dots>span:nth-child(2){animation-delay:.06s}a:hover>.dots>span:nth-child(3){animation-delay:.12s}a:hover>.dots>span:nth-child(4){animation-delay:.18s}
+.fc{display:inline-block;animation:popA .45s cubic-bezier(.3,1.6,.5,1)}.fc1,.fc3,.fc5,.fc7,.fc9,.fc11,.fc13,.fc15,.fc17,.fc19,.fc21,.fc23,.fc25,.fc27,.fc29,.fc31,.fc33,.fc35,.fc37,.fc39,.fc41,.fc43,.fc45,.fc47,.fc49,.fc51,.fc53,.fc55,.fc57,.fc59,.fc61,.fc63,.fc65,.fc67,.fc69,.fc71,.fc73,.fc75,.fc77,.fc79{animation-name:popB}
+button{transition:background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .12s ease,opacity .18s ease}button:active{transform:scale(.97)}
+.lcard,.card,.tcard,.tile{animation:rise .5s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(min(var(--i,0),8) * 45ms)}
+.lcard,.card{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}.lcard:hover,.card:hover{transform:translateY(-2px);box-shadow:0 12px 28px -16px rgba(22,24,29,.35);border-color:#D8D6CE!important}
+.lc-ph,.card .ph{transition:transform .6s cubic-bezier(.2,.7,.2,1)}.lcard:hover .lc-ph,.card:hover .ph{transform:scale(1.04)}
+.feat-ph{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}.feat:hover .feat-ph{transform:scale(1.04)}
+.hero-ph{animation:develop 1.2s cubic-bezier(.2,.7,.2,1) both}
+.toast{animation:toastIn .35s cubic-bezier(.2,.9,.3,1.25) both}
+[aria-expanded="true"]+*{animation:accIn .28s cubic-bezier(.2,.7,.2,1) both}
+.chev{transition:transform .28s cubic-bezier(.3,1.5,.5,1)}
+[role="menu"]{transform-origin:top right;animation:menuIn .18s ease-out both}
+.sheet{animation:sheetUp .34s cubic-bezier(.2,.9,.3,1) both}.scrim{animation:fadeIn .25s ease both}.fsheet{animation:menuIn .22s ease-out both}
+.bar{transition:width .55s cubic-bezier(.2,.8,.2,1)}.tc-bar>span,.grow{transform-origin:left center;animation:grow .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(min(var(--i,0),8) * 45ms + .15s)}
+.mp{transition:fill .45s ease,opacity .12s ease}
+.sel-line{stroke-dasharray:1;stroke-dashoffset:0}.drawA{animation:drawA .7s cubic-bezier(.3,.7,.2,1) both}.drawB{animation:drawB .7s cubic-bezier(.3,.7,.2,1) both}
+.swapA .cal-chip{animation:chipA .35s ease both}.swapB .cal-chip{animation:chipB .35s ease both}.cal-cell{transition:background-color .15s ease,box-shadow .2s ease}.today{animation:ring 1.4s .6s ease-out 2}
+mark.hl{background:linear-gradient(#FCE7A8,#FCE7A8) no-repeat 0 0/0% 100%;animation:mark .6s .3s cubic-bezier(.2,.8,.2,1) forwards}
+.knob{transition:transform .22s cubic-bezier(.3,1.5,.5,1)}.track{transition:background-color .2s ease}
+.lp{position:relative;overflow:hidden}.lp::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#F5B83D;transform:scaleX(0);transform-origin:left}.lp:active::after{transform:scaleX(1);transition:transform .45s linear}
+.obar{transition:background-color .35s ease}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.frail{flex-wrap:nowrap;overflow-x:auto;padding:0 16px;scrollbar-width:none}.frail::-webkit-scrollbar{display:none}.frail>*{flex:none}
+.lp{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;transition:transform .15s ease}.lp:active{transform:scale(.98)}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; display: flex; flex-direction: column; background: #FAFAF7; color: #16181D; font-family: Inter, system-ui, sans-serif; font-size: 14px">
+
+<header style="flex: none; display: flex; align-items: center; gap: 8px; padding: 8px 8px 0 16px">
+<a href="Main.dc.html" aria-label="Enacted home" style="display: flex; align-items: center; gap: 6px">
+<span style="font-family: 'Instrument Serif', serif; font-size: 26px; line-height: 1">Enacted</span>
+<span aria-hidden="true" style="display: flex; gap: 2px"><span style="width: 5px; height: 5px; border-radius: 50%; background: #5B5BD6"></span><span style="width: 5px; height: 5px; border-radius: 50%; background: #0E9384"></span><span style="width: 5px; height: 5px; border-radius: 50%; background: #E0A21B"></span><span style="width: 5px; height: 5px; border-radius: 50%; background: #D6457A"></span></span>
+</a>
+<span style="flex: 1"></span>
+<button aria-label="Search" style="width: 44px; height: 44px; border: 0; border-radius: 999px; background: transparent; display: grid; place-items: center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#16181D" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></button>
+</header>
+
+<div style="flex: 1; min-height: 0; overflow-y: auto; padding-bottom: 72px">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; padding: 2px 16px 10px">
+<div>
+<h1 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 30px; line-height: 1.05">{{heading}}</h1>
+<span style="display: inline-flex; align-items: center; gap: 5px; margin-top: 4px; font-size: 11.5px; color: #6B7080"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#6B7080" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>{{subline}}</span>
+</div>
+<a href="MobileFollowing.dc.html" style="flex: none; font-size: 12.5px; font-weight: 600; color: #3E3EA8; padding: 10px 0">Manage</a>
+</div>
+
+<sc-if value="{{hasFollows}}" hint-placeholder-val="{{ true }}">
+<div class="frail" role="group" aria-label="Show laws from" style="padding-bottom: 10px">
+<button onClick="{{openFilters}}" style="display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border: 0; border-radius: 999px; background: #EFEEE9; color: #16181D; font-size: 12.5px; font-weight: 600"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16181D" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"></path></svg>Filters<sc-if value="{{hasFilterCount}}" hint-placeholder-val="{{ false }}"><span style="min-width: 18px; height: 18px; border-radius: 999px; background: #F5B83D; color: #16181D; font-size: 11px; display: grid; place-items: center">{{filterCount}}</span></sc-if></button>
+<button onClick="{{showAll}}" aria-pressed="{{allPressed}}" style="height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid {{allBorder}}; background: {{allBg}}; color: {{allFg}}; font-size: 12.5px; font-weight: 600">All {{allCount}}</button>
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="5">
+<button onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px 0 10px; border-radius: 999px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; font-size: 12.5px; font-weight: 600"><span class="ic i-{{c.icon}}" style="width: 13px; height: 13px"></span>{{c.label}}</button>
+</sc-for>
+</div>
+
+<sc-if value="{{hasRail}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 2px 16px 8px">
+<h2 style="margin: 0; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7080">Taking effect soon</h2>
+<a href="#calendar" style="font-size: 12px; font-weight: 600; color: #3E3EA8">Calendar</a>
+</div>
+<div class="frail" style="padding-bottom: 12px">
+<sc-for list="{{rail}}" as="r" hint-placeholder-count="4">
+<a href="Law.dc.html" style="width: 148px; height: 100px; box-sizing: border-box; padding: 10px 12px; border-radius: 16px; background: {{r.solid}}; color: {{r.ink}}; display: flex; flex-direction: column; justify-content: space-between">
+<span style="display: flex; justify-content: space-between; align-items: center"><span style="font-family: 'JetBrains Mono', monospace; font-size: 17px; font-weight: 500">{{r.date}}</span><span class="ic i-{{r.icon}}" style="width: 17px; height: 17px"></span></span>
+<span style="font-size: 12.5px; font-weight: 500; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{r.title}}</span>
+</a>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{showTip}}" hint-placeholder-val="{{ true }}">
+<div style="margin: 0 16px 8px; padding: 6px 6px 6px 12px; border-radius: 12px; background: #EEEEFB; display: flex; align-items: center; gap: 8px; font-size: 12px; color: #3E3EA8">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3E3EA8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v6"></path><path d="M13 9a2 2 0 0 1 4 0v3M17 11a2 2 0 0 1 4 0v4a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-2.7L5 15a2 2 0 0 1 3-2.6L9 14"></path></svg>
+<span style="flex: 1">Press and hold a law to unfollow, mute or hide</span>
+<button onClick="{{hideTip}}" aria-label="Dismiss tip" style="width: 32px; height: 32px; border: 0; border-radius: 999px; background: transparent; display: grid; place-items: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#3E3EA8" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+</sc-if>
+
+<section aria-label="Laws" style="display: flex; flex-direction: column; gap: 8px; padding: 0 16px 12px">
+<sc-for list="{{laws}}" as="law" hint-placeholder-count="4">
+<a href="Law.dc.html" class="lp" onPointerDown="{{law.down}}" onPointerUp="{{law.cancel}}" onPointerLeave="{{law.cancel}}" onPointerCancel="{{law.cancel}}" onClick="{{law.click}}" onContextMenu="{{law.menu}}" style="display: flex; gap: 12px; padding: 12px 12px 12px 14px; background: #FFFFFF; border: 1px solid #E7E6E1; border-radius: 16px">
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px">
+<span style="display: flex; align-items: center; gap: 5px; font-size: 11px; color: #6B7080; white-space: nowrap; overflow: hidden"><span class="ic i-{{law.whyIcon}}" style="width: 11px; height: 11px"></span><span style="overflow: hidden; text-overflow: ellipsis">From {{law.why}}</span></span>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: #6B7080">
+<span style="flex: none; display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 999px; background: {{law.tint}}; color: {{law.deep}}; font-weight: 600"><span style="width: 5px; height: 5px; border-radius: 50%; background: {{law.hue}}"></span>{{law.level}}</span>
+<span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{law.place}}</span>
+</span>
+<span style="font-family: 'Instrument Serif', serif; font-size: 20px; line-height: 1.12">{{law.title}}</span>
+<span style="display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: #6B7080">
+<span style="padding: 2px 8px; border-radius: 999px; background: {{law.statusBg}}; color: {{law.statusFg}}; border: 1px solid {{law.statusBorder}}; font-weight: 500">{{law.status}}</span>
+<span style="display: inline-flex; align-items: center; gap: 4px"><span class="ic i-{{law.icon}}" style="width: 13px; height: 13px"></span>{{law.topic}}</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px">{{law.passedShort}}</span>
+</span>
+</span>
+<sc-if value="{{law.hasPhoto}}" hint-placeholder-val="{{ false }}">
+<span class="ph ph-{{law.photo}}" role="img" aria-label="{{law.photoAlt}}" style="flex: none; width: 72px; height: 72px; border-radius: 12px; align-self: center"></span>
+</sc-if>
+</a>
+</sc-for>
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 28px 16px; border: 1px dashed #C9C7BF; border-radius: 16px; text-align: center; color: #6B7080">Nothing matches these filters.</div>
+</sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{noFollows}}" hint-placeholder-val="{{ false }}">
+<section style="margin: 8px 16px; padding: 24px 18px; border-radius: 20px; background: #FFFFFF; border: 1px solid #E7E6E1; text-align: center">
+<h2 style="margin: 0 0 6px; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 28px">Your feed is empty</h2>
+<p style="margin: 0 0 16px; font-size: 13.5px; line-height: 1.5; color: #3D404A">Follow a place, topic or law. Your choices stay on this phone.</p>
+<a href="MobileOnboard.dc.html" style="display: grid; place-items: center; height: 48px; border-radius: 999px; background: #16181D; color: #FFFFFF; font-size: 14px; font-weight: 600">Set up your feed</a>
+</section>
+</sc-if>
+</div>
+
+<nav aria-label="Main" style="position: absolute; left: 0; right: 0; bottom: 0; height: 58px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #FFFFFF; border-top: 1px solid #E7E6E1; font-size: 10.5px; font-weight: 500">
+<a href="Mobile.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #16181D"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16181D" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"></path></svg>Your feed</a>
+<a href="Place.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #6B7080"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B7080" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"></path><path d="M9 3v15M15 6v15"></path></svg>Explore</a>
+<a href="#calendar" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #6B7080"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B7080" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16M9 3v4M15 3v4"></path></svg>Calendar</a>
+<a href="MobileFollowing.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #6B7080"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B7080" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"></path></svg>Following {{followCount}}</a>
+</nav>
+
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+<div class="toast" role="status" style="position: absolute; left: 12px; right: 12px; bottom: 70px; z-index: 30; display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 16px; border-radius: 999px; background: #16181D; color: #FFFFFF; font-size: 13px; box-shadow: 0 8px 24px rgba(22, 24, 29, 0.25)">
+<span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{toastText}}</span>
+<button onClick="{{undo}}" style="height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: #F5B83D; color: #16181D; font-size: 13px; font-weight: 600">Undo</button>
+</div>
+</sc-if>
+
+<sc-if value="{{hasSheet}}" hint-placeholder-val="{{ false }}">
+<button class="scrim" onClick="{{closeSheet}}" aria-label="Close quick actions" style="position: absolute; inset: 0; z-index: 40; border: 0; background: rgba(22, 24, 29, 0.42)"></button>
+<div class="sheet" role="dialog" aria-label="Quick actions" style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 41; padding: 8px 16px 20px; border-radius: 22px 22px 0 0; background: #FFFFFF; display: flex; flex-direction: column; gap: 10px">
+<span aria-hidden="true" style="align-self: center; width: 36px; height: 4px; border-radius: 2px; background: #D8D6CE"></span>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #6B7080"><span style="display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; background: {{sheet.tint}}; color: {{sheet.deep}}; font-weight: 600"><span style="width: 5px; height: 5px; border-radius: 50%; background: {{sheet.hue}}"></span>{{sheet.level}}</span>{{sheet.place}}</span>
+<span style="font-family: 'Instrument Serif', serif; font-size: 23px; line-height: 1.1">{{sheet.title}}</span>
+<p style="margin: 0; font-size: 13px; line-height: 1.45; color: #3D404A">{{sheet.summary}}</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<button onClick="{{sheet.followLaw}}" style="height: 64px; border: 0; border-radius: 14px; background: {{sheet.solid}}; color: {{sheet.ink}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; font-size: 11.5px; font-weight: 600"><span class="ic i-law" style="width: 17px; height: 17px"></span>{{sheet.followLabel}}</button>
+<button style="height: 64px; border: 0; border-radius: 14px; background: #F3F1EA; color: #16181D; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; font-size: 11.5px; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16181D" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16M9 3v4M15 3v4"></path></svg>Calendar</button>
+<button style="height: 64px; border: 0; border-radius: 14px; background: #F3F1EA; color: #16181D; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; font-size: 11.5px; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16181D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"></path><path d="M5 13v6h14v-6"></path></svg>Share</button>
+</div>
+<div style="border-top: 1px solid #EFEEE9; padding-top: 4px; display: flex; flex-direction: column">
+<sc-for list="{{sheet.items}}" as="m" hint-placeholder-count="3">
+<button onClick="{{m.act}}" style="display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 4px; border: 0; background: none; text-align: left; font-size: 14px; font-weight: 500; color: {{m.color}}"><span class="ic i-{{m.icon}}" style="width: 16px; height: 16px"></span><span style="flex: 1">{{m.label}}</span><span style="font-size: 11.5px; color: #6B7080">{{m.hint}}</span></button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{filtersOpen}}" hint-placeholder-val="{{ false }}">
+<button class="scrim" onClick="{{closeFilters}}" aria-label="Close filters" style="position: absolute; inset: 0; z-index: 40; border: 0; background: rgba(22, 24, 29, 0.42)"></button>
+<div class="sheet" role="dialog" aria-label="Filters" style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 41; padding: 8px 16px 18px; border-radius: 22px 22px 0 0; background: #FFFFFF; display: flex; flex-direction: column">
+<span aria-hidden="true" style="align-self: center; width: 36px; height: 4px; border-radius: 2px; background: #D8D6CE"></span>
+<div style="display: flex; justify-content: space-between; align-items: center; height: 44px">
+<span style="font-family: 'Instrument Serif', serif; font-size: 24px">Filter your feed</span>
+<button onClick="{{resetFilters}}" style="height: 36px; padding: 0 4px; border: 0; background: none; font-size: 13px; font-weight: 600; color: #3E3EA8">Reset</button>
+</div>
+<div style="border-top: 1px solid #EFEEE9">
+<button onClick="{{tgFTopic}}" aria-expanded="{{fTopicExp}}" style="width: 100%; height: 46px; padding: 0; border: 0; background: none; display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 600; color: #16181D">Topic<span style="display: flex; align-items: center; gap: 8px; font-weight: 500; color: #6B7080">{{topicSummary}}<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B7080" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="transform: rotate({{fTopicRot}})"><path d="M6 9l6 6 6-6"></path></svg></span></button>
+<sc-if value="{{fTopicOpen}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 12px">
+<sc-for list="{{topics}}" as="t" hint-placeholder-count="8">
+<button onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" style="display: inline-flex; align-items: center; gap: 5px; height: 34px; padding: 0 11px 0 9px; border-radius: 999px; border: 1px solid {{t.border}}; background: {{t.bg}}; color: {{t.fg}}; font-size: 12.5px; font-weight: 500"><span class="ic i-{{t.icon}}" style="width: 13px; height: 13px"></span>{{t.name}}</button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+<div style="border-top: 1px solid #EFEEE9">
+<button onClick="{{tgFStatus}}" aria-expanded="{{fStatusExp}}" style="width: 100%; height: 46px; padding: 0; border: 0; background: none; display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 600; color: #16181D">Status<span style="display: flex; align-items: center; gap: 8px; font-weight: 500; color: #6B7080">{{statusName}}<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B7080" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="transform: rotate({{fStatusRot}})"><path d="M6 9l6 6 6-6"></path></svg></span></button>
+<sc-if value="{{fStatusOpen}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 6px; padding-bottom: 12px">
+<sc-for list="{{statuses}}" as="st" hint-placeholder-count="3">
+<button onClick="{{st.pick}}" aria-pressed="{{st.pressed}}" style="height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid {{st.border}}; background: {{st.bg}}; color: {{st.fg}}; font-size: 12.5px; font-weight: 500">{{st.name}}</button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+<div style="border-top: 1px solid #EFEEE9">
+<button onClick="{{tgFLevel}}" aria-expanded="{{fLevelExp}}" style="width: 100%; height: 46px; padding: 0; border: 0; background: none; display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 600; color: #16181D">Level<span style="display: flex; align-items: center; gap: 8px; font-weight: 500; color: #6B7080">{{levelName}}<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B7080" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="transform: rotate({{fLevelRot}})"><path d="M6 9l6 6 6-6"></path></svg></span></button>
+<sc-if value="{{fLevelOpen}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 12px">
+<sc-for list="{{levels}}" as="lv" hint-placeholder-count="5">
+<button onClick="{{lv.pick}}" aria-pressed="{{lv.pressed}}" style="display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 11px; border-radius: 999px; border: 1px solid {{lv.border}}; background: {{lv.bg}}; color: #16181D; font-size: 12.5px; font-weight: 500"><span style="width: 7px; height: 7px; border-radius: 50%; background: {{lv.hue}}"></span>{{lv.name}}<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; opacity: 0.7">{{lv.count}}</span></button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+<button onClick="{{closeFilters}}" style="margin-top: 14px; height: 48px; border: 0; border-radius: 999px; background: #16181D; color: #FFFFFF; font-size: 14px; font-weight: 600">{{showLabel}}</button>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"demo":{"editor":"enum","options":["feed","hold","filters"],"default":"feed"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const demo = props.demo || 'feed';
+    this.state = { data: this.loadStore(), focus: null, level: 'All', topics: demo === 'filters' ? { Housing: true } : {}, status: 'any', tip: demo === 'feed', sheet: demo === 'hold' ? 'dk-str' : null, filters: demo === 'filters', fTopic: true, fStatus: demo === 'filters', fLevel: false, toast: null };
+  }
+  seed() {
+    return { follows: [
+      { id: 'p-dekalb', kind: 'place', pk: 'dekalb', name: 'DeKalb County', level: 'County', scope: 'applies', alerts: 'passed', topics: [] },
+      { id: 'p-decatur', kind: 'place', pk: 'decatur', name: 'Decatur', level: 'City', scope: 'only', alerts: 'effect', topics: [] },
+      { id: 't-housing-ga', kind: 'topic', topic: 'Housing', area: 'ga', areaName: 'Georgia', alerts: 'feed' },
+      { id: 't-labor-us', kind: 'topic', topic: 'Labor', area: 'us', areaName: 'anywhere', alerts: 'feed' },
+      { id: 'l-ck-debt', kind: 'law', key: 'ck-debt', name: 'Medical debt relief program', level: 'County', alerts: 'changes' }
+    ], muted: [], hidden: [] };
+  }
+  loadStore() {
+    try { const s = JSON.parse(window.localStorage.getItem('enacted.v1') || 'null'); if (s && Array.isArray(s.follows)) return { follows: s.follows, muted: s.muted || [], hidden: s.hidden || [] }; } catch (e) {}
+    return this.seed();
+  }
+  saveStore(d) { try { window.localStorage.setItem('enacted.v1', JSON.stringify(d)); } catch (e) {} }
+  matches(f, l) {
+    const ANC = { us: [], ga: ['us'], tx: ['us'], il: ['us'], mi: ['us'], dekalb: ['ga', 'us'], fulton: ['ga', 'us'], chatham: ['ga', 'us'], decatur: ['dekalb', 'ga', 'us'], tucker: ['dekalb', 'ga', 'us'], atlanta: ['fulton', 'ga', 'us'], savannah: ['chatham', 'ga', 'us'], cook: ['il', 'us'], travis: ['tx', 'us'], austin: ['travis', 'tx', 'us'] };
+    const up = ANC[l.pk] || [];
+    if (f.kind === 'law') return l.key === f.key;
+    if (f.kind === 'topic') return l.topic === f.topic && (f.area === 'us' || l.pk === f.area || up.includes(f.area));
+    if (f.kind === 'place') {
+      if (f.topics && f.topics.length && !f.topics.includes(l.topic)) return false;
+      if (f.scope === 'only') return l.pk === f.pk;
+      if (f.scope === 'inside') return l.pk === f.pk || up.includes(f.pk);
+      return l.pk === f.pk || (ANC[f.pk] || []).includes(l.pk);
+    }
+    return false;
+  }
+  label(f) { return f.kind === 'topic' ? f.topic + (f.area === 'us' ? ' anywhere' : ' in ' + f.areaName) : f.name; }
+  change(text, fn) {
+    const prev = JSON.parse(JSON.stringify(this.state.data));
+    const next = JSON.parse(JSON.stringify(prev));
+    fn(next);
+    this.saveStore(next);
+    clearTimeout(this._tt);
+    this._tt = setTimeout(() => this.setState({ toast: null }), 6000);
+    this.setState({ data: next, toast: { text, prev }, menu: null, sheet: null });
+  }
+  undoChange() { const t = this.state.toast; if (!t) return; this.saveStore(t.prev); clearTimeout(this._tt); this.setState({ data: t.prev, toast: null }); }
+  componentDidMount() { this._onStorage = (e) => { if (e.key === 'enacted.v1') this.setState({ data: this.loadStore() }); }; try { window.addEventListener('storage', this._onStorage); } catch (e) {} }
+  componentWillUnmount() { try { window.removeEventListener('storage', this._onStorage); } catch (e) {} clearTimeout(this._tt); clearTimeout(this._t); }
+  renderVals() {
+    const LV = {
+      Nation: { hue: '#5B5BD6', tint: '#EEEEFB', deep: '#3E3EA8', solid: '#5B5BD6', ink: '#FFFFFF', icon: 'nation' },
+      State: { hue: '#0E9384', tint: '#E3F4F2', deep: '#0A6B60', solid: '#0B7F72', ink: '#FFFFFF', icon: 'state' },
+      County: { hue: '#E0A21B', tint: '#FCF1D6', deep: '#7A5306', solid: '#F5B83D', ink: '#16181D', icon: 'county' },
+      City: { hue: '#D6457A', tint: '#FBE8EF', deep: '#A02A58', solid: '#C93A6E', ink: '#FFFFFF', icon: 'city' }
+    };
+    const TI = { Housing: 'housing', Taxes: 'taxes', Transportation: 'transportation', Environment: 'environment', Labor: 'labor', Health: 'health', Infrastructure: 'infrastructure', Veterans: 'veterans', Business: 'business' };
+    const LAWS = [
+      { key: 'dk-tree', pk: 'dekalb', level: 'County', place: 'DeKalb County', title: 'Tree canopy replanting fee update', passedShort: 'Nov 25', eff: '2026-12-15', topic: 'Environment', summary: 'Raises the fee developers pay per removed canopy tree and sends it to a fund for street-tree planting.' },
+      { key: 'tk-dine', pk: 'tucker', level: 'City', place: 'Tucker', title: 'Sidewalk dining permits move online', passedShort: 'Nov 24', eff: null, topic: 'Business', summary: 'Restaurants apply and renew sidewalk seating permits online; the paper application is retired.' },
+      { key: 'mi-sick', pk: 'mi', level: 'State', place: 'Michigan', title: 'Part-time workers added to paid sick leave', passedShort: 'Nov 21', eff: '2027-04-01', topic: 'Labor', summary: 'Extends earned sick time to employees working under 25 hours a week.' },
+      { key: 'us-bb', pk: 'us', level: 'Nation', place: 'United States', title: 'Rural Broadband Access Extension Act', passedShort: 'Nov 20', eff: null, topic: 'Infrastructure', photo: 'rural', photoAlt: 'Rural road with utility poles', summary: 'Extends federal grants for rural broadband buildout through 2030 and adds yearly reporting on coverage gaps.' },
+      { key: 'ck-debt', pk: 'cook', level: 'County', place: 'Cook County, IL', title: 'Medical debt relief program renewed', passedShort: 'Nov 19', eff: null, topic: 'Health', summary: 'Funds another year of buying and forgiving residents’ medical debt.' },
+      { key: 'dc-adu', pk: 'decatur', level: 'City', place: 'Decatur', title: 'Accessory dwelling units allowed by right', passedShort: 'Nov 18', eff: '2027-01-01', topic: 'Housing', photo: 'cottage', photoAlt: 'Backyard unit', summary: 'Homeowners can add one backyard or basement unit without a variance, within size and setback limits.' },
+      { key: 'us-va', pk: 'us', level: 'Nation', place: 'United States', title: 'Veterans Benefits Claims Modernization Act', passedShort: 'Nov 14', eff: '2027-02-12', topic: 'Veterans', summary: 'Requires the VA to accept claims and evidence fully online and report decision times each quarter.' },
+      { key: 'dk-str', pk: 'dekalb', level: 'County', place: 'DeKalb County', title: 'Short-term rental registration', passedShort: 'Nov 11', eff: '2027-01-01', topic: 'Housing', photo: 'street', photoAlt: 'Houses behind trees', summary: 'Hosts in unincorporated DeKalb register each rental yearly and post a local contact number.' },
+      { key: 'ga-tax', pk: 'ga', level: 'State', place: 'Georgia', title: 'School supply sales tax holiday', passedShort: 'May 6', eff: '2027-01-01', topic: 'Taxes', summary: 'Creates a yearly two-day sales tax holiday in late July for school supplies under $100 per item.' },
+      { key: 'ga-hf', pk: 'ga', level: 'State', place: 'Georgia', title: 'Hands-free driving fines updated', passedShort: 'Apr 29', eff: null, topic: 'Transportation', summary: 'Raises fines for repeat hand-held phone violations and adds a driver-education option for first offenses.' }
+    ];
+    const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const TODAY = '2026-11-28';
+    const s = this.state;
+    const d = s.data;
+    const follows = d.follows;
+    const focus = follows.some((f) => f.id === s.focus) ? s.focus : null;
+    const iconOf = (f) => (f.kind === 'place' ? LV[f.level].icon : f.kind === 'topic' ? TI[f.topic] || 'housing' : 'law');
+    const soonOf = (l) => !!(l.eff && l.eff > TODAY);
+    const fmt = (dd) => MON[Number(dd.slice(5, 7)) - 1] + ' ' + Number(dd.slice(8, 10));
+    const anyTopic = Object.keys(s.topics).length === 0;
+    const statusOk = (l) => s.status === 'any' || (s.status === 'effect' ? !soonOf(l) : soonOf(l));
+    const matched = LAWS.map((l) => ({ l, by: follows.filter((f) => this.matches(f, l)) })).filter((x) => x.by.length && !d.hidden.includes(x.l.key) && !d.muted.includes(x.l.topic));
+    const focused = matched.filter((x) => !focus || x.by.some((f) => f.id === focus));
+    const base = focused.filter((x) => (anyTopic || s.topics[x.l.topic]) && statusOk(x.l));
+    const shown = base.filter((x) => s.level === 'All' || x.l.level === s.level);
+    const deco = (x) => { const l = x.l; const soon = soonOf(l); return { ...l, ...LV[l.level], icon: TI[l.topic], hasPhoto: !!l.photo, why: this.label(x.by[0]) + (x.by.length > 1 ? ' +' + (x.by.length - 1) : ''), whyIcon: iconOf(x.by[0]), status: soon ? 'From ' + fmt(l.eff) : 'In effect', statusBg: soon ? '#FFFFFF' : '#DCF5D0', statusFg: soon ? '#16181D' : '#2E6B12', statusBorder: soon ? '#16181D' : '#DCF5D0' }; };
+    const open = (k) => this.setState({ sheet: k });
+    const laws = shown.map((x) => ({
+      ...deco(x),
+      down: () => { this._lp = false; clearTimeout(this._t); this._t = setTimeout(() => { this._lp = true; open(x.l.key); }, 450); },
+      cancel: () => { clearTimeout(this._t); },
+      click: (e) => { if (this._lp) { e.preventDefault(); this._lp = false; } },
+      menu: (e) => { e.preventDefault(); clearTimeout(this._t); open(x.l.key); }
+    }));
+    const rail = base.filter((x) => soonOf(x.l)).sort((a, b) => (a.l.eff < b.l.eff ? -1 : 1)).map((x) => ({ title: x.l.title, date: fmt(x.l.eff), solid: LV[x.l.level].solid, ink: LV[x.l.level].ink, icon: LV[x.l.level].icon }));
+    const chips = follows.map((f) => { const sel = focus === f.id; const c = f.kind === 'place' ? LV[f.level] : null; return { label: this.label(f), icon: iconOf(f), pressed: sel ? 'true' : 'false', bg: sel ? (c ? c.solid : '#16181D') : (c ? c.tint : '#FFFFFF'), fg: sel ? (c ? c.ink : '#FFFFFF') : (c ? c.deep : '#16181D'), border: sel ? (c ? c.solid : '#16181D') : (c ? c.tint : '#E7E6E1'), pick: () => this.setState({ focus: sel ? null : f.id }) }; });
+    const levels = ['All', 'Nation', 'State', 'County', 'City'].map((name) => { const sel = s.level === name; const c = LV[name]; return { name, hue: c ? c.hue : '#16181D', count: name === 'All' ? base.length : base.filter((x) => x.l.level === name).length, pressed: sel ? 'true' : 'false', border: sel ? (c ? c.solid : '#16181D') : '#E7E6E1', bg: sel ? (c ? c.tint : '#EFEEE9') : '#FFFFFF', pick: () => this.setState({ level: name }) }; });
+    const on = (v) => ({ border: v ? '#16181D' : '#E7E6E1', bg: v ? '#16181D' : '#FFFFFF', fg: v ? '#FFFFFF' : '#16181D', pressed: v ? 'true' : 'false' });
+    const topics = Object.keys(TI).map((name) => ({ name, icon: TI[name], ...on(!!s.topics[name]), pick: () => { const x = { ...this.state.topics }; if (x[name]) delete x[name]; else x[name] = true; this.setState({ topics: x }); } }));
+    const ST = [['any', 'Any'], ['effect', 'In effect'], ['soon', 'Taking effect']];
+    const statuses = ST.map(([k, name]) => ({ name, ...on(s.status === k), pick: () => this.setState({ status: k }) }));
+    const topicN = Object.keys(s.topics).length;
+    const filterCount = topicN + (s.status === 'any' ? 0 : 1) + (s.level === 'All' ? 0 : 1);
+    const sx = matched.find((x) => x.l.key === s.sheet) || (s.sheet ? { l: LAWS.find((l) => l.key === s.sheet), by: [] } : null);
+    let sheet = { items: [] };
+    if (sx && sx.l) {
+      const l = sx.l;
+      const lawF = sx.by.find((f) => f.kind === 'law');
+      const items = sx.by.filter((f) => f.kind !== 'law').slice(0, 2).map((f) => ({ label: 'Unfollow ' + this.label(f), hint: 'source', icon: iconOf(f), color: '#16181D', act: () => this.change('Unfollowed ' + this.label(f), (n) => { n.follows = n.follows.filter((y) => y.id !== f.id); }) }));
+      items.push({ label: 'Mute ' + l.topic, hint: 'topic', icon: TI[l.topic], color: '#16181D', act: () => this.change('Muted ' + l.topic, (n) => { n.muted.push(l.topic); }) });
+      items.push({ label: 'Hide this law', hint: 'just this one', icon: 'hide', color: '#A02A58', act: () => this.change('Hidden from your feed', (n) => { n.hidden.push(l.key); }) });
+      sheet = { ...deco({ l, by: sx.by.length ? sx.by : [{ kind: 'law', name: l.title }] }), items, followLabel: lawF ? 'Following' : 'Follow law',
+        followLaw: () => lawF ? this.change('Unfollowed this law', (n) => { n.follows = n.follows.filter((y) => y.id !== lawF.id); }) : this.change('Following this law', (n) => { n.follows.push({ id: 'l-' + l.key, kind: 'law', key: l.key, name: l.title, level: l.level, alerts: 'changes' }); }) };
+    }
+    const flip = (k) => () => this.setState({ [k]: !this.state[k] });
+    const ex = (v) => (v ? 'true' : 'false');
+    const rot = (v) => (v ? '180deg' : '0deg');
+    const focusF = follows.find((f) => f.id === focus);
+    return {
+      followCount: follows.length,
+      hasFollows: follows.length > 0,
+      noFollows: follows.length === 0,
+      heading: focusF ? this.label(focusF) : 'Your feed',
+      subline: follows.length ? shown.length + (shown.length === 1 ? ' law' : ' laws') + ' · built on this phone' : 'Nothing followed yet',
+      chips,
+      showAll: () => this.setState({ focus: null }),
+      allCount: matched.length,
+      allPressed: focus ? 'false' : 'true', allBg: focus ? '#FFFFFF' : '#16181D', allFg: focus ? '#16181D' : '#FFFFFF', allBorder: focus ? '#E7E6E1' : '#16181D',
+      rail,
+      hasRail: rail.length > 0,
+      laws,
+      empty: follows.length > 0 && shown.length === 0,
+      showTip: s.tip,
+      hideTip: () => this.setState({ tip: false }),
+      hasFilterCount: filterCount > 0,
+      filterCount,
+      openFilters: () => this.setState({ filters: true }),
+      closeFilters: () => this.setState({ filters: false }),
+      resetFilters: () => this.setState({ topics: {}, status: 'any', level: 'All' }),
+      filtersOpen: s.filters,
+      showLabel: 'Show ' + shown.length + (shown.length === 1 ? ' law' : ' laws'),
+      topics,
+      topicSummary: topicN ? topicN + ' selected' : 'All',
+      statuses,
+      statusName: ST.find((x) => x[0] === s.status)[1],
+      levels,
+      levelName: s.level,
+      fTopicOpen: s.fTopic, fTopicExp: ex(s.fTopic), fTopicRot: rot(s.fTopic), tgFTopic: flip('fTopic'),
+      fStatusOpen: s.fStatus, fStatusExp: ex(s.fStatus), fStatusRot: rot(s.fStatus), tgFStatus: flip('fStatus'),
+      fLevelOpen: s.fLevel, fLevelExp: ex(s.fLevel), fLevelRot: rot(s.fLevel), tgFLevel: flip('fLevel'),
+      hasSheet: !!(sx && sx.l),
+      sheet,
+      closeSheet: () => this.setState({ sheet: null }),
+      hasToast: !!s.toast,
+      toastText: s.toast ? s.toast.text : '',
+      undo: () => this.undoChange()
+    };
+  }
+}
+</script>
+</body>
+</html>

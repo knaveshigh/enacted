@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Map</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+%%FONT%%
+<style>
+%%CSS%%
+.mp{cursor:pointer;transition:opacity .12s ease}.mp:hover{opacity:.82}.rk{transition:background .12s ease}.rk:hover{background:#F3F1EA!important}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #FAFAF7; color: #16181D; font-family: Inter, system-ui, sans-serif; font-size: 15px">
+%%HEADER%%
+
+<main class="pg pt" style="max-width: 1280px; margin: 0 auto; padding: 36px 32px 72px; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 20px">
+<div style="flex: 1 1 360px">
+<h1 class="h1" style="margin: 0 0 8px; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 54px; line-height: 1.04">Map</h1>
+<p style="margin: 0; color: #6B7080">Where laws passed in 2026. Tap a place for details.</p>
+</div>
+<div class="seg" role="group" aria-label="Map level" style="display: flex; gap: 2px; padding: 4px; background: #EFEEE9; border-radius: 999px">
+<sc-for list="{{modes}}" as="o" hint-placeholder-count="2">
+<button onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" style="display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 16px; border-radius: 999px; border: 1px solid {{o.border}}; background: {{o.bg}}; color: {{o.fg}}; font-size: 14px; font-weight: 500; white-space: nowrap"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{o.hue}}"></span>{{o.name}}</button>
+</sc-for>
+</div>
+</div>
+
+<div class="frail" role="group" aria-label="Topic" style="margin-top: 20px">
+<sc-for list="{{topics}}" as="t" hint-placeholder-count="7">
+<button onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" style="display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px 0 12px; border-radius: 999px; border: 1px solid {{t.border}}; background: {{t.bg}}; color: {{t.fg}}; font-size: 13.5px; font-weight: 500; white-space: nowrap"><sc-if value="{{t.hasIcon}}" hint-placeholder-val="{{ true }}"><span class="ic i-{{t.icon}}" style="width: 14px; height: 14px"></span></sc-if>{{t.name}}</button>
+</sc-for>
+</div>
+
+<div class="cols" style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<section class="map-card" style="flex: 999 1 600px; min-width: 0; padding: 20px 20px 16px; background: #FFFFFF; border: 1px solid #E7E6E1; border-radius: 22px">
+<sc-if value="{{isStates}}" hint-placeholder-val="{{ true }}">
+<svg viewBox="0 0 975 610" role="img" aria-label="{{mapAria}}" style="display: block; width: 100%; height: auto">
+%%STATEPATHS%%
+<path class="sel-line {{drawCls}}" pathLength="1" d="{{selD}}" fill="none" stroke="#16181D" stroke-width="2.6" stroke-linejoin="round" pointer-events="none"></path>
+</svg>
+</sc-if>
+<sc-if value="{{isCounties}}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 540 600" role="img" aria-label="{{mapAria}}" style="display: block; width: 100%; height: auto; max-height: 640px">
+%%COUNTYPATHS%%
+<path class="sel-line {{drawCls}}" pathLength="1" d="{{selD}}" fill="none" stroke="#16181D" stroke-width="2.4" stroke-linejoin="round" pointer-events="none"></path>
+</svg>
+</sc-if>
+<div class="map-leg" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #EFEEE9">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7080">{{legendTitle}}</span>
+<div style="display: flex; gap: 3px">
+<sc-for list="{{bins}}" as="b" hint-placeholder-count="5">
+<span style="display: flex; flex-direction: column; gap: 4px; width: 64px"><span style="height: 10px; border-radius: 3px; background: {{b.color}}"></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #3D404A">{{b.label}}</span></span>
+</sc-for>
+</div>
+<label style="margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 13px; color: #3D404A">Jump to
+<select onChange="{{jump}}" value="{{sel}}" style="height: 38px; max-width: 200px; padding: 0 10px; border: 1px solid #E7E6E1; border-radius: 10px; background: #FFFFFF; font-size: 13.5px; color: #16181D">
+<sc-for list="{{options}}" as="op" hint-placeholder-count="5"><option value="{{op.k}}">{{op.name}}</option></sc-for>
+</select>
+</label>
+</div>
+</section>
+
+<aside class="rail-r" style="flex: 1 1 320px; max-width: 380px; display: flex; flex-direction: column; gap: 16px">
+<section aria-live="polite" style="border-radius: 22px; overflow: hidden; background: #FFFFFF; border: 1px solid #E7E6E1">
+<div style="padding: 20px; background: {{sp.solid}}; color: {{sp.ink}}">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase">{{sp.level}}</span><span class="ic i-{{sp.licon}}" style="width: 22px; height: 22px; opacity: 1"></span></div>
+<h2 style="margin: 8px 0 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 36px; line-height: 1.05">{{sp.name}}</h2>
+<div style="margin-top: 10px; display: flex; align-items: baseline; gap: 8px"><span style="font-family: 'Instrument Serif', serif; font-size: 52px; line-height: 1">{{sp.n}}</span><span style="font-size: 14px">{{sp.unit}}</span></div>
+<span style="display: block; margin-top: 4px; font-size: 13px; opacity: 0.9">{{sp.rank}}</span>
+</div>
+<div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7080">Top topics here</span>
+<sc-for list="{{sp.tops}}" as="tp" hint-placeholder-count="3">
+<div style="display: grid; grid-template-columns: 22px minmax(0, 1fr) 38px; align-items: center; gap: 8px; font-size: 13.5px">
+<span class="ic i-{{tp.icon}}" style="width: 16px; height: 16px"></span>
+<span style="display: flex; flex-direction: column; gap: 4px"><span>{{tp.name}}</span><span style="height: 6px; border-radius: 3px; background: #EFEEE9; overflow: hidden"><span class="bar" style="display: block; height: 100%; width: {{tp.w}}; background: {{sp.hue}}; border-radius: 3px"></span></span></span>
+<span style="text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 12px">{{tp.n}}</span>
+</div>
+</sc-for>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px">
+<a href="Place.dc.html" style="flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 16px; border-radius: 999px; background: #16181D; color: #FFFFFF; font-size: 14px; font-weight: 600">Open {{sp.name}}</a>
+<button onClick="{{sp.follow}}" aria-pressed="{{sp.pressed}}" style="flex: 1 1 auto; height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid {{sp.fBorder}}; background: {{sp.fBg}}; color: {{sp.fFg}}; font-size: 14px; font-weight: 600">{{sp.fLabel}}</button>
+</div>
+</div>
+</section>
+
+<section style="padding: 18px 12px 12px 20px; border-radius: 20px; background: #FFFFFF; border: 1px solid #E7E6E1">
+<h2 style="margin: 0 0 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7080">Most active · {{topicName}}</h2>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+<sc-for list="{{ranks}}" as="r" hint-placeholder-count="8">
+<li><button class="rk" onClick="{{r.pick}}" aria-pressed="{{r.pressed}}" style="width: 100%; display: grid; grid-template-columns: 22px 116px minmax(0, 1fr) 36px; align-items: center; gap: 8px; min-height: 38px; padding: 0 8px 0 0; border: 0; border-radius: 8px; background: {{r.bg}}; text-align: left; font-size: 13.5px; color: #16181D">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6B7080; text-align: right">{{r.i}}</span>
+<span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: {{r.weight}}">{{r.name}}</span>
+<span style="height: 8px; border-radius: 4px; background: #EFEEE9; overflow: hidden"><span class="bar" style="display: block; height: 100%; width: {{r.w}}; border-radius: 4px; background: {{r.color}}"></span></span>
+<span style="text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 12px">{{r.n}}</span>
+</button></li>
+</sc-for>
+</ol>
+</section>
+</aside>
+</div>
+</main>
+%%FOOTER%%
+%%TOAST%%
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["states","counties"],"default":"states"},"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const mode = props.mode || 'states';
+    this.state = { data: this.loadStore(), mode, topic: 'All', sel: mode === 'counties' ? 'c13089' : 's13', toast: null };
+  }
+%%STORE%%
+  renderVals() {
+    const STATES = %%STATELIST%%;
+    const COUNTIES = %%COUNTYLIST%%;
+    const SEL = %%SELPATHS%%;
+    const TOP = [['All', null, 1], ['Housing', 'housing', 0.14], ['Taxes', 'taxes', 0.12], ['Transportation', 'transportation', 0.11], ['Health', 'health', 0.1], ['Labor', 'labor', 0.09], ['Environment', 'environment', 0.08]];
+    const s = this.state;
+    const d = s.data;
+    const isS = s.mode === 'states';
+    const h = (str) => { let x = 7; for (let i = 0; i < str.length; i++) x = (x * 31 + str.charCodeAt(i)) % 100003; return x; };
+    const base = (k) => {
+      if (k === 's13') return 212; if (k === 'c13089') return 31; if (k === 'c13121') return 38; if (k === 'c13051') return 27;
+      return isS ? 24 + (h(k) % 236) : 3 + (h(k) % 26);
+    };
+    const tw = TOP.find((t) => t[0] === s.topic);
+    const countOf = (k, t) => { const b = base(k); if (!t || t[0] === 'All') return b; return Math.max(0, Math.round(b * t[2] * (0.6 + (h(k + t[0]) % 80) / 100))); };
+    const list = isS ? STATES : COUNTIES;
+    const ramp = isS ? ['#E3F4F2', '#A9DDD6', '#5FBFB2', '#1E9A8B', '#0A6B60'] : ['#FCF1D6', '#F8DC97', '#F5B83D', '#D4930F', '#8A5C05'];
+    const vals = list.map(([k, name]) => ({ k, name, n: countOf(k, tw) }));
+    const max = Math.max(...vals.map((v) => v.n), 1);
+    const cuts = [0.2, 0.4, 0.6, 0.8].map((f) => Math.round(max * f));
+    const binOf = (n) => (n < cuts[0] ? 0 : n < cuts[1] ? 1 : n < cuts[2] ? 2 : n < cuts[3] ? 3 : 4);
+    const m = {};
+    const pickK = (k) => this.setState({ sel: k, selN: (this.state.selN || 0) + 1 });
+    vals.forEach((v) => { m[v.k] = { fill: ramp[binOf(v.n)], n: v.n, pick: () => pickK(v.k) }; });
+    const sorted = [...vals].sort((a, b) => b.n - a.n);
+    const sel = m[s.sel] ? s.sel : (isS ? 's13' : 'c13089');
+    const sv = vals.find((v) => v.k === sel);
+    const rank = sorted.findIndex((v) => v.k === sel) + 1;
+    const ord = (n) => n + (n % 10 === 1 && n % 100 !== 11 ? 'st' : n % 10 === 2 && n % 100 !== 12 ? 'nd' : n % 10 === 3 && n % 100 !== 13 ? 'rd' : 'th');
+    const pk = sel === 's13' ? 'ga' : sel === 'c13089' ? 'dekalb' : sel === 'c13121' ? 'fulton' : sel === 'c13051' ? 'chatham' : (isS ? 'st-' : 'co-') + sel.slice(1);
+    const placeName = isS ? sv.name : sv.name + ' County';
+    const fol = d.follows.find((f) => f.kind === 'place' && f.pk === pk);
+    const tops = TOP.slice(1).map((t) => ({ name: t[0], icon: t[1], n: countOf(sel, t) })).sort((a, b) => b.n - a.n).slice(0, 3);
+    const tmax = Math.max(...tops.map((t) => t.n), 1);
+    const lvl = isS ? { level: 'State', solid: '#0B7F72', ink: '#FFFFFF', hue: '#0E9384', licon: 'state' } : { level: 'County · Georgia', solid: '#F5B83D', ink: '#16181D', hue: '#E0A21B', licon: 'county' };
+    const on = (v) => ({ pressed: v ? 'true' : 'false', border: v ? '#16181D' : '#E7E6E1', bg: v ? '#16181D' : '#FFFFFF', fg: v ? '#FFFFFF' : '#16181D' });
+    const lo = [0, ...cuts];
+    return {
+      followCount: d.follows.length,
+      modes: [['states', 'By state', '#0E9384'], ['counties', 'Georgia counties', '#E0A21B']].map(([k, name, hue]) => { const v = s.mode === k; return { name, hue, pressed: v ? 'true' : 'false', border: v ? '#E7E6E1' : 'transparent', bg: v ? '#FFFFFF' : 'transparent', fg: v ? '#16181D' : '#6B7080', pick: () => this.setState({ mode: k, sel: k === 'states' ? 's13' : 'c13089' }) }; }),
+      topics: TOP.map(([name, icon]) => ({ name, icon: icon || 'law', hasIcon: !!icon, ...on(s.topic === name), pick: () => this.setState({ topic: name }) })),
+      isStates: isS, isCounties: !isS,
+      m,
+      selD: SEL[sel] || '',
+      mapAria: (isS ? 'United States map' : 'Georgia county map') + ' shaded by laws passed in 2026' + (s.topic === 'All' ? '' : ' on ' + s.topic) + '. ' + sorted.slice(0, 3).map((v) => v.name + ' ' + v.n).join(', ') + ' lead.',
+      legendTitle: (s.topic === 'All' ? 'Laws' : s.topic + ' laws') + ' in 2026',
+      bins: ramp.map((color, i) => ({ color, label: i < 4 ? lo[i] + '–' + (lo[i + 1] - 1) : cuts[3] + '+' })),
+      sel,
+      options: [...vals].sort((a, b) => (a.name < b.name ? -1 : 1)).map((v) => ({ k: v.k, name: v.name })),
+      jump: (e) => { const v = e && e.target ? e.target.value : null; if (v) pickK(v); },
+      drawCls: (s.selN || 0) % 2 ? 'drawA' : 'drawB',
+      sp: { ...lvl, name: placeName, n: sv.n, unit: (s.topic === 'All' ? 'laws' : s.topic.toLowerCase() + ' laws') + ' in 2026', rank: ord(rank) + ' of ' + vals.length + (isS ? ' states and DC' : ' Georgia counties'), tops: tops.map((t) => ({ ...t, w: Math.round((t.n / tmax) * 100) + '%' })),
+        pressed: fol ? 'true' : 'false', fLabel: fol ? 'Following' : 'Follow', fBorder: fol ? '#16181D' : '#E7E6E1', fBg: fol ? '#FFFFFF' : '#F5B83D', fFg: '#16181D',
+        follow: () => fol ? this.change('Unfollowed ' + placeName, (x) => { x.follows = x.follows.filter((f) => f.id !== fol.id); })
+          : this.change('Following ' + placeName, (x) => { x.follows.push({ id: 'p-' + pk, kind: 'place', pk, name: placeName, level: isS ? 'State' : 'County', scope: 'only', alerts: 'feed', topics: [] }); }) },
+      topicName: s.topic === 'All' ? 'all topics' : s.topic,
+      ranks: sorted.slice(0, 8).map((v, i) => ({ i: i + 1, name: isS ? v.name : v.name, n: v.n, w: Math.round((v.n / max) * 100) + '%', color: ramp[binOf(v.n)] === ramp[0] ? ramp[1] : ramp[binOf(v.n)], pressed: v.k === sel ? 'true' : 'false', bg: v.k === sel ? '#F3F1EA' : 'transparent', weight: v.k === sel ? '600' : '400', pick: () => pickK(v.k) })),
+      hasToast: !!s.toast,
+      toastText: s.toast ? s.toast.text : '',
+      undo: () => this.undoChange()
+    };
+  }
+}
+</script>
+</body>
+</html>

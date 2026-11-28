@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Search</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+%%FONT%%
+<style>
+%%CSS%%
+.sfbtn{display:none}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #FAFAF7; color: #16181D; font-family: Inter, system-ui, sans-serif; font-size: 15px">
+%%HEADER%%
+
+<main class="pg pt" style="max-width: 1280px; margin: 0 auto; padding: 32px 32px 72px; box-sizing: border-box">
+<div role="search" style="display: flex; flex-direction: column; gap: 10px">
+<div class="sbox" style="display: flex; align-items: center; gap: 12px; height: 64px; padding: 0 10px 0 22px; border: 2px solid #16181D; border-radius: 999px; background: #FFFFFF; position: relative">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16181D" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<label for="sq" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search laws, places and bill numbers</label>
+<input id="sq" type="search" value="{{query}}" onChange="{{setQuery}}" onKeyDown="{{keyDown}}" placeholder="Search laws, places or a bill number" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font-size: 20px; color: #16181D">
+<sc-if value="{{hasQuery}}" hint-placeholder-val="{{ true }}"><button onClick="{{clearQuery}}" aria-label="Clear search" style="width: 44px; height: 44px; border: 0; border-radius: 999px; background: #F3F1EA; display: grid; place-items: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16181D" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></sc-if>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-size: 13px; color: #6B7080">
+<span style="display: inline-flex; align-items: flex-start; gap: 6px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#6B7080" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 3px"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Searches aren’t logged or tied to you. Recent ones stay on this device.</span>
+<sc-if value="{{hasRecent}}" hint-placeholder-val="{{ true }}">
+<div class="frail" style="align-items: center; gap: 6px">
+<span>Recent</span>
+<sc-for list="{{recent}}" as="r" hint-placeholder-count="3"><button onClick="{{r.pick}}" style="height: 32px; padding: 0 10px; border-radius: 999px; border: 1px solid #E7E6E1; background: #FFFFFF; font-size: 12.5px; color: #16181D; white-space: nowrap">{{r.q}}</button></sc-for>
+<button onClick="{{clearRecent}}" style="height: 32px; padding: 0 6px; border: 0; background: none; font-size: 12.5px; font-weight: 600; color: #3E3EA8">Clear</button>
+</div>
+</sc-if>
+</div>
+</div>
+
+<sc-if value="{{hasMatches}}" hint-placeholder-val="{{ true }}">
+<div class="frail" style="margin-top: 22px; align-items: center">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7080">Also matches</span>
+<sc-for list="{{matchPlaces}}" as="p" hint-placeholder-count="1">
+<a href="Place.dc.html" style="display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px 0 10px; border-radius: 999px; background: {{p.tint}}; color: {{p.deep}}; font-size: 13.5px; font-weight: 600"><span class="ic i-{{p.icon}}" style="width: 15px; height: 15px; opacity: 1"></span>{{p.name}}</a>
+</sc-for>
+<sc-for list="{{matchTopics}}" as="t" hint-placeholder-count="2">
+<a href="Topic.dc.html" style="display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px 0 10px; border-radius: 999px; border: 1px solid #E7E6E1; background: #FFFFFF; font-size: 13.5px; font-weight: 600"><span class="ic i-{{t.icon}}" style="width: 15px; height: 15px"></span>{{t.name}}</a>
+</sc-for>
+</div>
+</sc-if>
+
+<div class="cols" style="margin-top: 26px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<aside class="srail rail-l" aria-label="Filters" style="flex: 1 1 240px; max-width: 260px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7080">Filters</h2><sc-if value="{{hasFilters}}" hint-placeholder-val="{{ false }}"><button onClick="{{resetFilters}}" style="border: 0; background: none; padding: 0; font-size: 13px; font-weight: 600; color: #3E3EA8">Reset</button></sc-if></div>
+<button onClick="{{tgMine}}" role="switch" aria-checked="{{mineOn}}" style="display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; border: 1px solid #E7E6E1; background: #FFFFFF; text-align: left; color: #16181D">
+<span style="flex: 1"><span style="display: block; font-size: 14px; font-weight: 600">Only what I follow</span><span style="display: block; margin-top: 2px; font-size: 12px; color: #6B7080">Filtered on this device</span></span>
+<span style="width: 40px; height: 24px; flex: none; box-sizing: border-box; padding: 3px; border-radius: 999px; background: {{mineTrack}}; display: flex" class="track"><span class="knob" style="transform: translateX({{mineKnob}}); width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 2px rgba(22, 24, 29, 0.25)"></span></span>
+</button>
+<div role="group" aria-label="Level" style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; font-weight: 600; margin-bottom: 4px">Level</span>
+<sc-for list="{{levels}}" as="lv" hint-placeholder-count="4">
+<button onClick="{{lv.pick}}" role="checkbox" aria-checked="{{lv.checked}}" style="display: flex; align-items: center; gap: 10px; min-height: 38px; padding: 0 8px; border: 0; border-radius: 10px; background: {{lv.bg}}; text-align: left; font-size: 14px; color: #16181D"><span style="width: 18px; height: 18px; flex: none; box-sizing: border-box; border-radius: 5px; border: 2px solid {{lv.box}}; background: {{lv.fill}}"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: {{lv.hue}}"></span><span style="flex: 1">{{lv.name}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6B7080">{{lv.n}}</span></button>
+</sc-for>
+</div>
+<div role="group" aria-label="Status" style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; font-weight: 600; margin-bottom: 4px">Status</span>
+<sc-for list="{{statuses}}" as="st" hint-placeholder-count="3">
+<button onClick="{{st.pick}}" role="radio" aria-checked="{{st.checked}}" style="display: flex; align-items: center; gap: 10px; min-height: 38px; padding: 0 8px; border: 0; border-radius: 10px; background: {{st.bg}}; text-align: left; font-size: 14px; color: #16181D"><span style="width: 18px; height: 18px; flex: none; box-sizing: border-box; border-radius: 50%; border: {{st.dot}}"></span><span style="flex: 1">{{st.name}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6B7080">{{st.n}}</span></button>
+</sc-for>
+</div>
+<div role="group" aria-label="Topic" style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; font-weight: 600; margin-bottom: 4px">Topic</span>
+<sc-for list="{{topicF}}" as="tf" hint-placeholder-count="3">
+<button onClick="{{tf.pick}}" role="checkbox" aria-checked="{{tf.checked}}" style="display: flex; align-items: center; gap: 10px; min-height: 38px; padding: 0 8px; border: 0; border-radius: 10px; background: {{tf.bg}}; text-align: left; font-size: 14px; color: #16181D"><span style="width: 18px; height: 18px; flex: none; box-sizing: border-box; border-radius: 5px; border: 2px solid {{tf.box}}; background: {{tf.fill}}"></span><span class="ic i-{{tf.icon}}" style="width: 14px; height: 14px"></span><span style="flex: 1">{{tf.name}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6B7080">{{tf.n}}</span></button>
+</sc-for>
+</div>
+</aside>
+
+<section aria-label="Results" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px">
+<h1 class="h2" style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 34px; line-height: 1.1">{{heading}}</h1>
+<div style="display: flex; align-items: center; gap: 8px">
+<button class="sfbtn" onClick="{{openSheet}}" style="align-items: center; gap: 6px; height: 38px; padding: 0 14px; border-radius: 999px; border: 0; background: #EFEEE9; font-size: 13.5px; font-weight: 600; color: #16181D"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16181D" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"></path></svg>Filters<sc-if value="{{hasFilters}}" hint-placeholder-val="{{ false }}"><span style="min-width: 18px; height: 18px; border-radius: 999px; background: #F5B83D; font-size: 11px; display: grid; place-items: center">{{filterN}}</span></sc-if></button>
+<div class="seg" role="group" aria-label="Sort" style="display: flex; gap: 2px; padding: 4px; background: #EFEEE9; border-radius: 999px">
+<sc-for list="{{sorts}}" as="o" hint-placeholder-count="2">
+<button onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" style="height: 32px; padding: 0 14px; border-radius: 999px; border: 1px solid {{o.border}}; background: {{o.bg}}; color: {{o.fg}}; font-size: 13.5px; font-weight: 500; white-space: nowrap">{{o.name}}</button>
+</sc-for>
+</div>
+</div>
+</div>
+<sc-for list="{{laws}}" as="law" hint-placeholder-count="4">
+%%LAWCARD%%
+</sc-for>
+<sc-if value="{{noResults}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 36px 24px; border: 1px dashed #C9C7BF; border-radius: 18px; text-align: center; color: #3D404A">
+<p style="margin: 0 0 6px; font-family: 'Instrument Serif', serif; font-size: 26px; color: #16181D">{{emptyTitle}}</p>
+<p style="margin: 0; font-size: 14px">{{emptyHint}}</p>
+</div>
+</sc-if>
+</section>
+</div>
+
+<sc-if value="{{sheetOpen}}" hint-placeholder-val="{{ false }}">
+<button class="scrim" onClick="{{closeSheet}}" aria-label="Close filters" style="position: fixed; inset: 0; z-index: 40; border: 0; background: rgba(22, 24, 29, 0.42)"></button>
+<div class="sheet" role="dialog" aria-label="Filters" style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 41; max-height: 86vh; overflow-y: auto; padding: 10px 16px 18px; border-radius: 22px 22px 0 0; background: #FFFFFF; display: flex; flex-direction: column; gap: 14px">
+<span aria-hidden="true" style="align-self: center; width: 36px; height: 4px; border-radius: 2px; background: #D8D6CE"></span>
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-family: 'Instrument Serif', serif; font-size: 24px">Filter results</span><button onClick="{{resetFilters}}" style="height: 36px; border: 0; background: none; font-size: 13.5px; font-weight: 600; color: #3E3EA8">Reset</button></div>
+<button onClick="{{tgMine}}" role="switch" aria-checked="{{mineOn}}" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid #E7E6E1; background: #FFFFFF; text-align: left; color: #16181D"><span style="flex: 1; font-size: 14px; font-weight: 600">Only what I follow</span><span style="width: 40px; height: 24px; flex: none; box-sizing: border-box; padding: 3px; border-radius: 999px; background: {{mineTrack}}; display: flex" class="track"><span class="knob" style="transform: translateX({{mineKnob}}); width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF"></span></span></button>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; font-weight: 600">Level</span><div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{levels}}" as="lv" hint-placeholder-count="4"><button onClick="{{lv.pick}}" aria-pressed="{{lv.checked}}" style="display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid {{lv.chipBorder}}; background: {{lv.chipBg}}; font-size: 13px; color: #16181D"><span style="width: 7px; height: 7px; border-radius: 50%; background: {{lv.hue}}"></span>{{lv.name}} {{lv.n}}</button></sc-for></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; font-weight: 600">Status</span><div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{statuses}}" as="st" hint-placeholder-count="3"><button onClick="{{st.pick}}" aria-pressed="{{st.checked}}" style="height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid {{st.chipBorder}}; background: {{st.chipBg}}; color: {{st.chipFg}}; font-size: 13px">{{st.name}}</button></sc-for></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; font-weight: 600">Topic</span><div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{topicF}}" as="tf" hint-placeholder-count="3"><button onClick="{{tf.pick}}" aria-pressed="{{tf.checked}}" style="display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid {{tf.chipBorder}}; background: {{tf.chipBg}}; color: {{tf.chipFg}}; font-size: 13px"><span class="ic i-{{tf.icon}}" style="width: 13px; height: 13px"></span>{{tf.name}}</button></sc-for></div></div>
+<button onClick="{{closeSheet}}" style="height: 48px; border: 0; border-radius: 999px; background: #16181D; color: #FFFFFF; font-size: 14px; font-weight: 600">{{showLabel}}</button>
+</div>
+</sc-if>
+</main>
+%%FOOTER%%
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"query":{"editor":"text","default":"rental"},"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    let recent = ['tree canopy', 'HB 214', 'Decatur'];
+    try { const r = JSON.parse(window.localStorage.getItem('enacted.recent') || 'null'); if (Array.isArray(r)) recent = r; } catch (e) {}
+    this.state = { data: this.loadStore(), q: props.query ?? 'rental', recent, mine: false, levels: {}, status: 'any', topics: {}, sort: 'rel', sheet: false };
+  }
+%%STORE%%
+%%HELP%%
+  renderVals() {
+    const LAWS = %%LAWS%%;
+    const PLACES = [['Decatur', 'City', 'city', '#FBE8EF', '#A02A58'], ['DeKalb County', 'County', 'county', '#FCF1D6', '#7A5306'], ['Tucker', 'City', 'city', '#FBE8EF', '#A02A58'], ['Atlanta', 'City', 'city', '#FBE8EF', '#A02A58'], ['Savannah', 'City', 'city', '#FBE8EF', '#A02A58'], ['Georgia', 'State', 'state', '#E3F4F2', '#0A6B60'], ['Austin', 'City', 'city', '#FBE8EF', '#A02A58'], ['Michigan', 'State', 'state', '#E3F4F2', '#0A6B60'], ['Cook County', 'County', 'county', '#FCF1D6', '#7A5306'], ['Congress', 'Nation', 'nation', '#EEEEFB', '#3E3EA8']];
+    const SUBS = [['Renters', 'Housing', 'housing'], ['Short-term rentals', 'Housing', 'housing'], ['Zoning', 'Housing', 'housing'], ['Backyard homes', 'Housing', 'housing'], ['Sales tax', 'Taxes', 'taxes'], ['Driving', 'Transportation', 'transportation']];
+    const TI = { Housing: 'housing', Taxes: 'taxes', Transportation: 'transportation', Environment: 'environment', Labor: 'labor', Health: 'health', Infrastructure: 'infrastructure', Veterans: 'veterans', Business: 'business', Safety: 'safety' };
+    const LVH = { Nation: '#5B5BD6', State: '#0E9384', County: '#E0A21B', City: '#D6457A' };
+    const s = this.state;
+    const d = s.data;
+    const q = (s.q || '').trim();
+    const ql = q.toLowerCase();
+    const score = (l) => { if (!ql) return 0; let x = 0; if (l.title.toLowerCase().includes(ql)) x += 3; if ((l.sub + ' ' + l.topic).toLowerCase().includes(ql)) x += 2; if (l.summary.toLowerCase().includes(ql)) x += 1; if ((l.place + ' ' + l.id).toLowerCase().includes(ql)) x += 2; return x; };
+    const isMine = (l) => d.follows.some((f) => this.matches(f, l));
+    const hits = LAWS.map((l) => ({ l, sc: score(l) })).filter((x) => x.sc > 0 && (!s.mine || isMine(x.l)));
+    const soonOf = (l) => !!(l.eff && l.eff > '2026-11-28');
+    const lvOn = Object.keys(s.levels).length > 0;
+    const tpOn = Object.keys(s.topics).length > 0;
+    const okLv = (l) => !lvOn || s.levels[l.level];
+    const okSt = (l) => s.status === 'any' || (s.status === 'soon' ? soonOf(l) : !soonOf(l));
+    const okTp = (l) => !tpOn || s.topics[l.topic];
+    const shown = hits.filter((x) => okLv(x.l) && okSt(x.l) && okTp(x.l)).sort((a, b) => (s.sort === 'rel' ? (b.sc - a.sc) || (a.l.passed < b.l.passed ? 1 : -1) : (a.l.passed < b.l.passed ? 1 : -1)));
+    const chip = (on) => ({ chipBorder: on ? '#16181D' : '#E7E6E1', chipBg: on ? '#16181D' : '#FFFFFF', chipFg: on ? '#FFFFFF' : '#16181D' });
+    const levels = ['Nation', 'State', 'County', 'City'].map((name) => { const on = !!s.levels[name]; return { name, hue: LVH[name], n: hits.filter((x) => x.l.level === name && okSt(x.l) && okTp(x.l)).length, checked: on ? 'true' : 'false', box: on ? '#16181D' : '#C9C7BF', fill: on ? '#16181D' : '#FFFFFF', bg: on ? '#F3F1EA' : 'transparent', chipBorder: on ? '#16181D' : '#E7E6E1', chipBg: on ? '#F3F1EA' : '#FFFFFF', pick: () => { const x = { ...this.state.levels }; if (x[name]) delete x[name]; else x[name] = true; this.setState({ levels: x }); } }; });
+    const ST = [['any', 'Any'], ['effect', 'In effect'], ['soon', 'Taking effect']];
+    const statuses = ST.map(([k, name]) => { const on = s.status === k; return { name, ...chip(on), n: hits.filter((x) => okLv(x.l) && okTp(x.l) && (k === 'any' || (k === 'soon' ? soonOf(x.l) : !soonOf(x.l)))).length, checked: on ? 'true' : 'false', dot: on ? '5px solid #16181D' : '2px solid #C9C7BF', bg: on ? '#F3F1EA' : 'transparent', pick: () => this.setState({ status: k }) }; });
+    const tnames = [...new Set(hits.map((x) => x.l.topic))];
+    const topicF = tnames.map((name) => { const on = !!s.topics[name]; return { name, icon: TI[name], ...chip(on), n: hits.filter((x) => x.l.topic === name && okLv(x.l) && okSt(x.l)).length, checked: on ? 'true' : 'false', box: on ? '#16181D' : '#C9C7BF', fill: on ? '#16181D' : '#FFFFFF', bg: on ? '#F3F1EA' : 'transparent', pick: () => { const x = { ...this.state.topics }; if (x[name]) delete x[name]; else x[name] = true; this.setState({ topics: x }); } }; });
+    const filterN = Object.keys(s.levels).length + Object.keys(s.topics).length + (s.status === 'any' ? 0 : 1) + (s.mine ? 1 : 0);
+    const matchPlaces = ql ? PLACES.filter((p) => p[0].toLowerCase().includes(ql)).map(([name, level, icon, tint, deep]) => ({ name, icon, tint, deep })) : [];
+    const matchTopics = ql ? SUBS.filter((t) => t[0].toLowerCase().includes(ql) || t[1].toLowerCase().includes(ql)).map(([name, topic, icon]) => ({ name: topic + ' · ' + name, icon })) : [];
+    const saveRecent = (v) => { const t = v.trim(); if (!t) return; const r = [t, ...this.state.recent.filter((x) => x.toLowerCase() !== t.toLowerCase())].slice(0, 5); try { window.localStorage.setItem('enacted.recent', JSON.stringify(r)); } catch (e) {} this.setState({ recent: r }); };
+    const on = (v) => ({ pressed: v ? 'true' : 'false', border: v ? '#E7E6E1' : 'transparent', bg: v ? '#FFFFFF' : 'transparent', fg: v ? '#16181D' : '#6B7080' });
+    return {
+      followCount: d.follows.length,
+      query: s.q,
+      hasQuery: q.length > 0,
+      setQuery: (e) => this.setState({ q: e && e.target ? e.target.value : '' }),
+      keyDown: (e) => { if (e && e.key === 'Enter') saveRecent(this.state.q || ''); },
+      clearQuery: () => this.setState({ q: '' }),
+      hasRecent: s.recent.length > 0,
+      recent: s.recent.map((r) => ({ q: r, pick: () => { this.setState({ q: r }); saveRecent(r); } })),
+      clearRecent: () => { try { window.localStorage.removeItem('enacted.recent'); } catch (e) {} this.setState({ recent: [] }); },
+      hasMatches: matchPlaces.length + matchTopics.length > 0,
+      matchPlaces, matchTopics,
+      heading: q ? shown.length + (shown.length === 1 ? ' law' : ' laws') + ' for “' + q + '”' : 'Search every level',
+      mineOn: s.mine ? 'true' : 'false', mineTrack: s.mine ? '#16181D' : '#C9C7BF', mineKnob: s.mine ? '16px' : '0px', tgMine: () => this.setState({ mine: !this.state.mine }),
+      levels, statuses, topicF,
+      hasFilters: filterN > 0, filterN,
+      resetFilters: () => this.setState({ levels: {}, topics: {}, status: 'any', mine: false }),
+      sorts: [['rel', 'Best match'], ['new', 'Newest']].map(([k, name]) => ({ name, ...on(s.sort === k), pick: () => this.setState({ sort: k }) })),
+      laws: shown.map((x) => this.decoLaw(x.l, q)),
+      noResults: shown.length === 0,
+      emptyTitle: q ? 'No laws match' : 'Type to search',
+      emptyHint: q ? (filterN ? 'Try removing a filter.' : 'Try a place, a topic or a bill number like HB 214.') : 'Titles, summaries, places and bill numbers are all searched.',
+      sheetOpen: s.sheet,
+      openSheet: () => this.setState({ sheet: true }),
+      closeSheet: () => this.setState({ sheet: false }),
+      showLabel: 'Show ' + shown.length + (shown.length === 1 ? ' law' : ' laws')
+    };
+  }
+}
+</script>
+</body>
+</html>

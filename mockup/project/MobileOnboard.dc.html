@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Set up your feed on a phone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAFAF7}
+a{color:#16181D;text-decoration:none}a:hover{color:#3E3EA8}
+button,input,select{font-family:inherit}button{cursor:pointer}
+.ic{display:inline-block;flex:none;width:18px;height:18px;background:currentColor;border-radius:50%;opacity:.35;-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
+.ph{background:#E9E7E0 center/cover no-repeat}
+.i-nation{-webkit-mask-image:url(/_blob/2586dbaa99849e18b613fe9e1dca84d7);mask-image:url(/_blob/2586dbaa99849e18b613fe9e1dca84d7);opacity:1;border-radius:0}
+.i-state{-webkit-mask-image:url(/_blob/ffec0df604d3348df2cd90dca4f840f5);mask-image:url(/_blob/ffec0df604d3348df2cd90dca4f840f5);opacity:1;border-radius:0}
+.i-county{-webkit-mask-image:url(/_blob/c0c85c2f1c8fc3a28babcb61ed734ccb);mask-image:url(/_blob/c0c85c2f1c8fc3a28babcb61ed734ccb);opacity:1;border-radius:0}
+.i-city{-webkit-mask-image:url(/_blob/47161e2860fbf29b2529512002fb2687);mask-image:url(/_blob/47161e2860fbf29b2529512002fb2687);opacity:1;border-radius:0}
+.i-housing{-webkit-mask-image:url(/_blob/dacd8d3f15153064870df9871c0e8edc);mask-image:url(/_blob/dacd8d3f15153064870df9871c0e8edc);opacity:1;border-radius:0}
+.i-taxes{-webkit-mask-image:url(/_blob/62e5096de7f068d41e43e926189c68e8);mask-image:url(/_blob/62e5096de7f068d41e43e926189c68e8);opacity:1;border-radius:0}
+.i-transportation{-webkit-mask-image:url(/_blob/add148a61a719c50db4666a1bf29b4c5);mask-image:url(/_blob/add148a61a719c50db4666a1bf29b4c5);opacity:1;border-radius:0}
+.i-environment{-webkit-mask-image:url(/_blob/bcda42ce25e8d8b9f9b33862f1d1c564);mask-image:url(/_blob/bcda42ce25e8d8b9f9b33862f1d1c564);opacity:1;border-radius:0}
+.i-labor{-webkit-mask-image:url(/_blob/f2dc9c27dd0a80e6607f9bcf00241a06);mask-image:url(/_blob/f2dc9c27dd0a80e6607f9bcf00241a06);opacity:1;border-radius:0}
+.i-health{-webkit-mask-image:url(/_blob/47f3aa5cf27b2c1b0c26ebe43722a4ad);mask-image:url(/_blob/47f3aa5cf27b2c1b0c26ebe43722a4ad);opacity:1;border-radius:0}
+.i-infrastructure{-webkit-mask-image:url(/_blob/4b10115c7a2de19616959a343d85967d);mask-image:url(/_blob/4b10115c7a2de19616959a343d85967d);opacity:1;border-radius:0}
+.i-veterans{-webkit-mask-image:url(/_blob/e889a65bf98b67f6a875d951d1e6c152);mask-image:url(/_blob/e889a65bf98b67f6a875d951d1e6c152);opacity:1;border-radius:0}
+.i-business{-webkit-mask-image:url(/_blob/34d131e69746aec5fb4c3e460d0739a8);mask-image:url(/_blob/34d131e69746aec5fb4c3e460d0739a8);opacity:1;border-radius:0}
+.i-safety{-webkit-mask-image:url(/_blob/444c66817631addb739704ac45fee246);mask-image:url(/_blob/444c66817631addb739704ac45fee246);opacity:1;border-radius:0}
+.i-education{-webkit-mask-image:url(/_blob/fd91bbdd796445fadfb5426ac68efd4f);mask-image:url(/_blob/fd91bbdd796445fadfb5426ac68efd4f);opacity:1;border-radius:0}
+.i-renters{-webkit-mask-image:url(/_blob/6826da3a9a3e9f47223f141078ede89e);mask-image:url(/_blob/6826da3a9a3e9f47223f141078ede89e);opacity:1;border-radius:0}
+.i-builders{-webkit-mask-image:url(/_blob/a8ddae3603a4fac15a50c3466bfa794b);mask-image:url(/_blob/a8ddae3603a4fac15a50c3466bfa794b);opacity:1;border-radius:0}
+.ph-georgia{background-image:url(/_blob/c5a93d64e66410b420d2896a3d8f5536)}
+.ph-rural{background-image:url(/_blob/a19c2de483b7dc3d1af8a8cd909583a0)}
+.ph-cottage{background-image:url(/_blob/1c601aa2527056fed4510db6b16663e4)}
+.ph-street{background-image:url(/_blob/b1b269b42fa27757657a6db71c9641ac)}
+.ph-meeting{background-image:url(/_blob/3fe7ce06828c921f026d203d7b61392b)}
+.i-law{-webkit-mask-image:url(/_blob/e5ba866fa1307ed3e2a2740e5b9f2e5e);mask-image:url(/_blob/e5ba866fa1307ed3e2a2740e5b9f2e5e);opacity:1;border-radius:0}
+.i-hide{-webkit-mask-image:url(/_blob/c84f404382c28dde2f633b4eb2209887);mask-image:url(/_blob/c84f404382c28dde2f633b4eb2209887);opacity:1;border-radius:0}
+.chev{transition:transform .2s ease}.tile{transition:transform .15s ease}.tile:hover{transform:translateY(-2px)}
+.frail{display:flex;flex-wrap:wrap;gap:8px}.mi:hover{background:#F3F1EA}
+/* Motion: small, purposeful, and off when the reader asks for reduced motion. */
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pageIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes dotIn{0%{opacity:0;transform:translateY(-7px) scale(.4)}70%{transform:translateY(1px) scale(1.15)}100%{opacity:1;transform:none}}
+@keyframes dotHop{0%,100%{transform:none}40%{transform:translateY(-5px)}}
+@keyframes popA{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes popB{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes toastIn{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+@keyframes accIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+@keyframes menuIn{from{opacity:0;transform:translateY(-4px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+@keyframes mark{to{background-size:100% 100%}}
+@keyframes develop{from{filter:saturate(.15) brightness(1.08);transform:scale(1.035)}to{filter:none;transform:none}}
+@keyframes drawA{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes drawB{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes chipA{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes chipB{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(22,24,29,.35)}100%{box-shadow:0 0 0 9px rgba(22,24,29,0)}}
+main{animation:pageIn .45s cubic-bezier(.2,.7,.2,1) backwards}
+.dots>span{animation:dotIn .5s cubic-bezier(.3,1.4,.5,1) both}.dots>span:nth-child(2){animation-delay:.07s}.dots>span:nth-child(3){animation-delay:.14s}.dots>span:nth-child(4){animation-delay:.21s}
+a:hover>.dots>span,a:focus-visible>.dots>span{animation:dotHop .5s ease both}a:hover>.dots>span:nth-child(2){animation-delay:.06s}a:hover>.dots>span:nth-child(3){animation-delay:.12s}a:hover>.dots>span:nth-child(4){animation-delay:.18s}
+.fc{display:inline-block;animation:popA .45s cubic-bezier(.3,1.6,.5,1)}.fc1,.fc3,.fc5,.fc7,.fc9,.fc11,.fc13,.fc15,.fc17,.fc19,.fc21,.fc23,.fc25,.fc27,.fc29,.fc31,.fc33,.fc35,.fc37,.fc39,.fc41,.fc43,.fc45,.fc47,.fc49,.fc51,.fc53,.fc55,.fc57,.fc59,.fc61,.fc63,.fc65,.fc67,.fc69,.fc71,.fc73,.fc75,.fc77,.fc79{animation-name:popB}
+button{transition:background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .12s ease,opacity .18s ease}button:active{transform:scale(.97)}
+.lcard,.card,.tcard,.tile{animation:rise .5s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(min(var(--i,0),8) * 45ms)}
+.lcard,.card{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}.lcard:hover,.card:hover{transform:translateY(-2px);box-shadow:0 12px 28px -16px rgba(22,24,29,.35);border-color:#D8D6CE!important}
+.lc-ph,.card .ph{transition:transform .6s cubic-bezier(.2,.7,.2,1)}.lcard:hover .lc-ph,.card:hover .ph{transform:scale(1.04)}
+.feat-ph{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}.feat:hover .feat-ph{transform:scale(1.04)}
+.hero-ph{animation:develop 1.2s cubic-bezier(.2,.7,.2,1) both}
+.toast{animation:toastIn .35s cubic-bezier(.2,.9,.3,1.25) both}
+[aria-expanded="true"]+*{animation:accIn .28s cubic-bezier(.2,.7,.2,1) both}
+.chev{transition:transform .28s cubic-bezier(.3,1.5,.5,1)}
+[role="menu"]{transform-origin:top right;animation:menuIn .18s ease-out both}
+.sheet{animation:sheetUp .34s cubic-bezier(.2,.9,.3,1) both}.scrim{animation:fadeIn .25s ease both}.fsheet{animation:menuIn .22s ease-out both}
+.bar{transition:width .55s cubic-bezier(.2,.8,.2,1)}.tc-bar>span,.grow{transform-origin:left center;animation:grow .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(min(var(--i,0),8) * 45ms + .15s)}
+.mp{transition:fill .45s ease,opacity .12s ease}
+.sel-line{stroke-dasharray:1;stroke-dashoffset:0}.drawA{animation:drawA .7s cubic-bezier(.3,.7,.2,1) both}.drawB{animation:drawB .7s cubic-bezier(.3,.7,.2,1) both}
+.swapA .cal-chip{animation:chipA .35s ease both}.swapB .cal-chip{animation:chipB .35s ease both}.cal-cell{transition:background-color .15s ease,box-shadow .2s ease}.today{animation:ring 1.4s .6s ease-out 2}
+mark.hl{background:linear-gradient(#FCE7A8,#FCE7A8) no-repeat 0 0/0% 100%;animation:mark .6s .3s cubic-bezier(.2,.8,.2,1) forwards}
+.knob{transition:transform .22s cubic-bezier(.3,1.5,.5,1)}.track{transition:background-color .2s ease}
+.lp{position:relative;overflow:hidden}.lp::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#F5B83D;transform:scaleX(0);transform-origin:left}.lp:active::after{transform:scaleX(1);transition:transform .45s linear}
+.obar{transition:background-color .35s ease}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.frail{flex-wrap:nowrap;overflow-x:auto;padding:0 16px;scrollbar-width:none}.frail::-webkit-scrollbar{display:none}.frail>*{flex:none}
+.lp{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;transition:transform .15s ease}.lp:active{transform:scale(.98)}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; display: flex; flex-direction: column; background: #FAFAF7; color: #16181D; font-family: Inter, system-ui, sans-serif; font-size: 14px">
+
+<header style="flex: none; display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 16px 0 6px">
+<button onClick="{{back}}" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: none; display: grid; place-items: center; visibility: {{backVis}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16181D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<div role="progressbar" aria-label="Setup progress" aria-valuemin="1" aria-valuemax="3" aria-valuenow="{{step}}" style="flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="3"><span class="obar" style="height: 4px; border-radius: 2px; background: {{b.bg}}"></span></sc-for>
+</div>
+<a href="Mobile.dc.html" style="padding: 10px 0 10px 10px; font-size: 13px; font-weight: 600; color: #6B7080">Skip</a>
+</header>
+
+<div style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 16px 96px">
+
+<sc-if value="{{s1}}" hint-placeholder-val="{{ true }}">
+<h1 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 34px; line-height: 1.05">Where do laws reach you?</h1>
+<p style="margin: 8px 0 16px; font-size: 13.5px; line-height: 1.5; color: #3D404A">Pick a place and we’ll suggest every government that makes laws for it. No account needed.</p>
+<div style="display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 14px; border: 1px solid #E7E6E1; border-radius: 12px; background: #FFFFFF; position: relative">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6B7080" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<label for="oq" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">City, county, state or ZIP</label>
+<input id="oq" value="{{query}}" onChange="{{setQuery}}" placeholder="City, county, state or ZIP" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font-size: 14px; color: #16181D">
+</div>
+<button onClick="{{locate}}" style="width: 100%; margin-top: 8px; min-height: 48px; padding: 8px 14px; border: 0; border-radius: 12px; background: #EEEEFB; display: flex; align-items: center; gap: 10px; text-align: left; color: #3E3EA8">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3E3EA8" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path><circle cx="12" cy="12" r="7"></circle></svg>
+<span style="flex: 1"><span style="display: block; font-size: 13.5px; font-weight: 600">Use my location</span><span style="display: block; font-size: 11.5px; color: #5B5BD6">Matched on this phone. Your location is never sent.</span></span>
+</button>
+
+<sc-if value="{{located}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin: 20px 0 8px">
+<h2 style="margin: 0; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7080">Makes laws for {{home}}</h2>
+<span style="font-size: 11.5px; color: #6B7080">{{pickedCount}} of 4</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{places}}" as="p" hint-placeholder-count="4">
+<button role="checkbox" aria-checked="{{p.checked}}" onClick="{{p.pick}}" style="display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 8px 12px; border-radius: 14px; border: {{p.border}}; background: #FFFFFF; text-align: left; color: #16181D">
+<span style="width: 36px; height: 36px; flex: none; border-radius: 10px; background: {{p.solid}}; color: {{p.ink}}; display: grid; place-items: center"><span class="ic i-{{p.icon}}" style="width: 19px; height: 19px"></span></span>
+<span style="flex: 1; min-width: 0"><span style="display: block; font-size: 14px; font-weight: 600">{{p.name}}</span><span style="display: block; font-size: 11.5px; color: #6B7080">{{p.level}} · {{p.count}} laws this year</span></span>
+<span style="width: 22px; height: 22px; flex: none; box-sizing: border-box; border-radius: 7px; border: 2px solid {{p.boxBorder}}; background: {{p.boxBg}}; display: grid; place-items: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="opacity: {{p.tick}}"><path d="M5 12l5 5 9-10"></path></svg></span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{s2}}" hint-placeholder-val="{{ false }}">
+<h1 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 34px; line-height: 1.05">What do you care about?</h1>
+<p style="margin: 8px 0 16px; font-size: 13.5px; line-height: 1.5; color: #3D404A">Narrow your places to a few topics, or leave this empty to see everything they pass.</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{topics}}" as="t" hint-placeholder-count="10">
+<button aria-pressed="{{t.pressed}}" onClick="{{t.pick}}" style="display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 12px; border-radius: 14px; border: 1px solid {{t.border}}; background: {{t.bg}}; color: {{t.fg}}; font-size: 13.5px; font-weight: 600; text-align: left"><span class="ic i-{{t.icon}}" style="width: 18px; height: 18px"></span>{{t.name}}</button>
+</sc-for>
+</div>
+<p style="margin: 14px 0 0; font-size: 12.5px; color: #6B7080">{{topicNote}}</p>
+</sc-if>
+
+<sc-if value="{{s3}}" hint-placeholder-val="{{ false }}">
+<h1 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 34px; line-height: 1.05">Alerts, and where this lives</h1>
+<p style="margin: 8px 0 16px; font-size: 13.5px; line-height: 1.5; color: #3D404A">Alerts are worked out on this phone after each download, so no server knows what you follow.</p>
+<div role="radiogroup" aria-label="Alerts" style="display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{alertOpts}}" as="a" hint-placeholder-count="3">
+<button role="radio" aria-checked="{{a.checked}}" onClick="{{a.pick}}" style="display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 12px; border-radius: 14px; border: {{a.border}}; background: #FFFFFF; text-align: left; color: #16181D"><span style="width: 16px; height: 16px; flex: none; box-sizing: border-box; border-radius: 50%; border: {{a.dot}}"></span><span><span style="display: block; font-size: 13.5px; font-weight: 600">{{a.title}}</span><span style="display: block; font-size: 11.5px; color: #6B7080">{{a.desc}}</span></span></button>
+</sc-for>
+</div>
+<div style="margin-top: 16px; padding: 14px; border-radius: 16px; background: #16181D; color: #FFFFFF">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F5B83D" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Saved only on this phone</div>
+<div style="display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin-top: 10px; font-size: 12.5px; color: #C9CAD1">
+<span style="color: #FFFFFF; font-weight: 600">Stored</span><span>{{storedLine}}</span>
+<span style="color: #FFFFFF; font-weight: 600">Downloads</span><span>{{downloadLine}}</span>
+<span style="color: #FFFFFF; font-weight: 600">Sent</span><span>Nothing. No account, no tracking.</span>
+</div>
+</div>
+</sc-if>
+</div>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 16px 20px; background: linear-gradient(rgba(250, 250, 247, 0), #FAFAF7 30%)">
+<sc-if value="{{notLast}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{next}}" aria-disabled="{{nextDisabled}}" style="width: 100%; height: 52px; border: 0; border-radius: 999px; background: {{nextBg}}; color: #FFFFFF; font-size: 15px; font-weight: 600">{{nextLabel}}</button>
+</sc-if>
+<sc-if value="{{isLast}}" hint-placeholder-val="{{ false }}">
+<a href="Mobile.dc.html" onClick="{{finish}}" style="display: grid; place-items: center; height: 52px; border-radius: 999px; background: #F5B83D; color: #16181D; font-size: 15px; font-weight: 600">Build my feed</a>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"step":{"editor":"enum","options":["1","2","3"],"default":"1"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const st = Number(props.step || 1);
+    this.state = { step: st, query: st > 1 ? 'Decatur, GA' : '', located: true, picked: { decatur: true, dekalb: true, ga: true, us: true }, topics: st > 2 ? { Housing: true, Transportation: true } : {}, alerts: 'passed' };
+  }
+  seed() {
+    return { follows: [
+      { id: 'p-dekalb', kind: 'place', pk: 'dekalb', name: 'DeKalb County', level: 'County', scope: 'applies', alerts: 'passed', topics: [] },
+      { id: 'p-decatur', kind: 'place', pk: 'decatur', name: 'Decatur', level: 'City', scope: 'only', alerts: 'effect', topics: [] },
+      { id: 't-housing-ga', kind: 'topic', topic: 'Housing', area: 'ga', areaName: 'Georgia', alerts: 'feed' },
+      { id: 't-labor-us', kind: 'topic', topic: 'Labor', area: 'us', areaName: 'anywhere', alerts: 'feed' },
+      { id: 'l-ck-debt', kind: 'law', key: 'ck-debt', name: 'Medical debt relief program', level: 'County', alerts: 'changes' }
+    ], muted: [], hidden: [] };
+  }
+  loadStore() {
+    try { const s = JSON.parse(window.localStorage.getItem('enacted.v1') || 'null'); if (s && Array.isArray(s.follows)) return { follows: s.follows, muted: s.muted || [], hidden: s.hidden || [] }; } catch (e) {}
+    return this.seed();
+  }
+  saveStore(d) { try { window.localStorage.setItem('enacted.v1', JSON.stringify(d)); } catch (e) {} }
+  matches(f, l) {
+    const ANC = { us: [], ga: ['us'], tx: ['us'], il: ['us'], mi: ['us'], dekalb: ['ga', 'us'], fulton: ['ga', 'us'], chatham: ['ga', 'us'], decatur: ['dekalb', 'ga', 'us'], tucker: ['dekalb', 'ga', 'us'], atlanta: ['fulton', 'ga', 'us'], savannah: ['chatham', 'ga', 'us'], cook: ['il', 'us'], travis: ['tx', 'us'], austin: ['travis', 'tx', 'us'] };
+    const up = ANC[l.pk] || [];
+    if (f.kind === 'law') return l.key === f.key;
+    if (f.kind === 'topic') return l.topic === f.topic && (f.area === 'us' || l.pk === f.area || up.includes(f.area));
+    if (f.kind === 'place') {
+      if (f.topics && f.topics.length && !f.topics.includes(l.topic)) return false;
+      if (f.scope === 'only') return l.pk === f.pk;
+      if (f.scope === 'inside') return l.pk === f.pk || up.includes(f.pk);
+      return l.pk === f.pk || (ANC[f.pk] || []).includes(l.pk);
+    }
+    return false;
+  }
+  label(f) { return f.kind === 'topic' ? f.topic + (f.area === 'us' ? ' anywhere' : ' in ' + f.areaName) : f.name; }
+  change(text, fn) {
+    const prev = JSON.parse(JSON.stringify(this.state.data));
+    const next = JSON.parse(JSON.stringify(prev));
+    fn(next);
+    this.saveStore(next);
+    clearTimeout(this._tt);
+    this._tt = setTimeout(() => this.setState({ toast: null }), 6000);
+    this.setState({ data: next, toast: { text, prev }, menu: null, sheet: null });
+  }
+  undoChange() { const t = this.state.toast; if (!t) return; this.saveStore(t.prev); clearTimeout(this._tt); this.setState({ data: t.prev, toast: null }); }
+  componentDidMount() { this._onStorage = (e) => { if (e.key === 'enacted.v1') this.setState({ data: this.loadStore() }); }; try { window.addEventListener('storage', this._onStorage); } catch (e) {} }
+  componentWillUnmount() { try { window.removeEventListener('storage', this._onStorage); } catch (e) {} clearTimeout(this._tt); clearTimeout(this._t); }
+  renderVals() {
+    const LV = { Nation: { solid: '#5B5BD6', ink: '#FFFFFF', icon: 'nation' }, State: { solid: '#0B7F72', ink: '#FFFFFF', icon: 'state' }, County: { solid: '#F5B83D', ink: '#16181D', icon: 'county' }, City: { solid: '#C93A6E', ink: '#FFFFFF', icon: 'city' } };
+    const PL = [
+      { pk: 'decatur', name: 'Decatur', level: 'City', count: 14 },
+      { pk: 'dekalb', name: 'DeKalb County', level: 'County', count: 31 },
+      { pk: 'ga', name: 'Georgia', level: 'State', count: 212 },
+      { pk: 'us', name: 'Congress', level: 'Nation', count: 168 }
+    ];
+    const TI = { Housing: 'housing', Taxes: 'taxes', Transportation: 'transportation', Environment: 'environment', Labor: 'labor', Health: 'health', Education: 'education', Safety: 'safety', Business: 'business', Veterans: 'veterans' };
+    const AL = [['feed', 'Just my feed', 'No notifications'], ['passed', 'When something passes', 'One alert per new law'], ['effect', 'When it takes effect', 'A heads-up on the start date']];
+    const s = this.state;
+    const pickedN = PL.filter((p) => s.picked[p.pk]).length;
+    const topicN = Object.keys(s.topics).length;
+    const places = PL.map((p) => { const on = !!s.picked[p.pk]; const c = LV[p.level]; return { ...p, ...c, checked: on ? 'true' : 'false', border: on ? '1px solid #16181D' : '1px solid #E7E6E1', boxBorder: on ? '#16181D' : '#C9C7BF', boxBg: on ? '#16181D' : '#FFFFFF', tick: on ? '1' : '0', pick: () => this.setState({ picked: { ...this.state.picked, [p.pk]: !on } }) }; });
+    const topics = Object.keys(TI).map((name) => { const on = !!s.topics[name]; return { name, icon: TI[name], pressed: on ? 'true' : 'false', border: on ? '#16181D' : '#E7E6E1', bg: on ? '#16181D' : '#FFFFFF', fg: on ? '#FFFFFF' : '#16181D', pick: () => { const x = { ...this.state.topics }; if (x[name]) delete x[name]; else x[name] = true; this.setState({ topics: x }); } }; });
+    const alertOpts = AL.map(([k, title, desc]) => { const on = s.alerts === k; return { title, desc, checked: on ? 'true' : 'false', border: on ? '2px solid #16181D' : '1px solid #E7E6E1', dot: on ? '5px solid #16181D' : '2px solid #C9C7BF', pick: () => this.setState({ alerts: k }) }; });
+    const blocked = s.step === 1 && pickedN === 0;
+    const finish = () => {
+      const tl = Object.keys(this.state.topics);
+      const follows = PL.filter((p) => this.state.picked[p.pk]).map((p) => ({ id: 'p-' + p.pk, kind: 'place', pk: p.pk, name: p.name, level: p.level, scope: 'only', alerts: this.state.alerts, topics: tl }));
+      this.saveStore({ follows, muted: [], hidden: [] });
+    };
+    return {
+      step: s.step,
+      bars: [1, 2, 3].map((i) => ({ bg: i <= s.step ? '#16181D' : '#E2E0D9' })),
+      backVis: s.step > 1 ? 'visible' : 'hidden',
+      back: () => this.setState({ step: Math.max(1, this.state.step - 1) }),
+      s1: s.step === 1, s2: s.step === 2, s3: s.step === 3,
+      query: s.query,
+      setQuery: (e) => this.setState({ query: e && e.target ? e.target.value : '' }),
+      locate: () => this.setState({ located: true, query: 'Decatur, GA' }),
+      located: s.located,
+      home: 'Decatur, GA',
+      places,
+      pickedCount: pickedN,
+      topics,
+      topicNote: topicN ? topicN + (topicN === 1 ? ' topic' : ' topics') + ' from your places. Change it any time.' : 'Nothing picked: you’ll see every topic.',
+      alertOpts,
+      storedLine: pickedN + (pickedN === 1 ? ' place, ' : ' places, ') + (topicN ? topicN + (topicN === 1 ? ' topic, ' : ' topics, ') : 'all topics, ') + 'your alert choice',
+      downloadLine: 'Public law updates for Georgia and Congress, about 2 MB a month',
+      notLast: s.step < 3, isLast: s.step === 3,
+      nextLabel: blocked ? 'Pick at least one place' : 'Continue',
+      nextBg: blocked ? '#9A9CA5' : '#16181D',
+      nextDisabled: blocked ? 'true' : 'false',
+      next: () => { if (!blocked) this.setState({ step: this.state.step + 1 }); },
+      finish
+    };
+  }
+}
+</script>
+</body>
+</html>

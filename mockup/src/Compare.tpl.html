@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Compare</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+%%FONT%%
+<style>
+%%CSS%%
+.cgrid{grid-template-columns:200px repeat(var(--n),minmax(220px,1fr))}.cc{border-bottom:1px solid #EFEEE9;min-width:0}.cc.last{border-bottom:0}.cc.lab{position:sticky;left:0;z-index:1;background:#FFFFFF}
+.addm button:hover{background:#F3F1EA}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #FAFAF7; color: #16181D; font-family: Inter, system-ui, sans-serif; font-size: 15px">
+%%HEADER%%
+
+<main class="pg pt" style="max-width: 1280px; margin: 0 auto; padding: 36px 32px 72px; box-sizing: border-box">
+<h1 class="h1" style="margin: 0 0 8px; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 54px; line-height: 1.04">Compare</h1>
+<p class="lead2" style="margin: 0; max-width: 620px; font-size: 16px; line-height: 1.5; color: #3D404A">One topic, side by side. See how places handle the same question and where the rules differ.</p>
+
+<div style="margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px">
+<div class="seg" role="group" aria-label="Topic" style="display: flex; gap: 2px; padding: 4px; background: #EFEEE9; border-radius: 999px">
+<sc-for list="{{topics}}" as="t" hint-placeholder-count="2">
+<button onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" style="display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 16px; border-radius: 999px; border: 1px solid {{t.border}}; background: {{t.bg}}; color: {{t.fg}}; font-size: 14px; font-weight: 500; white-space: nowrap"><span class="ic i-housing" style="width: 14px; height: 14px"></span>{{t.name}}</button>
+</sc-for>
+</div>
+<button onClick="{{tgDiff}}" role="switch" aria-checked="{{diffOn}}" style="display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 4px; border: 0; background: none; font-size: 14px; font-weight: 500; color: #16181D">
+<span class="track" style="width: 40px; height: 24px; box-sizing: border-box; padding: 3px; border-radius: 999px; background: {{diffTrack}}; display: flex"><span class="knob" style="transform: translateX({{diffKnob}}); width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 2px rgba(22, 24, 29, 0.25)"></span></span>Only show differences
+</button>
+<span style="flex: 1"></span>
+<span style="font-size: 13px; color: #6B7080">{{placeCount}} of 4 places</span>
+</div>
+
+<div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; position: relative">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="4">
+<span style="display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 4px 0 12px; border-radius: 999px; background: {{c.tint}}; color: {{c.deep}}; font-size: 13.5px; font-weight: 600"><span style="width: 7px; height: 7px; border-radius: 50%; background: {{c.hue}}"></span>{{c.name}}<button onClick="{{c.remove}}" aria-label="Remove {{c.name}}" style="width: 30px; height: 30px; border: 0; border-radius: 999px; background: transparent; display: grid; place-items: center; color: {{c.deep}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></span>
+</sc-for>
+<sc-if value="{{canAdd}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{tgAdd}}" aria-expanded="{{addExp}}" style="display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px; border-radius: 999px; border: 1px dashed #9A9CA5; background: #FFFFFF; font-size: 13.5px; font-weight: 600; color: #16181D"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add place</button>
+</sc-if>
+<sc-if value="{{addOpen}}" hint-placeholder-val="{{ false }}">
+<div class="addm" role="menu" style="position: absolute; top: 46px; left: 0; z-index: 10; width: 260px; padding: 6px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E7E6E1; box-shadow: 0 12px 32px rgba(22, 24, 29, 0.14)">
+<sc-for list="{{addable}}" as="a" hint-placeholder-count="3">
+<button role="menuitem" onClick="{{a.add}}" style="width: 100%; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 10px; border: 0; border-radius: 10px; background: transparent; text-align: left; font-size: 14px; color: #16181D"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{a.hue}}"></span><span style="flex: 1">{{a.name}}</span><span style="font-size: 12px; color: #6B7080">{{a.hint}}</span></button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+
+<div class="cmp-box" style="margin-top: 20px; overflow-x: auto; background: #FFFFFF; border: 1px solid #E7E6E1; border-radius: 22px">
+<div role="table" aria-label="{{caption}}" class="cgrid" style="--n: {{n}}; display: grid; font-size: 14px">
+<div role="row" style="display: contents">
+<div role="columnheader" class="cc lab" style="padding: 20px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7080; display: flex; align-items: flex-end">{{topicName}}</div>
+<sc-for list="{{cols}}" as="c" hint-placeholder-count="4">
+<div role="columnheader" class="cc" style="padding: 20px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start">
+<span style="display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 999px; background: {{c.tint}}; color: {{c.deep}}; font-size: 12px; font-weight: 600"><span style="width: 6px; height: 6px; border-radius: 50%; background: {{c.hue}}"></span>{{c.level}}</span>
+<span class="cmp-name" style="font-family: 'Instrument Serif', serif; font-size: 28px; line-height: 1.05">{{c.name}}</span>
+<sc-if value="{{c.has}}" hint-placeholder-val="{{ true }}"><a href="Law.dc.html" style="font-size: 13.5px; line-height: 1.35; font-weight: 500; color: #3E3EA8">{{c.title}}</a></sc-if>
+<sc-if value="{{c.none}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13.5px; color: #6B7080">Nothing passed on this yet</span></sc-if>
+</div>
+</sc-for>
+</div>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+<div role="row" style="display: contents">
+<div role="rowheader" class="cc lab" style="padding: 14px 20px; font-size: 13.5px; font-weight: 600; color: #16181D">{{r.label}}<span style="display: block; margin-top: 2px; font-size: 12px; font-weight: 400; color: #6B7080">{{r.hint}}</span></div>
+<sc-for list="{{r.cells}}" as="v" hint-placeholder-count="4">
+<div role="cell" class="cc" style="padding: 14px 20px; color: {{v.fg}}; background: {{v.bg}}; line-height: 1.45"><sc-if value="{{v.pill}}" hint-placeholder-val="{{ false }}"><span style="display: inline-block; padding: 3px 10px; border-radius: 999px; background: {{v.pillBg}}; color: {{v.pillFg}}; border: 1px solid {{v.pillBorder}}; font-size: 13px; font-weight: 500">{{v.text}}</span></sc-if><sc-if value="{{v.plain}}" hint-placeholder-val="{{ true }}">{{v.text}}</sc-if></div>
+</sc-for>
+</div>
+</sc-for>
+<div role="row" style="display: contents">
+<div role="rowheader" class="cc lab last" style="padding: 14px 20px; font-size: 13.5px; font-weight: 600">Official text</div>
+<sc-for list="{{cols}}" as="c" hint-placeholder-count="4">
+<div role="cell" class="cc last" style="padding: 14px 20px">
+<sc-if value="{{c.has}}" hint-placeholder-val="{{ true }}"><a href="Law.dc.html" style="display: inline-flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #3E3EA8">{{c.id}}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a></sc-if>
+<sc-if value="{{c.none}}" hint-placeholder-val="{{ false }}"><button onClick="{{c.follow}}" style="display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid {{c.fBorder}}; background: {{c.fBg}}; font-size: 12.5px; font-weight: 600; color: #16181D">{{c.fLabel}}</button></sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+<sc-if value="{{hiddenNote}}" hint-placeholder-val="{{ false }}"><p style="margin: 10px 0 0; font-size: 13px; color: #6B7080">{{hiddenText}}</p></sc-if>
+
+<div style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px">
+<div style="flex: 1 1 320px; display: flex; gap: 12px; padding: 16px 18px; border-radius: 16px; background: #EFEEE9; font-size: 13.5px; line-height: 1.5; color: #3D404A"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16181D" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></svg><span>Each cell is written from the law’s official text. Rules can have exceptions, so check the text before relying on a detail.</span></div>
+<div style="flex: 1 1 320px; display: flex; gap: 12px; padding: 16px 18px; border-radius: 16px; background: #EFEEE9; font-size: 13.5px; line-height: 1.5; color: #3D404A"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16181D" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: none; margin-top: 1px"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg><span>This comparison lives in the page link, so you can share it. Nothing about it is saved to an account.</span></div>
+</div>
+</main>
+%%FOOTER%%
+%%TOAST%%
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { data: this.loadStore(), topic: 'str', places: { str: ['dekalb', 'austin', 'savannah', 'tucker'], adu: ['decatur', 'atlanta', 'austin', 'dekalb'] }, diff: false, add: false, toast: null };
+  }
+%%STORE%%
+  renderVals() {
+    const PL = {
+      dekalb: ['DeKalb County, GA', 'County'], decatur: ['Decatur, GA', 'City'], tucker: ['Tucker, GA', 'City'], atlanta: ['Atlanta, GA', 'City'],
+      savannah: ['Savannah, GA', 'City'], austin: ['Austin, TX', 'City'], ga: ['Georgia', 'State']
+    };
+    const LV = { State: ['#0E9384', '#E3F4F2', '#0A6B60'], County: ['#E0A21B', '#FCF1D6', '#7A5306'], City: ['#D6457A', '#FBE8EF', '#A02A58'] };
+    const TOPICS = {
+      str: { name: 'Short-term rentals', fields: [['status', 'Status', ''], ['adopted', 'Adopted', ''], ['who', 'Who registers', ''], ['fee', 'Yearly fee', 'Per rental unit'], ['cap', 'Limit on rentals', ''], ['owner', 'Host must live there', ''], ['contact', 'Local contact', 'Reachable during stays'], ['fine', 'Fine without one', '']],
+        data: {
+          dekalb: { title: 'Short-term rental registration', id: 'Ord. 2026-109', status: 'From Jan 1, 2027', adopted: 'Nov 11, 2026', who: 'Every host, yearly', fee: '$150', cap: 'None', owner: 'No', contact: 'Yes, 24/7 phone', fine: '$500 a day' },
+          austin: { title: 'Short-term rental density limits', id: 'Ord. 20261022-077', status: 'From Feb 1, 2027', adopted: 'Oct 22, 2026', who: 'Every host, yearly', fee: '$300', cap: 'Three whole-home rentals per block face', owner: 'No', contact: 'Yes, 24/7 phone', fine: '$1,000 a day' },
+          savannah: { title: 'Short-term vacation rental certificates', id: 'Ord. 2026-0412', status: 'In effect', adopted: 'Jun 9, 2026', who: 'Every host, yearly', fee: '$250', cap: '20% of homes per ward', owner: 'Only in some wards', contact: 'Yes, within 25 miles', fine: '$500 a day' },
+          atlanta: { title: 'Short-term rental licensing', id: 'Ord. 26-O-1188', status: 'In effect', adopted: 'Mar 2, 2026', who: 'Every host, yearly', fee: '$150', cap: 'Your home plus one more', owner: 'For the second rental, no', contact: 'Yes, 24/7 phone', fine: '$500 a day' }
+        } },
+      adu: { name: 'Backyard homes', fields: [['status', 'Status', ''], ['adopted', 'Adopted', ''], ['right', 'Allowed without a variance', ''], ['size', 'Largest size', ''], ['owner', 'Owner must live on site', ''], ['parking', 'Parking required', ''], ['str', 'Can be a short-term rental', '']],
+        data: {
+          decatur: { title: 'Accessory dwelling units allowed by right', id: 'Ord. O-26-31', status: 'From Jan 1, 2027', adopted: 'Nov 18, 2026', right: 'Yes', size: '850 sq ft or half the main home', owner: 'No', parking: 'None', str: 'No' },
+          atlanta: { title: 'Backyard home rules eased', id: 'Ord. 26-O-1021', status: 'In effect', adopted: 'Feb 17, 2026', right: 'Yes, most residential zones', size: '750 sq ft', owner: 'No', parking: 'None near transit', str: 'No' },
+          austin: { title: 'More homes per lot', id: 'Ord. 20260514-012', status: 'In effect', adopted: 'May 14, 2026', right: 'Yes, up to three homes per lot', size: '1,100 sq ft', owner: 'No', parking: 'None', str: 'Yes, with a license' }
+        } }
+    };
+    const s = this.state;
+    const d = s.data;
+    const T = TOPICS[s.topic];
+    const keys = s.places[s.topic];
+    const cols = keys.map((k) => {
+      const [name, level] = PL[k];
+      const law = T.data[k];
+      const pk = k;
+      const fol = d.follows.find((f) => f.kind === 'place' && f.pk === pk);
+      const lab = name.split(',')[0];
+      return { k, name, level, hue: LV[level][0], tint: LV[level][1], deep: LV[level][2], has: !!law, none: !law, title: law ? law.title : '', id: law ? law.id : '', law,
+        fLabel: fol ? 'Following ' + lab : 'Follow ' + lab, fBorder: fol ? '#16181D' : '#F5B83D', fBg: fol ? '#FFFFFF' : '#F5B83D',
+        follow: () => fol ? this.change('Unfollowed ' + lab, (x) => { x.follows = x.follows.filter((f) => f.id !== fol.id); })
+          : this.change('Following ' + lab, (x) => { x.follows.push({ id: 'p-' + pk, kind: 'place', pk, name: lab, level, scope: 'only', alerts: 'passed', topics: [] }); }) };
+    });
+    const withLaw = cols.filter((c) => c.has);
+    let hidden = 0;
+    const rows = T.fields.map(([f, label, hint]) => {
+      const vals = withLaw.map((c) => c.law[f]);
+      const same = vals.length > 1 && vals.every((v) => v === vals[0]);
+      if (s.diff && same) { hidden++; return null; }
+      const cells = cols.map((c) => {
+        const v = c.law ? c.law[f] : (f === 'status' ? 'No law yet' : '—');
+        const isStatus = f === 'status' && c.law;
+        const soon = isStatus && v.startsWith('From');
+        return { text: v, pill: !!isStatus, plain: !isStatus, pillBg: soon ? '#FFFFFF' : '#DCF5D0', pillFg: soon ? '#16181D' : '#2E6B12', pillBorder: soon ? '#16181D' : '#DCF5D0', fg: c.law ? '#16181D' : '#9A9CA5', bg: c.law && !same && withLaw.length > 1 && s.diff ? '#FFFDF5' : 'transparent' };
+      });
+      return { label, hint, cells };
+    }).filter(Boolean);
+    const avail = ['dekalb', 'decatur', 'tucker', 'atlanta', 'savannah', 'austin'].filter((k) => !keys.includes(k));
+    const setPlaces = (arr) => this.setState({ places: { ...this.state.places, [s.topic]: arr }, add: false });
+    return {
+      followCount: d.follows.length,
+      topics: Object.keys(TOPICS).map((k) => { const v = s.topic === k; return { name: TOPICS[k].name, pressed: v ? 'true' : 'false', border: v ? '#E7E6E1' : 'transparent', bg: v ? '#FFFFFF' : 'transparent', fg: v ? '#16181D' : '#6B7080', pick: () => this.setState({ topic: k, add: false }) }; }),
+      topicName: T.name,
+      diffOn: s.diff ? 'true' : 'false', diffTrack: s.diff ? '#16181D' : '#C9C7BF', diffKnob: s.diff ? '16px' : '0px', tgDiff: () => this.setState({ diff: !this.state.diff }),
+      placeCount: keys.length,
+      chips: cols.map((c) => ({ name: c.name.split(',')[0], hue: c.hue, tint: c.tint, deep: c.deep, remove: () => setPlaces(keys.filter((k) => k !== c.k)) })),
+      canAdd: keys.length < 4 && avail.length > 0,
+      addOpen: s.add && keys.length < 4, addExp: s.add ? 'true' : 'false', tgAdd: () => this.setState({ add: !this.state.add }),
+      addable: avail.map((k) => ({ name: PL[k][0], hue: LV[PL[k][1]][0], hint: T.data[k] ? 'Has a law' : 'Nothing yet', add: () => setPlaces([...keys, k]) })),
+      n: keys.length,
+      caption: T.name + ' compared across ' + cols.map((c) => c.name).join(', '),
+      cols,
+      rows,
+      hiddenNote: s.diff && hidden > 0,
+      hiddenText: hidden + (hidden === 1 ? ' row is' : ' rows are') + ' hidden because every place says the same thing.',
+      hasToast: !!s.toast,
+      toastText: s.toast ? s.toast.text : '',
+      undo: () => this.undoChange()
+    };
+  }
+}
+</script>
+</body>
+</html>

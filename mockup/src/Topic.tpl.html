@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Housing</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+%%FONT%%
+<style>
+%%CSS%%
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #FAFAF7; color: #16181D; font-family: Inter, system-ui, sans-serif; font-size: 15px">
+%%HEADER%%
+
+<main class="pg pt" style="max-width: 1280px; margin: 0 auto; padding: 28px 32px 72px; box-sizing: border-box">
+<nav aria-label="Breadcrumb" style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #6B7080"><a href="Topics.dc.html" style="color: #3E3EA8; font-weight: 500">Topics</a><span aria-hidden="true">/</span><span aria-current="page">Housing</span></nav>
+
+<section style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 28px; align-items: stretch">
+<div style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 14px">
+<span style="width: 56px; height: 56px; flex: none; border-radius: 16px; background: #16181D; color: #FFFFFF; display: grid; place-items: center"><span class="ic i-housing" style="width: 28px; height: 28px; opacity: 1"></span></span>
+<h1 class="h1" style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 64px; line-height: 1">Housing</h1>
+</div>
+<p class="lead2" style="margin: 0; max-width: 600px; font-size: 17px; line-height: 1.5; color: #3D404A">Zoning, renting, short-term rentals and backyard homes: the laws that change where and how people live.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: #3D404A">
+<span><span style="font-family: 'JetBrains Mono', monospace; font-weight: 500; color: #16181D">612</span> laws in 2026</span>
+<span><span style="font-family: 'JetBrains Mono', monospace; font-weight: 500; color: #16181D">41</span> this month</span>
+<span><span style="font-family: 'JetBrains Mono', monospace; font-weight: 500; color: #16181D">{{soonCount}}</span> taking effect soon</span>
+</div>
+
+<div style="margin-top: 4px; padding: 16px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E7E6E1; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7080">Follow Housing in</span>
+<sc-if value="{{hasMine}}" hint-placeholder-val="{{ true }}"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: #2E6B12"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2E6B12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>In your feed: {{mineText}}</span></sc-if>
+</div>
+<div role="radiogroup" aria-label="Area" style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{areas}}" as="a" hint-placeholder-count="4">
+<button role="radio" aria-checked="{{a.checked}}" onClick="{{a.pick}}" style="display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid {{a.border}}; background: {{a.bg}}; color: {{a.fg}}; font-size: 13.5px; font-weight: 500"><sc-if value="{{a.isOn}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></sc-if>{{a.name}}</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<button onClick="{{followAct}}" style="height: 44px; padding: 0 18px; border-radius: 999px; border: {{followBorder}}; background: {{followBg}}; color: {{followFg}}; font-size: 14px; font-weight: 600">{{followLabel}}</button>
+<span style="font-size: 12.5px; color: #6B7080">Saved on this device only</span>
+</div>
+</div>
+</div>
+<div class="ph ph-cottage hero-ph" role="img" aria-label="A small backyard home behind a main house" style="flex: 1 1 380px; min-height: 340px; border-radius: 22px"></div>
+</section>
+
+<div class="tiles" style="margin-top: 28px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{tiles}}" as="t" hint-placeholder-count="4">
+<button class="tile" onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" style="--i: {{$index}}; display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border: 2px solid {{t.ring}}; border-radius: 18px; background: {{t.solid}}; color: {{t.ink}}; text-align: left">
+<span style="display: flex; justify-content: space-between; align-items: center; width: 100%"><span class="ic i-{{t.licon}}" style="width: 22px; height: 22px; opacity: 1"></span><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase">{{t.level}}</span></span>
+<span class="tile-n" style="font-family: 'Instrument Serif', serif; font-size: 44px; line-height: 1">{{t.count}}</span>
+<span class="tile-l" style="font-size: 13px">{{t.label}}</span>
+</button>
+</sc-for>
+</div>
+
+<div class="cols" style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px">
+<h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 32px">Latest housing laws</h2>
+<span style="font-size: 13px; color: #6B7080">{{listCount}}</span>
+</div>
+<div class="frail" role="group" aria-label="Subtopic">
+<sc-for list="{{subs}}" as="sb" hint-placeholder-count="5">
+<button onClick="{{sb.pick}}" aria-pressed="{{sb.pressed}}" style="display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid {{sb.border}}; background: {{sb.bg}}; color: {{sb.fg}}; font-size: 13.5px; font-weight: 500; white-space: nowrap">{{sb.name}}<span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; opacity: 0.7">{{sb.n}}</span></button>
+</sc-for>
+</div>
+<sc-for list="{{laws}}" as="law" hint-placeholder-count="4">
+%%LAWCARD%%
+</sc-for>
+<sc-if value="{{noLaws}}" hint-placeholder-val="{{ false }}"><div style="padding: 32px; border: 1px dashed #C9C7BF; border-radius: 18px; text-align: center; color: #6B7080">No housing laws match. <button onClick="{{clearFilters}}" style="border: 0; background: none; padding: 0; font: inherit; font-weight: 600; color: #3E3EA8">Clear filters</button></div></sc-if>
+
+<div style="margin-top: 12px; border-top: 1px solid #E7E6E1">
+<button onClick="{{tgAbout}}" aria-expanded="{{aboutExp}}" style="width: 100%; min-height: 56px; padding: 0; border: 0; background: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; font-size: 16px; font-weight: 600; color: #16181D">What counts as a housing law<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B7080" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="transform: rotate({{aboutRot}})"><path d="M6 9l6 6 6-6"></path></svg></button>
+<sc-if value="{{aboutOpen}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 0 0 18px; font-size: 14.5px; line-height: 1.6; color: #3D404A; max-width: 680px">
+<p style="margin: 0 0 8px">A law lands here when its main effect is on homes or the people living in them: what can be built, who can rent and on what terms, and help for people without stable housing.</p>
+<p style="margin: 0">Property tax laws sit under Taxes, and building codes under Infrastructure, unless they mainly change rents or what can be built. A law can carry two topics.</p>
+</div>
+</sc-if>
+</div>
+<div style="border-top: 1px solid #E7E6E1; border-bottom: 1px solid #E7E6E1">
+<button onClick="{{tgRel}}" aria-expanded="{{relExp}}" style="width: 100%; min-height: 56px; padding: 0; border: 0; background: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; font-size: 16px; font-weight: 600; color: #16181D">Related topics<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B7080" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="transform: rotate({{relRot}})"><path d="M6 9l6 6 6-6"></path></svg></button>
+<sc-if value="{{relOpen}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; padding: 0 0 18px">
+<a href="Topics.dc.html" style="display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #E7E6E1; background: #FFFFFF; font-size: 13.5px"><span class="ic i-taxes" style="width: 14px; height: 14px"></span>Taxes</a>
+<a href="Topics.dc.html" style="display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #E7E6E1; background: #FFFFFF; font-size: 13.5px"><span class="ic i-infrastructure" style="width: 14px; height: 14px"></span>Infrastructure</a>
+<a href="Topics.dc.html" style="display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #E7E6E1; background: #FFFFFF; font-size: 13.5px"><span class="ic i-business" style="width: 14px; height: 14px"></span>Business</a>
+</div>
+</sc-if>
+</div>
+</div>
+
+<aside class="rail-r" style="flex: 1 1 320px; max-width: 380px; display: flex; flex-direction: column; gap: 16px">
+<section style="padding: 20px; border-radius: 20px; background: #FFFFFF; border: 1px solid #E7E6E1">
+<h2 style="margin: 0 0 4px; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 26px">Taking effect soon</h2>
+<p style="margin: 0 0 12px; font-size: 13px; color: #6B7080">Housing laws with a start date ahead</p>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{soon}}" as="x" hint-placeholder-count="4">
+<a href="Law.dc.html" style="display: flex; align-items: center; gap: 12px">
+<span style="width: 48px; height: 52px; flex: none; border-radius: 10px; background: {{x.tint}}; color: {{x.deep}}; display: flex; flex-direction: column; align-items: center; justify-content: center"><span style="font-size: 10px; font-weight: 600; letter-spacing: 0.06em">{{x.mon}}</span><span style="font-family: 'Instrument Serif', serif; font-size: 22px; line-height: 1">{{x.day}}</span></span>
+<span style="min-width: 0"><span style="display: block; font-size: 14px; font-weight: 500; line-height: 1.3">{{x.title}}</span><span style="display: block; margin-top: 2px; font-size: 12px; color: #6B7080">{{x.place}}</span></span>
+</a>
+</sc-for>
+</div>
+<a href="Calendar.dc.html" style="display: inline-block; margin-top: 14px; font-size: 13.5px; font-weight: 600; color: #3E3EA8">Open calendar</a>
+</section>
+
+<a href="Compare.dc.html" style="display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 20px; background: #0B7F72; color: #FFFFFF">
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85">Compare</span>
+<span style="font-family: 'Instrument Serif', serif; font-size: 26px; line-height: 1.1">Short-term rental rules, side by side</span>
+<span style="font-size: 13.5px; line-height: 1.45; opacity: 0.92">DeKalb County, Austin, Savannah and Tucker: fees, caps and who has to register.</span>
+<span style="align-self: flex-start; margin-top: 4px; display: inline-flex; align-items: center; height: 38px; padding: 0 14px; border-radius: 999px; background: #FFFFFF; color: #0A6B60; font-size: 13.5px; font-weight: 600">Compare places</span>
+</a>
+
+<section style="padding: 20px; border-radius: 20px; background: #FFFFFF; border: 1px solid #E7E6E1">
+<h2 style="margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7080">Most active places in 2026</h2>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{active}}" as="p" hint-placeholder-count="5">
+<div style="display: grid; grid-template-columns: 110px minmax(0, 1fr) 28px; align-items: center; gap: 10px; font-size: 13px">
+<span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{p.name}}</span>
+<span style="height: 8px; border-radius: 4px; background: #EFEEE9; overflow: hidden"><span class="bar grow" style="--i: {{$index}}; display: block; height: 100%; width: {{p.w}}; border-radius: 4px; background: {{p.hue}}"></span></span>
+<span style="text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 12px">{{p.n}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+</aside>
+</div>
+</main>
+%%FOOTER%%
+%%TOAST%%
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2400}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const d = this.loadStore();
+    const mine = d.follows.find((f) => f.kind === 'topic' && f.topic === 'Housing');
+    this.state = { data: d, area: mine ? mine.area : 'ga', level: null, sub: 'All', about: false, rel: false, toast: null };
+  }
+%%STORE%%
+%%HELP%%
+  renderVals() {
+    const LAWS = %%LAWS%%;
+    const LVC = { Nation: ['#5B5BD6', '#FFFFFF', 'nation', 'national laws'], State: ['#0B7F72', '#FFFFFF', 'state', 'state laws'], County: ['#F5B83D', '#16181D', 'county', 'county ordinances'], City: ['#C93A6E', '#FFFFFF', 'city', 'city ordinances'] };
+    const AREAS = [['us', 'Anywhere'], ['ga', 'Georgia'], ['dekalb', 'DeKalb County'], ['decatur', 'Decatur']];
+    const s = this.state;
+    const d = s.data;
+    const housing = LAWS.filter((l) => l.topic === 'Housing');
+    const mine = d.follows.filter((f) => f.kind === 'topic' && f.topic === 'Housing');
+    const here = mine.find((f) => f.area === s.area);
+    const areaName = AREAS.find((a) => a[0] === s.area)[1];
+    const lbl = s.area === 'us' ? 'Housing anywhere' : 'Housing in ' + areaName;
+    const areas = AREAS.map(([k, name]) => { const on = s.area === k; const has = mine.some((f) => f.area === k); return { name, isOn: has, checked: on ? 'true' : 'false', border: on ? '#16181D' : '#E7E6E1', bg: on ? '#16181D' : '#FFFFFF', fg: on ? '#FFFFFF' : '#16181D', pick: () => this.setState({ area: k }) }; });
+    const counts = { Nation: 3, State: 14, County: 9, City: 12 };
+    const tiles = Object.keys(LVC).map((lv) => { const on = s.level === lv; return { level: lv, count: counts[lv], label: LVC[lv][3], solid: LVC[lv][0], ink: LVC[lv][1], licon: LVC[lv][2], ring: on ? '#16181D' : LVC[lv][0], pressed: on ? 'true' : 'false', pick: () => this.setState({ level: on ? null : lv }) }; });
+    const byLevel = housing.filter((l) => !s.level || l.level === s.level);
+    const SUBS = ['All', 'Renters', 'Zoning', 'Short-term rentals', 'Backyard homes'];
+    const subs = SUBS.map((name) => { const on = s.sub === name; return { name, n: name === 'All' ? byLevel.length : byLevel.filter((l) => l.sub === name).length, pressed: on ? 'true' : 'false', border: on ? '#16181D' : '#E7E6E1', bg: on ? '#16181D' : '#FFFFFF', fg: on ? '#FFFFFF' : '#16181D', pick: () => this.setState({ sub: name }) }; });
+    const shown = byLevel.filter((l) => s.sub === 'All' || l.sub === s.sub);
+    const MON = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+    const soonL = housing.filter((l) => l.eff && l.eff > '2026-11-28').sort((a, b) => (a.eff < b.eff ? -1 : 1));
+    const soon = soonL.slice(0, 5).map((l) => { const x = this.decoLaw(l); return { title: l.title, place: l.place, tint: x.tint, deep: x.deep, mon: MON[Number(l.eff.slice(5, 7)) - 1], day: Number(l.eff.slice(8, 10)) }; });
+    const ACT = [['Atlanta', 6, '#D6457A'], ['Austin', 5, '#D6457A'], ['DeKalb County', 4, '#E0A21B'], ['Georgia', 3, '#0E9384'], ['Decatur', 3, '#D6457A']];
+    const flip = (k) => () => this.setState({ [k]: !this.state[k] });
+    return {
+      followCount: d.follows.length,
+      soonCount: soonL.length,
+      hasMine: mine.length > 0,
+      mineText: mine.map((f) => this.label(f)).join(', '),
+      areas,
+      followLabel: here ? 'Unfollow ' + lbl : 'Follow ' + lbl,
+      followBg: here ? '#FFFFFF' : '#F5B83D', followFg: here ? '#A02A58' : '#16181D', followBorder: here ? '1px solid #C93A6E' : '1px solid #F5B83D',
+      followAct: () => here
+        ? this.change('Unfollowed ' + lbl, (x) => { x.follows = x.follows.filter((f) => f.id !== here.id); })
+        : this.change('Following ' + lbl, (x) => { x.follows.push({ id: 't-housing-' + s.area, kind: 'topic', topic: 'Housing', area: s.area, areaName: s.area === 'us' ? 'anywhere' : areaName, alerts: 'feed' }); }),
+      tiles,
+      subs,
+      laws: shown.map((l) => this.decoLaw(l)),
+      listCount: shown.length + (shown.length === 1 ? ' law' : ' laws') + (s.level ? ' · ' + s.level.toLowerCase() + ' only' : ''),
+      noLaws: shown.length === 0,
+      clearFilters: () => this.setState({ level: null, sub: 'All' }),
+      soon,
+      active: ACT.map(([name, n, hue]) => ({ name, n, hue, w: Math.round((n / 6) * 100) + '%' })),
+      aboutOpen: s.about, aboutExp: s.about ? 'true' : 'false', aboutRot: s.about ? '180deg' : '0deg', tgAbout: flip('about'),
+      relOpen: s.rel, relExp: s.rel ? 'true' : 'false', relRot: s.rel ? '180deg' : '0deg', tgRel: flip('rel'),
+      hasToast: !!s.toast,
+      toastText: s.toast ? s.toast.text : '',
+      undo: () => this.undoChange()
+    };
+  }
+}
+</script>
+</body>
+</html>

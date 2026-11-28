@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Topics</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+%%FONT%%
+<style>
+%%CSS%%
+.tcard{position:relative;transition:border-color .15s ease}.tcard:hover{border-color:#C9C7BF}.tcard-a::after{content:"";position:absolute;inset:0;border-radius:18px}.tfol{position:relative;z-index:1}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #FAFAF7; color: #16181D; font-family: Inter, system-ui, sans-serif; font-size: 15px">
+%%HEADER%%
+
+<main class="pg pt" style="max-width: 1280px; margin: 0 auto; padding: 36px 32px 72px; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px">
+<div style="flex: 1 1 420px">
+<h1 class="h1" style="margin: 0 0 8px; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 54px; line-height: 1.04">Topics</h1>
+<p class="lead2" style="margin: 0; max-width: 560px; font-size: 16px; line-height: 1.5; color: #3D404A">Follow a subject everywhere, or only where you live. Counts are laws passed in 2026.</p>
+</div>
+<div class="seg" role="group" aria-label="Count laws in" style="display: flex; gap: 2px; padding: 4px; background: #EFEEE9; border-radius: 999px">
+<sc-for list="{{scopes}}" as="sc" hint-placeholder-count="3">
+<button onClick="{{sc.pick}}" aria-pressed="{{sc.pressed}}" style="height: 36px; padding: 0 16px; border-radius: 999px; border: 1px solid {{sc.border}}; background: {{sc.bg}}; color: {{sc.fg}}; font-size: 14px; font-weight: 500; white-space: nowrap">{{sc.name}}</button>
+</sc-for>
+</div>
+</div>
+
+<section class="feat" style="margin-top: 28px; display: flex; flex-wrap: wrap; border-radius: 22px; overflow: hidden; background: #16181D; color: #FFFFFF">
+<span class="ph ph-cottage feat-ph" role="img" aria-label="Small backyard home" style="flex: 1 1 340px; min-height: 260px"></span>
+<div class="feat-tx" style="flex: 1 1 420px; padding: 32px 36px; display: flex; flex-direction: column; gap: 12px; justify-content: center">
+<span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: #F5B83D; color: #16181D; font-size: 12px; font-weight: 600"><span class="ic i-housing" style="width: 13px; height: 13px; opacity: 1"></span>Busiest this month</span>
+<h2 class="h2" style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 38px; line-height: 1.08">Housing: {{featCount}} laws {{scopeIn}} this year, from backyard homes to rental rules</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px">
+<a href="Topic.dc.html" style="display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 999px; background: #FFFFFF; color: #16181D; font-size: 14px; font-weight: 600">Open Housing</a>
+<a href="Compare.dc.html" style="display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #4A4D57; color: #FFFFFF; font-size: 14px; font-weight: 600">Compare rental rules</a>
+</div>
+</div>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin: 36px 0 14px">
+<h2 style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7080">All topics · {{scopeName}}</h2>
+<div aria-label="Bar colors" style="display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: #6B7080">
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #5B5BD6"></span>Nation</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #0E9384"></span>State</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #E0A21B"></span>County</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #D6457A"></span>City</span>
+</div>
+</div>
+
+<div class="tgrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px">
+<sc-for list="{{topics}}" as="t" hint-placeholder-count="11">
+<div class="tcard" style="--i: {{$index}}; display: flex; flex-direction: column; gap: 10px; padding: 18px; background: #FFFFFF; border: 1px solid #E7E6E1; border-radius: 18px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px">
+<span style="width: 44px; height: 44px; border-radius: 12px; background: #F3F1EA; display: grid; place-items: center"><span class="ic i-{{t.icon}}" style="width: 22px; height: 22px"></span></span>
+<button class="tfol" onClick="{{t.toggle}}" aria-pressed="{{t.pressed}}" aria-label="{{t.followAria}}" style="display: inline-flex; align-items: center; gap: 5px; height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid {{t.fBorder}}; background: {{t.fBg}}; color: {{t.fFg}}; font-size: 12.5px; font-weight: 600"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.fIcon}}"></path></svg>{{t.fLabel}}</button>
+</div>
+<a class="tcard-a tc-name" href="Topic.dc.html" style="font-family: 'Instrument Serif', serif; font-size: 27px; line-height: 1.05; color: #16181D">{{t.name}}</a>
+<span style="font-size: 13.5px; color: #3D404A"><span style="font-family: 'JetBrains Mono', monospace; font-weight: 500; color: #16181D">{{t.count}}</span> laws<span class="tc-mo"> · {{t.month}} this month</span></span>
+<span class="tc-sub" style="font-size: 12.5px; line-height: 1.45; color: #6B7080">{{t.subs}}</span>
+<span class="tc-bar" role="img" aria-label="{{t.barLabel}}" style="display: flex; gap: 2px; height: 6px; margin-top: 2px">
+<span style="flex: {{t.n}}; border-radius: 3px; background: #5B5BD6"></span><span style="flex: {{t.s}}; border-radius: 3px; background: #0E9384"></span><span style="flex: {{t.c}}; border-radius: 3px; background: #E0A21B"></span><span style="flex: {{t.ci}}; border-radius: 3px; background: #D6457A"></span>
+</span>
+<sc-if value="{{t.hasElse}}" hint-placeholder-val="{{ false }}"><span class="tc-else" style="font-size: 12px; color: #6B7080">In your feed: {{t.elseText}}</span></sc-if>
+</div>
+</sc-for>
+</div>
+
+<div style="margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 16px 18px; border-radius: 16px; background: #EFEEE9; font-size: 13.5px; color: #3D404A">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16181D" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+<span style="flex: 1 1 260px">Following a topic here saves it on this device only. It covers the area you picked above.</span>
+<a href="Following.dc.html" style="font-weight: 600; color: #3E3EA8">Manage follows</a>
+</div>
+</main>
+%%FOOTER%%
+%%TOAST%%
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1700}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { data: this.loadStore(), scope: 'us', toast: null };
+  }
+%%STORE%%
+  renderVals() {
+    const T = [
+      ['Housing', 'housing', [612, 41, 9], [3, 14, 9, 12], 'Renters, zoning, short-term rentals, backyard homes'],
+      ['Taxes', 'taxes', [540, 33, 4], [6, 19, 5, 3], 'Sales tax, property tax, credits and holidays'],
+      ['Transportation', 'transportation', [488, 28, 6], [4, 9, 4, 7], 'Driving rules, transit, bikes, vehicles'],
+      ['Health', 'health', [455, 25, 3], [5, 12, 4, 1], 'Coverage, costs, public health, hospitals'],
+      ['Education', 'education', [431, 22, 4], [3, 15, 2, 1], 'Schools, funding, curriculum, colleges'],
+      ['Labor', 'labor', [377, 18, 2], [4, 10, 1, 1], 'Wages, leave, safety at work, unions'],
+      ['Environment', 'environment', [352, 17, 5], [2, 7, 5, 6], 'Trees, waste, water, energy, climate'],
+      ['Safety', 'safety', [341, 16, 4], [3, 11, 3, 5], 'Policing, courts, parks, emergency services'],
+      ['Infrastructure', 'infrastructure', [298, 14, 4], [5, 6, 4, 2], 'Water, broadband, roads, utilities'],
+      ['Business', 'business', [276, 12, 3], [2, 8, 2, 5], 'Licenses, permits, small business rules'],
+      ['Veterans', 'veterans', [118, 6, 1], [6, 4, 1, 0], 'Benefits, care, jobs and housing for veterans']
+    ];
+    const SC = [['us', 'Everywhere', 0], ['ga', 'Georgia', 1], ['dekalb', 'DeKalb County', 2]];
+    const AREA = { us: 'anywhere', ga: 'Georgia', dekalb: 'DeKalb County' };
+    const s = this.state;
+    const d = s.data;
+    const si = SC.find((x) => x[0] === s.scope);
+    const scopes = SC.map(([k, name]) => { const on = s.scope === k; return { name, pressed: on ? 'true' : 'false', border: on ? '#E7E6E1' : 'transparent', bg: on ? '#FFFFFF' : 'transparent', fg: on ? '#16181D' : '#6B7080', pick: () => this.setState({ scope: k }) }; });
+    const month = [1, 0.06, 0.25];
+    const topics = T.map(([name, icon, counts, split, subs]) => {
+      const n = counts[si[2]];
+      const mine = d.follows.filter((f) => f.kind === 'topic' && f.topic === name);
+      const here = mine.find((f) => f.area === s.scope);
+      const others = mine.filter((f) => f.area !== s.scope);
+      const sp = si[0] === 'us' ? split : si[0] === 'ga' ? [0, split[1] + split[0], split[2], split[3]] : [0, 0, split[2] + 1, split[3]];
+      const label = name + (s.scope === 'us' ? ' anywhere' : ' in ' + AREA[s.scope]);
+      return { name, icon, subs, count: n, month: Math.max(si[2] === 0 ? Math.round(n / 14) : si[2] === 1 ? Math.round(n / 9) : 1, 1),
+        n: sp[0], s: sp[1], c: sp[2], ci: sp[3], barLabel: 'By level: nation ' + sp[0] + ', state ' + sp[1] + ', county ' + sp[2] + ', city ' + sp[3],
+        pressed: here ? 'true' : 'false', fLabel: here ? 'Following' : 'Follow', followAria: (here ? 'Unfollow ' : 'Follow ') + label,
+        fBorder: here ? '#16181D' : '#E7E6E1', fBg: here ? '#16181D' : '#FFFFFF', fFg: here ? '#FFFFFF' : '#16181D', fIcon: here ? 'M5 12l5 5 9-10' : 'M12 5v14M5 12h14',
+        hasElse: others.length > 0, elseText: others.map((f) => this.label(f)).join(', '),
+        toggle: () => here
+          ? this.change('Unfollowed ' + label, (x) => { x.follows = x.follows.filter((f) => f.id !== here.id); })
+          : this.change('Following ' + label, (x) => { x.follows.push({ id: 't-' + icon + '-' + s.scope, kind: 'topic', topic: name, area: s.scope, areaName: AREA[s.scope], alerts: 'feed' }); })
+      };
+    });
+    return {
+      followCount: d.follows.length,
+      scopes,
+      scopeName: si[1],
+      scopeIn: s.scope === 'us' ? 'nationwide' : 'in ' + si[1],
+      featCount: T[0][2][si[2]],
+      topics,
+      hasToast: !!s.toast,
+      toastText: s.toast ? s.toast.text : '',
+      undo: () => this.undoChange()
+    };
+  }
+}
+</script>
+</body>
+</html>

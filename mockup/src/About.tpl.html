@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>About Enacted</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+%%FONT%%
+<style>
+%%CSS%%
+.anav a{display:block;padding:9px 12px;border-radius:10px}.anav a:hover{background:#EFEEE9;color:#16181D}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #FAFAF7; color: #16181D; font-family: Inter, system-ui, sans-serif; font-size: 15px">
+%%HEADER%%
+
+<main class="pg pt" style="max-width: 1280px; margin: 0 auto; padding: 36px 32px 72px; box-sizing: border-box">
+<div class="cols" style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<nav class="anav rail-l" aria-label="On this page" style="flex: 1 1 200px; max-width: 220px; display: flex; flex-direction: column; gap: 2px; font-size: 14.5px">
+<span style="padding: 0 12px 8px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7080">On this page</span>
+<a href="#about">About</a><a href="#method">What counts as passed</a><a href="#summaries">How summaries are written</a><a href="#sources">Sources</a><a href="#privacy">Privacy</a><a href="#api">API and feeds</a><a href="#corrections">Corrections</a>
+</nav>
+
+<div style="flex: 999 1 560px; min-width: 0; max-width: 860px">
+<section id="about">
+<h1 class="h1" style="margin: 0 0 14px; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 60px; line-height: 1.02">About Enacted</h1>
+<p class="lead" style="margin: 0; font-size: 20px; line-height: 1.5; color: #3D404A">Enacted follows laws that actually passed, from Congress down to city councils, and explains each one in plain language with a link to its official text. Bills that stalled, died or only cleared one chamber stay out.</p>
+</section>
+
+<section id="method" style="margin-top: 48px">
+<h2 class="h2" style="margin: 0 0 6px; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 38px">What counts as passed</h2>
+<p style="margin: 0 0 18px; font-size: 15.5px; line-height: 1.6; color: #3D404A">A law enters Enacted on the day it becomes final at its level. Each level has its own finish line.</p>
+<div class="lvgrid" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="padding: 18px; border-radius: 18px; background: #5B5BD6; color: #FFFFFF"><div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase">Nation</span><span class="ic i-nation" style="width: 22px; height: 22px; opacity: 1"></span></div><p style="margin: 10px 0 0; font-size: 14.5px; line-height: 1.5">Signed by the President, passed over a veto, or became law without a signature.</p></div>
+<div style="padding: 18px; border-radius: 18px; background: #0B7F72; color: #FFFFFF"><div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase">State</span><span class="ic i-state" style="width: 22px; height: 22px; opacity: 1"></span></div><p style="margin: 10px 0 0; font-size: 14.5px; line-height: 1.5">Signed by the governor, passed over a veto or allowed without a signature. Ballot measures count once results are certified.</p></div>
+<div style="padding: 18px; border-radius: 18px; background: #F5B83D; color: #16181D"><div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase">County</span><span class="ic i-county" style="width: 22px; height: 22px; opacity: 1"></span></div><p style="margin: 10px 0 0; font-size: 14.5px; line-height: 1.5">Ordinances adopted by the commission or board on final reading.</p></div>
+<div style="padding: 18px; border-radius: 18px; background: #C93A6E; color: #FFFFFF"><div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase">City</span><span class="ic i-city" style="width: 22px; height: 22px; opacity: 1"></span></div><p style="margin: 10px 0 0; font-size: 14.5px; line-height: 1.5">Ordinances adopted on final reading and not vetoed, where the mayor has a veto.</p></div>
+</div>
+<div style="margin-top: 16px; border-top: 1px solid #E7E6E1; border-bottom: 1px solid #E7E6E1">
+<button onClick="{{tgOut}}" aria-expanded="{{outExp}}" style="width: 100%; min-height: 56px; padding: 0; border: 0; background: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; font-size: 16px; font-weight: 600; color: #16181D">What we leave out<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B7080" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="transform: rotate({{outRot}})"><path d="M6 9l6 6 6-6"></path></svg></button>
+<sc-if value="{{outOpen}}" hint-placeholder-val="{{ false }}">
+<ul style="margin: 0; padding: 0 0 18px 20px; font-size: 15px; line-height: 1.7; color: #3D404A">
+<li>Bills that passed only one chamber, or are waiting on a signature</li>
+<li>Ceremonial resolutions, proclamations and commemorations</li>
+<li>Agency rules and executive orders, which are not laws passed by a legislature</li>
+</ul>
+</sc-if>
+</div>
+<div style="border-bottom: 1px solid #E7E6E1">
+<button onClick="{{tgLife}}" aria-expanded="{{lifeExp}}" style="width: 100%; min-height: 56px; padding: 0; border: 0; background: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; font-size: 16px; font-weight: 600; color: #16181D">After a law passes<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B7080" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="transform: rotate({{lifeRot}})"><path d="M6 9l6 6 6-6"></path></svg></button>
+<sc-if value="{{lifeOpen}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; padding: 0 0 18px; font-size: 15px; line-height: 1.6; color: #3D404A">When a law takes effect, is amended, blocked by a court or repealed, its page shows the change with a date and a source. People who follow it get an alert on their own device.</p>
+</sc-if>
+</div>
+</section>
+
+<section id="summaries" style="margin-top: 48px">
+<h2 class="h2" style="margin: 0 0 6px; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 38px">How summaries are written</h2>
+<div class="steps" style="margin-top: 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<div style="padding: 18px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E7E6E1"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #6B7080">01</span><h3 style="margin: 6px 0 6px; font-size: 16px">From the official text</h3><p style="margin: 0; font-size: 14px; line-height: 1.55; color: #3D404A">Every summary is drafted from the enrolled bill or adopted ordinance, never from news coverage.</p></div>
+<div style="padding: 18px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E7E6E1"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #6B7080">02</span><h3 style="margin: 6px 0 6px; font-size: 16px">Checked by an editor</h3><p style="margin: 0; font-size: 14px; line-height: 1.55; color: #3D404A">An editor checks each line against the text before it goes live.</p></div>
+<div style="padding: 18px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E7E6E1"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #6B7080">03</span><h3 style="margin: 6px 0 6px; font-size: 16px">Linked to the source</h3><p style="margin: 0; font-size: 14px; line-height: 1.55; color: #3D404A">The official text sits one tap away on every law page, so anyone can check the summary.</p></div>
+</div>
+</section>
+
+<section id="sources" style="margin-top: 48px">
+<h2 class="h2" style="margin: 0 0 6px; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 38px">Sources</h2>
+<p style="margin: 0 0 14px; font-size: 15.5px; line-height: 1.6; color: #3D404A">Public records only. Each law page names the source it came from.</p>
+<div style="display: flex; flex-direction: column; border-top: 1px solid #E7E6E1">
+<sc-for list="{{sources}}" as="sr" hint-placeholder-count="6">
+<div class="srow" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; padding: 16px 0; border-bottom: 1px solid #E7E6E1">
+<span style="flex: 0 0 240px; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{sr.hue}}"></span>{{sr.name}}</span>
+<span style="flex: 1 1 300px; font-size: 14.5px; line-height: 1.5; color: #3D404A">{{sr.use}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section id="privacy" style="margin-top: 48px">
+<h2 class="h2" style="margin: 0 0 6px; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 38px">Privacy</h2>
+<p style="margin: 0 0 16px; font-size: 15.5px; line-height: 1.6; color: #3D404A">Enacted has no accounts. Our servers hold public law data and nothing about you; everything personal is kept on your device.</p>
+<div class="pgrid" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="padding: 20px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E7E6E1">
+<h3 style="margin: 0 0 10px; font-size: 15px; display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16181D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"></rect><rect x="3" y="13" width="18" height="7" rx="2"></rect><path d="M7 7.5h.01M7 16.5h.01"></path></svg>On our servers</h3>
+<ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.7; color: #3D404A"><li>Laws, summaries and sources</li><li>Public feeds, one per place</li><li>No accounts, no tracking, no ad tools</li></ul>
+</div>
+<div style="padding: 20px; border-radius: 18px; background: #16181D; color: #FFFFFF">
+<h3 style="margin: 0 0 10px; font-size: 15px; display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5B83D" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>On your device only</h3>
+<ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.7; color: #D8D9DE"><li>What you follow, mute and hide</li><li>Alert choices and recent searches</li><li>Your location, matched to places on the device</li></ul>
+</div>
+</div>
+<p style="margin: 14px 0 0; font-size: 14px; color: #3D404A">Move your follows to another device with a file or QR code, or erase them, from <a href="Following.dc.html" style="font-weight: 600; color: #3E3EA8">Following</a>.</p>
+</section>
+
+<section id="api" style="margin-top: 48px">
+<h2 class="h2" style="margin: 0 0 6px; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 38px">API and feeds</h2>
+<p style="margin: 0 0 14px; font-size: 15.5px; line-height: 1.6; color: #3D404A">Any view on Enacted is available as JSON, RSS or a calendar feed. Places use Open Civic Data IDs.</p>
+<div role="group" aria-label="Format" style="display: flex; gap: 2px; padding: 4px; background: #EFEEE9; border-radius: 999px; align-self: flex-start; width: fit-content">
+<sc-for list="{{fmts}}" as="f" hint-placeholder-count="3">
+<button onClick="{{f.pick}}" aria-pressed="{{f.pressed}}" style="height: 34px; padding: 0 16px; border-radius: 999px; border: 1px solid {{f.border}}; background: {{f.bg}}; color: {{f.fg}}; font-size: 13.5px; font-weight: 500">{{f.name}}</button>
+</sc-for>
+</div>
+<div style="margin-top: 12px; border-radius: 18px; background: #16181D; color: #E8E8EC; overflow: hidden">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 10px 10px 18px; border-bottom: 1px solid #2E3039"><span style="font-size: 12.5px; color: #9A9CA5">{{fmtNote}}</span><button onClick="{{copy}}" style="height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: #FFFFFF; color: #16181D; font-size: 12.5px; font-weight: 600">Copy</button></div>
+<pre style="margin: 0; padding: 18px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.6; white-space: pre">{{code}}</pre>
+</div>
+</section>
+
+<section id="corrections" style="margin-top: 48px; padding: 24px; border-radius: 22px; background: #FCF1D6; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px">
+<div style="flex: 1 1 320px"><h2 style="margin: 0 0 6px; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 30px">Spot a mistake?</h2><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3D404A">Every law page has a “Report a problem” link. Fixes appear in that page’s change log with the date.</p></div>
+<a href="Law.dc.html" style="display: inline-flex; align-items: center; height: 46px; padding: 0 20px; border-radius: 999px; background: #16181D; color: #FFFFFF; font-size: 14px; font-weight: 600">See a change log</a>
+</section>
+</div>
+</div>
+</main>
+%%FOOTER%%
+%%NOTE%%
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { data: this.loadStore(), out: true, life: false, fmt: 'json', note: null };
+  }
+%%STORE%%
+%%HELP%%
+  renderVals() {
+    const SOURCES = [
+      ['Congress.gov API', 'Federal bills, their status and the laws they become', '#5B5BD6'],
+      ['GovInfo', 'Official text of public laws, linked from each federal law page', '#5B5BD6'],
+      ['Open States', 'State bills, votes and signatures in all 50 states, DC and Puerto Rico', '#0E9384'],
+      ['Legistar Web API', 'Agendas, votes and adopted ordinances for councils that publish there', '#E0A21B'],
+      ['Council records and code publishers', 'Minutes and codified ordinances for places not on Legistar', '#D6457A'],
+      ['Census boundary files', 'Matching places to each other, and your location to places on your device', '#6B7080']
+    ];
+    const FM = {
+      json: ['JSON · laws that passed in DeKalb County on housing', 'GET /v1/laws\n  ?place=ocd-division/country:us/state:ga/county:dekalb\n  &topic=housing\n  &status=passed\n  &since=2026-01-01'],
+      rss: ['RSS · new laws for one place', '/rss/us/ga/county/dekalb.xml'],
+      ics: ['Calendar · effective dates for one place', '/cal/us/ga/county/dekalb.ics']
+    };
+    const s = this.state;
+    const flip = (k) => () => this.setState({ [k]: !this.state[k] });
+    return {
+      followCount: s.data.follows.length,
+      outOpen: s.out, outExp: s.out ? 'true' : 'false', outRot: s.out ? '180deg' : '0deg', tgOut: flip('out'),
+      lifeOpen: s.life, lifeExp: s.life ? 'true' : 'false', lifeRot: s.life ? '180deg' : '0deg', tgLife: flip('life'),
+      sources: SOURCES.map(([name, use, hue]) => ({ name, use, hue })),
+      fmts: [['json', 'JSON'], ['rss', 'RSS'], ['ics', 'Calendar']].map(([k, name]) => { const v = s.fmt === k; return { name, pressed: v ? 'true' : 'false', border: v ? '#E7E6E1' : 'transparent', bg: v ? '#FFFFFF' : 'transparent', fg: v ? '#16181D' : '#6B7080', pick: () => this.setState({ fmt: k }) }; }),
+      fmtNote: FM[s.fmt][0],
+      code: FM[s.fmt][1],
+      copy: () => this.note('Copied to clipboard'),
+      hasNote: !!s.note,
+      noteText: s.note || ''
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Set up your feed on a phone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+%%FONT%%
+<style>
+%%CSS%%
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; display: flex; flex-direction: column; background: #FAFAF7; color: #16181D; font-family: Inter, system-ui, sans-serif; font-size: 14px">
+
+<header style="flex: none; display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 16px 0 6px">
+<button onClick="{{back}}" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: none; display: grid; place-items: center; visibility: {{backVis}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16181D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<div role="progressbar" aria-label="Setup progress" aria-valuemin="1" aria-valuemax="3" aria-valuenow="{{step}}" style="flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="3"><span class="obar" style="height: 4px; border-radius: 2px; background: {{b.bg}}"></span></sc-for>
+</div>
+<a href="Mobile.dc.html" style="padding: 10px 0 10px 10px; font-size: 13px; font-weight: 600; color: #6B7080">Skip</a>
+</header>
+
+<div style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 16px 96px">
+
+<sc-if value="{{s1}}" hint-placeholder-val="{{ true }}">
+<h1 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 34px; line-height: 1.05">Where do laws reach you?</h1>
+<p style="margin: 8px 0 16px; font-size: 13.5px; line-height: 1.5; color: #3D404A">Pick a place and we’ll suggest every government that makes laws for it. No account needed.</p>
+<div style="display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 14px; border: 1px solid #E7E6E1; border-radius: 12px; background: #FFFFFF; position: relative">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6B7080" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<label for="oq" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">City, county, state or ZIP</label>
+<input id="oq" value="{{query}}" onChange="{{setQuery}}" placeholder="City, county, state or ZIP" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font-size: 14px; color: #16181D">
+</div>
+<button onClick="{{locate}}" style="width: 100%; margin-top: 8px; min-height: 48px; padding: 8px 14px; border: 0; border-radius: 12px; background: #EEEEFB; display: flex; align-items: center; gap: 10px; text-align: left; color: #3E3EA8">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3E3EA8" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path><circle cx="12" cy="12" r="7"></circle></svg>
+<span style="flex: 1"><span style="display: block; font-size: 13.5px; font-weight: 600">Use my location</span><span style="display: block; font-size: 11.5px; color: #5B5BD6">Matched on this phone. Your location is never sent.</span></span>
+</button>
+
+<sc-if value="{{located}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin: 20px 0 8px">
+<h2 style="margin: 0; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7080">Makes laws for {{home}}</h2>
+<span style="font-size: 11.5px; color: #6B7080">{{pickedCount}} of 4</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{places}}" as="p" hint-placeholder-count="4">
+<button role="checkbox" aria-checked="{{p.checked}}" onClick="{{p.pick}}" style="display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 8px 12px; border-radius: 14px; border: {{p.border}}; background: #FFFFFF; text-align: left; color: #16181D">
+<span style="width: 36px; height: 36px; flex: none; border-radius: 10px; background: {{p.solid}}; color: {{p.ink}}; display: grid; place-items: center"><span class="ic i-{{p.icon}}" style="width: 19px; height: 19px"></span></span>
+<span style="flex: 1; min-width: 0"><span style="display: block; font-size: 14px; font-weight: 600">{{p.name}}</span><span style="display: block; font-size: 11.5px; color: #6B7080">{{p.level}} · {{p.count}} laws this year</span></span>
+<span style="width: 22px; height: 22px; flex: none; box-sizing: border-box; border-radius: 7px; border: 2px solid {{p.boxBorder}}; background: {{p.boxBg}}; display: grid; place-items: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="opacity: {{p.tick}}"><path d="M5 12l5 5 9-10"></path></svg></span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{s2}}" hint-placeholder-val="{{ false }}">
+<h1 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 34px; line-height: 1.05">What do you care about?</h1>
+<p style="margin: 8px 0 16px; font-size: 13.5px; line-height: 1.5; color: #3D404A">Narrow your places to a few topics, or leave this empty to see everything they pass.</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{topics}}" as="t" hint-placeholder-count="10">
+<button aria-pressed="{{t.pressed}}" onClick="{{t.pick}}" style="display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 12px; border-radius: 14px; border: 1px solid {{t.border}}; background: {{t.bg}}; color: {{t.fg}}; font-size: 13.5px; font-weight: 600; text-align: left"><span class="ic i-{{t.icon}}" style="width: 18px; height: 18px"></span>{{t.name}}</button>
+</sc-for>
+</div>
+<p style="margin: 14px 0 0; font-size: 12.5px; color: #6B7080">{{topicNote}}</p>
+</sc-if>
+
+<sc-if value="{{s3}}" hint-placeholder-val="{{ false }}">
+<h1 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 34px; line-height: 1.05">Alerts, and where this lives</h1>
+<p style="margin: 8px 0 16px; font-size: 13.5px; line-height: 1.5; color: #3D404A">Alerts are worked out on this phone after each download, so no server knows what you follow.</p>
+<div role="radiogroup" aria-label="Alerts" style="display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{alertOpts}}" as="a" hint-placeholder-count="3">
+<button role="radio" aria-checked="{{a.checked}}" onClick="{{a.pick}}" style="display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 12px; border-radius: 14px; border: {{a.border}}; background: #FFFFFF; text-align: left; color: #16181D"><span style="width: 16px; height: 16px; flex: none; box-sizing: border-box; border-radius: 50%; border: {{a.dot}}"></span><span><span style="display: block; font-size: 13.5px; font-weight: 600">{{a.title}}</span><span style="display: block; font-size: 11.5px; color: #6B7080">{{a.desc}}</span></span></button>
+</sc-for>
+</div>
+<div style="margin-top: 16px; padding: 14px; border-radius: 16px; background: #16181D; color: #FFFFFF">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F5B83D" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Saved only on this phone</div>
+<div style="display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin-top: 10px; font-size: 12.5px; color: #C9CAD1">
+<span style="color: #FFFFFF; font-weight: 600">Stored</span><span>{{storedLine}}</span>
+<span style="color: #FFFFFF; font-weight: 600">Downloads</span><span>{{downloadLine}}</span>
+<span style="color: #FFFFFF; font-weight: 600">Sent</span><span>Nothing. No account, no tracking.</span>
+</div>
+</div>
+</sc-if>
+</div>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 16px 20px; background: linear-gradient(rgba(250, 250, 247, 0), #FAFAF7 30%)">
+<sc-if value="{{notLast}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{next}}" aria-disabled="{{nextDisabled}}" style="width: 100%; height: 52px; border: 0; border-radius: 999px; background: {{nextBg}}; color: #FFFFFF; font-size: 15px; font-weight: 600">{{nextLabel}}</button>
+</sc-if>
+<sc-if value="{{isLast}}" hint-placeholder-val="{{ false }}">
+<a href="Mobile.dc.html" onClick="{{finish}}" style="display: grid; place-items: center; height: 52px; border-radius: 999px; background: #F5B83D; color: #16181D; font-size: 15px; font-weight: 600">Build my feed</a>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"step":{"editor":"enum","options":["1","2","3"],"default":"1"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const st = Number(props.step || 1);
+    this.state = { step: st, query: st > 1 ? 'Decatur, GA' : '', located: true, picked: { decatur: true, dekalb: true, ga: true, us: true }, topics: st > 2 ? { Housing: true, Transportation: true } : {}, alerts: 'passed' };
+  }
+%%STORE%%
+  renderVals() {
+    const LV = { Nation: { solid: '#5B5BD6', ink: '#FFFFFF', icon: 'nation' }, State: { solid: '#0B7F72', ink: '#FFFFFF', icon: 'state' }, County: { solid: '#F5B83D', ink: '#16181D', icon: 'county' }, City: { solid: '#C93A6E', ink: '#FFFFFF', icon: 'city' } };
+    const PL = [
+      { pk: 'decatur', name: 'Decatur', level: 'City', count: 14 },
+      { pk: 'dekalb', name: 'DeKalb County', level: 'County', count: 31 },
+      { pk: 'ga', name: 'Georgia', level: 'State', count: 212 },
+      { pk: 'us', name: 'Congress', level: 'Nation', count: 168 }
+    ];
+    const TI = { Housing: 'housing', Taxes: 'taxes', Transportation: 'transportation', Environment: 'environment', Labor: 'labor', Health: 'health', Education: 'education', Safety: 'safety', Business: 'business', Veterans: 'veterans' };
+    const AL = [['feed', 'Just my feed', 'No notifications'], ['passed', 'When something passes', 'One alert per new law'], ['effect', 'When it takes effect', 'A heads-up on the start date']];
+    const s = this.state;
+    const pickedN = PL.filter((p) => s.picked[p.pk]).length;
+    const topicN = Object.keys(s.topics).length;
+    const places = PL.map((p) => { const on = !!s.picked[p.pk]; const c = LV[p.level]; return { ...p, ...c, checked: on ? 'true' : 'false', border: on ? '1px solid #16181D' : '1px solid #E7E6E1', boxBorder: on ? '#16181D' : '#C9C7BF', boxBg: on ? '#16181D' : '#FFFFFF', tick: on ? '1' : '0', pick: () => this.setState({ picked: { ...this.state.picked, [p.pk]: !on } }) }; });
+    const topics = Object.keys(TI).map((name) => { const on = !!s.topics[name]; return { name, icon: TI[name], pressed: on ? 'true' : 'false', border: on ? '#16181D' : '#E7E6E1', bg: on ? '#16181D' : '#FFFFFF', fg: on ? '#FFFFFF' : '#16181D', pick: () => { const x = { ...this.state.topics }; if (x[name]) delete x[name]; else x[name] = true; this.setState({ topics: x }); } }; });
+    const alertOpts = AL.map(([k, title, desc]) => { const on = s.alerts === k; return { title, desc, checked: on ? 'true' : 'false', border: on ? '2px solid #16181D' : '1px solid #E7E6E1', dot: on ? '5px solid #16181D' : '2px solid #C9C7BF', pick: () => this.setState({ alerts: k }) }; });
+    const blocked = s.step === 1 && pickedN === 0;
+    const finish = () => {
+      const tl = Object.keys(this.state.topics);
+      const follows = PL.filter((p) => this.state.picked[p.pk]).map((p) => ({ id: 'p-' + p.pk, kind: 'place', pk: p.pk, name: p.name, level: p.level, scope: 'only', alerts: this.state.alerts, topics: tl }));
+      this.saveStore({ follows, muted: [], hidden: [] });
+    };
+    return {
+      step: s.step,
+      bars: [1, 2, 3].map((i) => ({ bg: i <= s.step ? '#16181D' : '#E2E0D9' })),
+      backVis: s.step > 1 ? 'visible' : 'hidden',
+      back: () => this.setState({ step: Math.max(1, this.state.step - 1) }),
+      s1: s.step === 1, s2: s.step === 2, s3: s.step === 3,
+      query: s.query,
+      setQuery: (e) => this.setState({ query: e && e.target ? e.target.value : '' }),
+      locate: () => this.setState({ located: true, query: 'Decatur, GA' }),
+      located: s.located,
+      home: 'Decatur, GA',
+      places,
+      pickedCount: pickedN,
+      topics,
+      topicNote: topicN ? topicN + (topicN === 1 ? ' topic' : ' topics') + ' from your places. Change it any time.' : 'Nothing picked: you’ll see every topic.',
+      alertOpts,
+      storedLine: pickedN + (pickedN === 1 ? ' place, ' : ' places, ') + (topicN ? topicN + (topicN === 1 ? ' topic, ' : ' topics, ') : 'all topics, ') + 'your alert choice',
+      downloadLine: 'Public law updates for Georgia and Congress, about 2 MB a month',
+      notLast: s.step < 3, isLast: s.step === 3,
+      nextLabel: blocked ? 'Pick at least one place' : 'Continue',
+      nextBg: blocked ? '#9A9CA5' : '#16181D',
+      nextDisabled: blocked ? 'true' : 'false',
+      next: () => { if (!blocked) this.setState({ step: this.state.step + 1 }); },
+      finish
+    };
+  }
+}
+</script>
+</body>
+</html>

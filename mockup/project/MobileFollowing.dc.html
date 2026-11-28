@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Following on a phone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAFAF7}
+a{color:#16181D;text-decoration:none}a:hover{color:#3E3EA8}
+button,input,select{font-family:inherit}button{cursor:pointer}
+.ic{display:inline-block;flex:none;width:18px;height:18px;background:currentColor;border-radius:50%;opacity:.35;-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
+.ph{background:#E9E7E0 center/cover no-repeat}
+.i-nation{-webkit-mask-image:url(/_blob/2586dbaa99849e18b613fe9e1dca84d7);mask-image:url(/_blob/2586dbaa99849e18b613fe9e1dca84d7);opacity:1;border-radius:0}
+.i-state{-webkit-mask-image:url(/_blob/ffec0df604d3348df2cd90dca4f840f5);mask-image:url(/_blob/ffec0df604d3348df2cd90dca4f840f5);opacity:1;border-radius:0}
+.i-county{-webkit-mask-image:url(/_blob/c0c85c2f1c8fc3a28babcb61ed734ccb);mask-image:url(/_blob/c0c85c2f1c8fc3a28babcb61ed734ccb);opacity:1;border-radius:0}
+.i-city{-webkit-mask-image:url(/_blob/47161e2860fbf29b2529512002fb2687);mask-image:url(/_blob/47161e2860fbf29b2529512002fb2687);opacity:1;border-radius:0}
+.i-housing{-webkit-mask-image:url(/_blob/dacd8d3f15153064870df9871c0e8edc);mask-image:url(/_blob/dacd8d3f15153064870df9871c0e8edc);opacity:1;border-radius:0}
+.i-taxes{-webkit-mask-image:url(/_blob/62e5096de7f068d41e43e926189c68e8);mask-image:url(/_blob/62e5096de7f068d41e43e926189c68e8);opacity:1;border-radius:0}
+.i-transportation{-webkit-mask-image:url(/_blob/add148a61a719c50db4666a1bf29b4c5);mask-image:url(/_blob/add148a61a719c50db4666a1bf29b4c5);opacity:1;border-radius:0}
+.i-environment{-webkit-mask-image:url(/_blob/bcda42ce25e8d8b9f9b33862f1d1c564);mask-image:url(/_blob/bcda42ce25e8d8b9f9b33862f1d1c564);opacity:1;border-radius:0}
+.i-labor{-webkit-mask-image:url(/_blob/f2dc9c27dd0a80e6607f9bcf00241a06);mask-image:url(/_blob/f2dc9c27dd0a80e6607f9bcf00241a06);opacity:1;border-radius:0}
+.i-health{-webkit-mask-image:url(/_blob/47f3aa5cf27b2c1b0c26ebe43722a4ad);mask-image:url(/_blob/47f3aa5cf27b2c1b0c26ebe43722a4ad);opacity:1;border-radius:0}
+.i-infrastructure{-webkit-mask-image:url(/_blob/4b10115c7a2de19616959a343d85967d);mask-image:url(/_blob/4b10115c7a2de19616959a343d85967d);opacity:1;border-radius:0}
+.i-veterans{-webkit-mask-image:url(/_blob/e889a65bf98b67f6a875d951d1e6c152);mask-image:url(/_blob/e889a65bf98b67f6a875d951d1e6c152);opacity:1;border-radius:0}
+.i-business{-webkit-mask-image:url(/_blob/34d131e69746aec5fb4c3e460d0739a8);mask-image:url(/_blob/34d131e69746aec5fb4c3e460d0739a8);opacity:1;border-radius:0}
+.i-safety{-webkit-mask-image:url(/_blob/444c66817631addb739704ac45fee246);mask-image:url(/_blob/444c66817631addb739704ac45fee246);opacity:1;border-radius:0}
+.i-education{-webkit-mask-image:url(/_blob/fd91bbdd796445fadfb5426ac68efd4f);mask-image:url(/_blob/fd91bbdd796445fadfb5426ac68efd4f);opacity:1;border-radius:0}
+.i-renters{-webkit-mask-image:url(/_blob/6826da3a9a3e9f47223f141078ede89e);mask-image:url(/_blob/6826da3a9a3e9f47223f141078ede89e);opacity:1;border-radius:0}
+.i-builders{-webkit-mask-image:url(/_blob/a8ddae3603a4fac15a50c3466bfa794b);mask-image:url(/_blob/a8ddae3603a4fac15a50c3466bfa794b);opacity:1;border-radius:0}
+.ph-georgia{background-image:url(/_blob/c5a93d64e66410b420d2896a3d8f5536)}
+.ph-rural{background-image:url(/_blob/a19c2de483b7dc3d1af8a8cd909583a0)}
+.ph-cottage{background-image:url(/_blob/1c601aa2527056fed4510db6b16663e4)}
+.ph-street{background-image:url(/_blob/b1b269b42fa27757657a6db71c9641ac)}
+.ph-meeting{background-image:url(/_blob/3fe7ce06828c921f026d203d7b61392b)}
+.i-law{-webkit-mask-image:url(/_blob/e5ba866fa1307ed3e2a2740e5b9f2e5e);mask-image:url(/_blob/e5ba866fa1307ed3e2a2740e5b9f2e5e);opacity:1;border-radius:0}
+.i-hide{-webkit-mask-image:url(/_blob/c84f404382c28dde2f633b4eb2209887);mask-image:url(/_blob/c84f404382c28dde2f633b4eb2209887);opacity:1;border-radius:0}
+.chev{transition:transform .2s ease}.tile{transition:transform .15s ease}.tile:hover{transform:translateY(-2px)}
+.frail{display:flex;flex-wrap:wrap;gap:8px}.mi:hover{background:#F3F1EA}
+/* Motion: small, purposeful, and off when the reader asks for reduced motion. */
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pageIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes dotIn{0%{opacity:0;transform:translateY(-7px) scale(.4)}70%{transform:translateY(1px) scale(1.15)}100%{opacity:1;transform:none}}
+@keyframes dotHop{0%,100%{transform:none}40%{transform:translateY(-5px)}}
+@keyframes popA{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes popB{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes toastIn{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+@keyframes accIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+@keyframes menuIn{from{opacity:0;transform:translateY(-4px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+@keyframes mark{to{background-size:100% 100%}}
+@keyframes develop{from{filter:saturate(.15) brightness(1.08);transform:scale(1.035)}to{filter:none;transform:none}}
+@keyframes drawA{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes drawB{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes chipA{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes chipB{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(22,24,29,.35)}100%{box-shadow:0 0 0 9px rgba(22,24,29,0)}}
+main{animation:pageIn .45s cubic-bezier(.2,.7,.2,1) backwards}
+.dots>span{animation:dotIn .5s cubic-bezier(.3,1.4,.5,1) both}.dots>span:nth-child(2){animation-delay:.07s}.dots>span:nth-child(3){animation-delay:.14s}.dots>span:nth-child(4){animation-delay:.21s}
+a:hover>.dots>span,a:focus-visible>.dots>span{animation:dotHop .5s ease both}a:hover>.dots>span:nth-child(2){animation-delay:.06s}a:hover>.dots>span:nth-child(3){animation-delay:.12s}a:hover>.dots>span:nth-child(4){animation-delay:.18s}
+.fc{display:inline-block;animation:popA .45s cubic-bezier(.3,1.6,.5,1)}.fc1,.fc3,.fc5,.fc7,.fc9,.fc11,.fc13,.fc15,.fc17,.fc19,.fc21,.fc23,.fc25,.fc27,.fc29,.fc31,.fc33,.fc35,.fc37,.fc39,.fc41,.fc43,.fc45,.fc47,.fc49,.fc51,.fc53,.fc55,.fc57,.fc59,.fc61,.fc63,.fc65,.fc67,.fc69,.fc71,.fc73,.fc75,.fc77,.fc79{animation-name:popB}
+button{transition:background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .12s ease,opacity .18s ease}button:active{transform:scale(.97)}
+.lcard,.card,.tcard,.tile{animation:rise .5s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(min(var(--i,0),8) * 45ms)}
+.lcard,.card{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}.lcard:hover,.card:hover{transform:translateY(-2px);box-shadow:0 12px 28px -16px rgba(22,24,29,.35);border-color:#D8D6CE!important}
+.lc-ph,.card .ph{transition:transform .6s cubic-bezier(.2,.7,.2,1)}.lcard:hover .lc-ph,.card:hover .ph{transform:scale(1.04)}
+.feat-ph{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}.feat:hover .feat-ph{transform:scale(1.04)}
+.hero-ph{animation:develop 1.2s cubic-bezier(.2,.7,.2,1) both}
+.toast{animation:toastIn .35s cubic-bezier(.2,.9,.3,1.25) both}
+[aria-expanded="true"]+*{animation:accIn .28s cubic-bezier(.2,.7,.2,1) both}
+.chev{transition:transform .28s cubic-bezier(.3,1.5,.5,1)}
+[role="menu"]{transform-origin:top right;animation:menuIn .18s ease-out both}
+.sheet{animation:sheetUp .34s cubic-bezier(.2,.9,.3,1) both}.scrim{animation:fadeIn .25s ease both}.fsheet{animation:menuIn .22s ease-out both}
+.bar{transition:width .55s cubic-bezier(.2,.8,.2,1)}.tc-bar>span,.grow{transform-origin:left center;animation:grow .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(min(var(--i,0),8) * 45ms + .15s)}
+.mp{transition:fill .45s ease,opacity .12s ease}
+.sel-line{stroke-dasharray:1;stroke-dashoffset:0}.drawA{animation:drawA .7s cubic-bezier(.3,.7,.2,1) both}.drawB{animation:drawB .7s cubic-bezier(.3,.7,.2,1) both}
+.swapA .cal-chip{animation:chipA .35s ease both}.swapB .cal-chip{animation:chipB .35s ease both}.cal-cell{transition:background-color .15s ease,box-shadow .2s ease}.today{animation:ring 1.4s .6s ease-out 2}
+mark.hl{background:linear-gradient(#FCE7A8,#FCE7A8) no-repeat 0 0/0% 100%;animation:mark .6s .3s cubic-bezier(.2,.8,.2,1) forwards}
+.knob{transition:transform .22s cubic-bezier(.3,1.5,.5,1)}.track{transition:background-color .2s ease}
+.lp{position:relative;overflow:hidden}.lp::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#F5B83D;transform:scaleX(0);transform-origin:left}.lp:active::after{transform:scaleX(1);transition:transform .45s linear}
+.obar{transition:background-color .35s ease}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.frail{flex-wrap:nowrap;overflow-x:auto;padding:0 16px;scrollbar-width:none}.frail::-webkit-scrollbar{display:none}.frail>*{flex:none}
+.lp{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;transition:transform .15s ease}.lp:active{transform:scale(.98)}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; display: flex; flex-direction: column; background: #FAFAF7; color: #16181D; font-family: Inter, system-ui, sans-serif; font-size: 14px">
+
+<header style="flex: none; display: flex; align-items: center; gap: 4px; padding: 8px 16px 0 6px">
+<a href="Mobile.dc.html" aria-label="Back to your feed" style="width: 44px; height: 44px; display: grid; place-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16181D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<h1 style="flex: 1; margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 28px">Following</h1>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #6B7080">{{followCount}}</span>
+</header>
+
+<div style="flex: 1; min-height: 0; overflow-y: auto; padding: 6px 0 76px">
+<div style="margin: 0 16px; border-radius: 14px; background: #16181D; color: #FFFFFF">
+<button onClick="{{tgPriv}}" aria-expanded="{{privExp}}" style="width: 100%; min-height: 48px; padding: 0 14px; border: 0; background: none; display: flex; align-items: center; gap: 10px; color: #FFFFFF; font-size: 13px; font-weight: 600; text-align: left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5B83D" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg><span style="flex: 1">Stored only on this phone</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9CAD1" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="transform: rotate({{privRot}})"><path d="M6 9l6 6 6-6"></path></svg></button>
+<sc-if value="{{privOpen}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 0 14px 14px 40px; font-size: 12.5px; line-height: 1.5; color: #C9CAD1">No account and no tracking. Enacted downloads public law bundles and builds your feed here. Nothing you follow is sent anywhere.</p></sc-if>
+</div>
+
+<div style="display: flex; align-items: center; gap: 8px; height: 44px; margin: 12px 16px 0; padding: 0 14px; border: 1px solid #E7E6E1; border-radius: 12px; background: #FFFFFF; position: relative">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6B7080" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<label for="mq" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Follow a place, topic or law</label>
+<input id="mq" value="{{query}}" onChange="{{setQuery}}" placeholder="Follow a place, topic or law" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font-size: 14px; color: #16181D">
+</div>
+<div class="frail" style="padding-top: 10px">
+<sc-for list="{{suggest}}" as="g" hint-placeholder-count="4">
+<button onClick="{{g.add}}" style="display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px 0 10px; border-radius: 999px; border: 1px solid {{g.border}}; background: {{g.bg}}; color: {{g.fg}}; font-size: 12.5px; font-weight: 600"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>{{g.label}}</button>
+</sc-for>
+</div>
+
+<sc-for list="{{groups}}" as="grp" hint-placeholder-count="3">
+<section style="margin: 12px 16px 0; background: #FFFFFF; border: 1px solid #E7E6E1; border-radius: 16px; overflow: hidden">
+<button onClick="{{grp.toggle}}" aria-expanded="{{grp.exp}}" style="width: 100%; height: 48px; padding: 0 14px; border: 0; background: none; display: flex; align-items: center; gap: 8px; text-align: left; color: #16181D">
+<span style="flex: 1; font-family: 'Instrument Serif', serif; font-size: 22px">{{grp.title}}</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6B7080">{{grp.count}}</span>
+<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B7080" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="transform: rotate({{grp.rot}})"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+<sc-if value="{{grp.open}}" hint-placeholder-val="{{ true }}">
+<div>
+<sc-for list="{{grp.rows}}" as="f" hint-placeholder-count="2">
+<div onClick="{{f.rowTap}}" style="display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 6px 8px 14px; border-top: 1px solid #EFEEE9; cursor: pointer">
+<span style="width: 36px; height: 36px; flex: none; border-radius: 10px; background: {{f.solid}}; color: {{f.ink}}; display: grid; place-items: center"><span class="ic i-{{f.icon}}" style="width: 19px; height: 19px"></span></span>
+<span style="flex: 1; min-width: 0"><span style="display: block; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{f.name}}</span><span style="display: block; margin-top: 1px; font-size: 12px; color: #6B7080; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{f.sub}}</span></span>
+<button onClick="{{f.action}}" aria-label="{{f.actionLabel}}" style="flex: none; min-width: 40px; height: 40px; padding: 0 8px; border: 0; border-radius: 10px; background: transparent; display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; color: {{f.actionColor}}">{{f.actionText}}<sc-if value="{{f.isFollow}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B7080" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="margin: 0 auto"><path d="M9 6l6 6-6 6"></path></svg></sc-if></button>
+</div>
+</sc-for>
+<sc-if value="{{grp.empty}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 12px 14px 14px; border-top: 1px solid #EFEEE9; font-size: 13px; color: #6B7080">{{grp.emptyText}}</p></sc-if>
+</div>
+</sc-if>
+</section>
+</sc-for>
+
+<section style="margin: 12px 16px 0; padding: 14px; background: #FFFFFF; border: 1px solid #E7E6E1; border-radius: 16px">
+<h2 style="margin: 0 0 10px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7080">Move to another device</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<button onClick="{{exportFile}}" style="height: 56px; border: 1px solid #E7E6E1; border-radius: 12px; background: #FAFAF7; font-size: 12px; font-weight: 600; color: #16181D">Export file</button>
+<button onClick="{{showQr}}" style="height: 56px; border: 1px solid #E7E6E1; border-radius: 12px; background: #FAFAF7; font-size: 12px; font-weight: 600; color: #16181D">QR code</button>
+<button onClick="{{importFile}}" style="height: 56px; border: 1px solid #E7E6E1; border-radius: 12px; background: #FAFAF7; font-size: 12px; font-weight: 600; color: #16181D">Import</button>
+</div>
+<button onClick="{{eraseAll}}" style="display: block; margin-top: 12px; padding: 4px 0; border: 0; background: none; font-size: 13px; font-weight: 600; color: #A02A58">Erase everything on this phone</button>
+</section>
+</div>
+
+<nav aria-label="Main" style="position: absolute; left: 0; right: 0; bottom: 0; height: 58px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #FFFFFF; border-top: 1px solid #E7E6E1; font-size: 10.5px; font-weight: 500">
+<a href="Mobile.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #6B7080"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B7080" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"></path></svg>Your feed</a>
+<a href="Place.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #6B7080"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B7080" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"></path><path d="M9 3v15M15 6v15"></path></svg>Explore</a>
+<a href="#calendar" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #6B7080"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B7080" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16M9 3v4M15 3v4"></path></svg>Calendar</a>
+<a href="MobileFollowing.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #16181D"><svg width="20" height="20" viewBox="0 0 24 24" fill="#16181D" stroke="#16181D" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"></path></svg>Following</a>
+</nav>
+
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+<div class="toast" role="status" style="position: absolute; left: 12px; right: 12px; bottom: 70px; z-index: 30; display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 16px; border-radius: 999px; background: #16181D; color: #FFFFFF; font-size: 13px; box-shadow: 0 8px 24px rgba(22, 24, 29, 0.25)">
+<span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{toastText}}</span>
+<button onClick="{{undo}}" style="height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: #F5B83D; color: #16181D; font-size: 13px; font-weight: 600">Undo</button>
+</div>
+</sc-if>
+
+<sc-if value="{{hasEdit}}" hint-placeholder-val="{{ false }}">
+<button class="scrim" onClick="{{closeEdit}}" aria-label="Close" style="position: absolute; inset: 0; z-index: 40; border: 0; background: rgba(22, 24, 29, 0.42)"></button>
+<div class="sheet" role="dialog" aria-label="{{ed.name}}" style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 41; padding: 8px 16px 20px; border-radius: 22px 22px 0 0; background: #FFFFFF; display: flex; flex-direction: column; gap: 14px">
+<span aria-hidden="true" style="align-self: center; width: 36px; height: 4px; border-radius: 2px; background: #D8D6CE"></span>
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="width: 40px; height: 40px; flex: none; border-radius: 12px; background: {{ed.solid}}; color: {{ed.ink}}; display: grid; place-items: center"><span class="ic i-{{ed.icon}}" style="width: 21px; height: 21px"></span></span>
+<div style="flex: 1; min-width: 0"><div style="font-family: 'Instrument Serif', serif; font-size: 24px; line-height: 1.1">{{ed.name}}</div><div style="margin-top: 2px; font-size: 12px; color: #6B7080">{{ed.sub}}</div></div>
+</div>
+<sc-if value="{{ed.isPlace}}" hint-placeholder-val="{{ true }}">
+<div>
+<div style="margin-bottom: 8px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7080">What to include</div>
+<div role="radiogroup" aria-label="What to include" style="display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{ed.scopes}}" as="o" hint-placeholder-count="3">
+<button role="radio" aria-checked="{{o.checked}}" onClick="{{o.pick}}" style="display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 12px; border-radius: 12px; border: {{o.border}}; background: {{o.bg}}; text-align: left; color: #16181D"><span style="width: 16px; height: 16px; flex: none; box-sizing: border-box; border-radius: 50%; border: {{o.dot}}"></span><span><span style="display: block; font-size: 13.5px; font-weight: 600">{{o.title}}</span><span style="display: block; font-size: 11.5px; color: #6B7080">{{o.desc}}</span></span></button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ed.isTopic}}" hint-placeholder-val="{{ false }}">
+<div>
+<div style="margin-bottom: 8px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7080">Where</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{ed.areas}}" as="o" hint-placeholder-count="4">
+<button role="radio" aria-checked="{{o.checked}}" onClick="{{o.pick}}" style="height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid {{o.border}}; background: {{o.bg}}; color: {{o.fg}}; font-size: 12.5px; font-weight: 500">{{o.title}}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<div>
+<div style="margin-bottom: 8px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7080">Alerts on this phone</div>
+<div role="radiogroup" aria-label="Alerts" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; padding: 4px; background: #EFEEE9; border-radius: 999px">
+<sc-for list="{{ed.alertOpts}}" as="a" hint-placeholder-count="3">
+<button role="radio" aria-checked="{{a.checked}}" onClick="{{a.pick}}" style="height: 36px; border-radius: 999px; border: 1px solid {{a.border}}; background: {{a.bg}}; color: {{a.fg}}; font-size: 12px; font-weight: 500">{{a.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; gap: 8px; padding-top: 4px">
+<button onClick="{{ed.unfollow}}" style="flex: 1; height: 48px; border: 1px solid #C93A6E; border-radius: 999px; background: #FFFFFF; color: #A02A58; font-size: 14px; font-weight: 600">Unfollow</button>
+<button onClick="{{closeEdit}}" style="flex: 1; height: 48px; border: 0; border-radius: 999px; background: #16181D; color: #FFFFFF; font-size: 14px; font-weight: 600">Done</button>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"demo":{"editor":"enum","options":["list","edit"],"default":"list"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { data: this.loadStore(), open: { place: true, topic: true, law: true, muted: false }, priv: false, edit: props.demo === 'edit' ? 'p-dekalb' : null, query: '', toast: null };
+  }
+  seed() {
+    return { follows: [
+      { id: 'p-dekalb', kind: 'place', pk: 'dekalb', name: 'DeKalb County', level: 'County', scope: 'applies', alerts: 'passed', topics: [] },
+      { id: 'p-decatur', kind: 'place', pk: 'decatur', name: 'Decatur', level: 'City', scope: 'only', alerts: 'effect', topics: [] },
+      { id: 't-housing-ga', kind: 'topic', topic: 'Housing', area: 'ga', areaName: 'Georgia', alerts: 'feed' },
+      { id: 't-labor-us', kind: 'topic', topic: 'Labor', area: 'us', areaName: 'anywhere', alerts: 'feed' },
+      { id: 'l-ck-debt', kind: 'law', key: 'ck-debt', name: 'Medical debt relief program', level: 'County', alerts: 'changes' }
+    ], muted: [], hidden: [] };
+  }
+  loadStore() {
+    try { const s = JSON.parse(window.localStorage.getItem('enacted.v1') || 'null'); if (s && Array.isArray(s.follows)) return { follows: s.follows, muted: s.muted || [], hidden: s.hidden || [] }; } catch (e) {}
+    return this.seed();
+  }
+  saveStore(d) { try { window.localStorage.setItem('enacted.v1', JSON.stringify(d)); } catch (e) {} }
+  matches(f, l) {
+    const ANC = { us: [], ga: ['us'], tx: ['us'], il: ['us'], mi: ['us'], dekalb: ['ga', 'us'], fulton: ['ga', 'us'], chatham: ['ga', 'us'], decatur: ['dekalb', 'ga', 'us'], tucker: ['dekalb', 'ga', 'us'], atlanta: ['fulton', 'ga', 'us'], savannah: ['chatham', 'ga', 'us'], cook: ['il', 'us'], travis: ['tx', 'us'], austin: ['travis', 'tx', 'us'] };
+    const up = ANC[l.pk] || [];
+    if (f.kind === 'law') return l.key === f.key;
+    if (f.kind === 'topic') return l.topic === f.topic && (f.area === 'us' || l.pk === f.area || up.includes(f.area));
+    if (f.kind === 'place') {
+      if (f.topics && f.topics.length && !f.topics.includes(l.topic)) return false;
+      if (f.scope === 'only') return l.pk === f.pk;
+      if (f.scope === 'inside') return l.pk === f.pk || up.includes(f.pk);
+      return l.pk === f.pk || (ANC[f.pk] || []).includes(l.pk);
+    }
+    return false;
+  }
+  label(f) { return f.kind === 'topic' ? f.topic + (f.area === 'us' ? ' anywhere' : ' in ' + f.areaName) : f.name; }
+  change(text, fn) {
+    const prev = JSON.parse(JSON.stringify(this.state.data));
+    const next = JSON.parse(JSON.stringify(prev));
+    fn(next);
+    this.saveStore(next);
+    clearTimeout(this._tt);
+    this._tt = setTimeout(() => this.setState({ toast: null }), 6000);
+    this.setState({ data: next, toast: { text, prev }, menu: null, sheet: null });
+  }
+  undoChange() { const t = this.state.toast; if (!t) return; this.saveStore(t.prev); clearTimeout(this._tt); this.setState({ data: t.prev, toast: null }); }
+  componentDidMount() { this._onStorage = (e) => { if (e.key === 'enacted.v1') this.setState({ data: this.loadStore() }); }; try { window.addEventListener('storage', this._onStorage); } catch (e) {} }
+  componentWillUnmount() { try { window.removeEventListener('storage', this._onStorage); } catch (e) {} clearTimeout(this._tt); clearTimeout(this._t); }
+  renderVals() {
+    const LV = { Nation: { solid: '#5B5BD6', ink: '#FFFFFF', icon: 'nation' }, State: { solid: '#0B7F72', ink: '#FFFFFF', icon: 'state' }, County: { solid: '#F5B83D', ink: '#16181D', icon: 'county' }, City: { solid: '#C93A6E', ink: '#FFFFFF', icon: 'city' } };
+    const TI = { Housing: 'housing', Taxes: 'taxes', Transportation: 'transportation', Environment: 'environment', Labor: 'labor', Health: 'health', Infrastructure: 'infrastructure', Veterans: 'veterans', Business: 'business' };
+    const LAWS = [
+      { key: 'dk-tree', pk: 'dekalb', topic: 'Environment', title: 'Tree canopy replanting fee update' }, { key: 'tk-dine', pk: 'tucker', topic: 'Business', title: 'Sidewalk dining permits move online' },
+      { key: 'mi-sick', pk: 'mi', topic: 'Labor', title: 'Part-time workers added to paid sick leave' }, { key: 'us-bb', pk: 'us', topic: 'Infrastructure', title: 'Rural Broadband Access Extension Act' },
+      { key: 'ck-debt', pk: 'cook', topic: 'Health', title: 'Medical debt relief program renewed' }, { key: 'dc-adu', pk: 'decatur', topic: 'Housing', title: 'Accessory dwelling units allowed by right' },
+      { key: 'au-bike', pk: 'austin', topic: 'Transportation', title: 'Bike lane maintenance standards set' }, { key: 'us-va', pk: 'us', topic: 'Veterans', title: 'Veterans Benefits Claims Modernization Act' },
+      { key: 'dk-str', pk: 'dekalb', topic: 'Housing', title: 'Short-term rental registration' }, { key: 'ga-tax', pk: 'ga', topic: 'Taxes', title: 'School supply sales tax holiday' }, { key: 'ga-hf', pk: 'ga', topic: 'Transportation', title: 'Hands-free driving fines updated' }
+    ];
+    const SCOPE = { applies: 'applies here', only: 'own laws', inside: 'with places inside' };
+    const ALERT = { feed: 'no alerts', passed: 'alert on pass', effect: 'alert on start', changes: 'status alerts' };
+    const AREA = { us: 'anywhere', ga: 'Georgia', dekalb: 'DeKalb County', decatur: 'Decatur' };
+    const s = this.state;
+    const d = s.data;
+    const iconOf = (f) => (f.kind === 'place' ? LV[f.level].icon : f.kind === 'topic' ? TI[f.topic] || 'housing' : 'law');
+    const look = (f) => { const c = f.kind === 'place' ? LV[f.level] : null; return { solid: c ? c.solid : f.kind === 'law' ? '#16181D' : '#EFEEE9', ink: c ? c.ink : f.kind === 'law' ? '#FFFFFF' : '#16181D' }; };
+    const count = (f) => LAWS.filter((l) => this.matches(f, l)).length;
+    const subOf = (f) => (f.kind === 'law' ? 'Single law' : count(f) + (count(f) === 1 ? ' law · ' : ' laws · ') + (f.kind === 'place' ? SCOPE[f.scope] : 'topic')) + ' · ' + ALERT[f.alerts || 'feed'];
+    const row = (f) => ({ name: this.label(f), sub: subOf(f), icon: iconOf(f), ...look(f), isFollow: true, rowTap: () => this.setState({ edit: f.id }), actionText: '', actionLabel: 'Edit ' + this.label(f), actionColor: '#16181D', action: () => this.setState({ edit: f.id }) });
+    const muted = d.muted.map((t) => ({ name: 'Muted: ' + t, sub: 'Left out of your feed', icon: TI[t] || 'hide', solid: '#EFEEE9', ink: '#6B7080', isFollow: false, rowTap: () => {}, actionText: 'Unmute', actionLabel: 'Unmute ' + t, actionColor: '#3E3EA8', action: () => this.change('Unmuted ' + t, (n) => { n.muted = n.muted.filter((y) => y !== t); }) }))
+      .concat(d.hidden.map((k) => { const l = LAWS.find((y) => y.key === k); return { name: l ? l.title : k, sub: 'Hidden from your feed', icon: 'hide', solid: '#EFEEE9', ink: '#6B7080', isFollow: false, rowTap: () => {}, actionText: 'Unhide', actionLabel: 'Unhide', actionColor: '#3E3EA8', action: () => this.change('Showing it again', (n) => { n.hidden = n.hidden.filter((y) => y !== k); }) }; }));
+    const G = [['place', 'Places', 'No places yet.'], ['topic', 'Topics', 'No topics yet.'], ['law', 'Laws', 'No single laws yet.'], ['muted', 'Muted and hidden', 'Nothing muted or hidden.']];
+    const groups = G.map(([k, title, emptyText]) => { const rows = k === 'muted' ? muted : d.follows.filter((f) => f.kind === k).map(row); const open = !!s.open[k]; return { title, emptyText, rows, count: rows.length, empty: rows.length === 0, open, exp: open ? 'true' : 'false', rot: open ? '180deg' : '0deg', toggle: () => this.setState({ open: { ...this.state.open, [k]: !this.state.open[k] } }) }; });
+    const SUG = [
+      { id: 'p-ga', kind: 'place', pk: 'ga', name: 'Georgia', level: 'State', scope: 'only', alerts: 'feed', topics: [] },
+      { id: 'p-tucker', kind: 'place', pk: 'tucker', name: 'Tucker', level: 'City', scope: 'only', alerts: 'feed', topics: [] },
+      { id: 't-taxes-ga', kind: 'topic', topic: 'Taxes', area: 'ga', areaName: 'Georgia', alerts: 'feed' },
+      { id: 'p-us', kind: 'place', pk: 'us', name: 'Congress', level: 'Nation', scope: 'only', alerts: 'feed', topics: [] },
+      { id: 'p-dekalb', kind: 'place', pk: 'dekalb', name: 'DeKalb County', level: 'County', scope: 'applies', alerts: 'passed', topics: [] }
+    ];
+    const q = (s.query || '').trim().toLowerCase();
+    const suggest = SUG.filter((g) => !d.follows.some((f) => f.id === g.id) && (!q || this.label(g).toLowerCase().includes(q))).map((g) => { const c = g.kind === 'place' ? LV[g.level] : null; return { label: this.label(g), bg: c ? c.solid : '#FFFFFF', fg: c ? c.ink : '#16181D', border: c ? c.solid : '#E7E6E1', add: () => this.change('Following ' + this.label(g), (n) => { n.follows.push(g); }) }; });
+    const quiet = (fn) => { const n = JSON.parse(JSON.stringify(this.state.data)); fn(n); this.saveStore(n); this.setState({ data: n }); };
+    const ef = d.follows.find((f) => f.id === s.edit);
+    let ed = { scopes: [], areas: [], alertOpts: [] };
+    if (ef) {
+      const setF = (patch) => quiet((n) => { const t = n.follows.find((y) => y.id === ef.id); if (t) Object.assign(t, patch); });
+      const SO = [['applies', 'Laws that apply here', 'Its own laws plus state and federal'], ['only', 'Only its own laws', 'Just what this place passes'], ['inside', 'Including places inside', 'Its laws plus cities within it']];
+      const AO = ef.kind === 'law' ? [['changes', 'Status'], ['effect', 'In effect'], ['feed', 'Off']] : [['feed', 'Feed only'], ['passed', 'Passed'], ['effect', 'In effect']];
+      ed = { name: this.label(ef), sub: count(ef) + ' laws in your feed now', icon: iconOf(ef), ...look(ef), isPlace: ef.kind === 'place', isTopic: ef.kind === 'topic',
+        scopes: SO.map(([k, title, desc]) => { const on = ef.scope === k; return { title, desc, checked: on ? 'true' : 'false', border: on ? '2px solid #16181D' : '1px solid #E7E6E1', bg: on ? '#F3F1EA' : '#FFFFFF', dot: on ? '5px solid #16181D' : '2px solid #C9C7BF', pick: () => setF({ scope: k }) }; }),
+        areas: Object.keys(AREA).map((k) => { const on = ef.area === k; return { title: k === 'us' ? 'Anywhere' : AREA[k], checked: on ? 'true' : 'false', border: on ? '#16181D' : '#E7E6E1', bg: on ? '#16181D' : '#FFFFFF', fg: on ? '#FFFFFF' : '#16181D', pick: () => setF({ area: k, areaName: AREA[k] }) }; }),
+        alertOpts: AO.map(([k, label]) => { const on = (ef.alerts || 'feed') === k; return { label, checked: on ? 'true' : 'false', border: on ? '#E7E6E1' : 'transparent', bg: on ? '#FFFFFF' : 'transparent', fg: on ? '#16181D' : '#6B7080', pick: () => setF({ alerts: k }) }; }),
+        unfollow: () => this.change('Unfollowed ' + this.label(ef), (n) => { n.follows = n.follows.filter((y) => y.id !== ef.id); }) };
+    }
+    const note = (text) => () => { clearTimeout(this._tt); this._tt = setTimeout(() => this.setState({ toast: null }), 4000); this.setState({ toast: { text, prev: this.state.data } }); };
+    return {
+      followCount: d.follows.length,
+      privOpen: s.priv, privExp: s.priv ? 'true' : 'false', privRot: s.priv ? '180deg' : '0deg', tgPriv: () => this.setState({ priv: !this.state.priv }),
+      query: s.query,
+      setQuery: (e) => this.setState({ query: e && e.target ? e.target.value : '' }),
+      suggest,
+      groups,
+      hasEdit: !!ef,
+      ed,
+      closeEdit: () => this.setState({ edit: null }),
+      exportFile: note('Saved enacted-follows.json (sample)'),
+      showQr: note('QR code shown for your other device (sample)'),
+      importFile: note('Import shows a preview before replacing anything'),
+      eraseAll: () => this.change('Erased everything on this phone', (n) => { n.follows = []; n.muted = []; n.hidden = []; }),
+      hasToast: !!s.toast,
+      toastText: s.toast ? s.toast.text : '',
+      undo: () => this.undoChange()
+    };
+  }
+}
+</script>
+</body>
+</html>

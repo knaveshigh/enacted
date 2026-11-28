@@ -1,0 +1,19 @@
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/instrument-serif/400.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+
+html, body { margin: 0; background: #FAFAF7; color: #16181D; font-family: Inter, system-ui, sans-serif; }
+/* Topics the mockup had no icon for (Government, Other) fall back to the law icon. */
+.i-undefined, .i-government, .i-other { -webkit-mask-image: url(/assets/icons/law.png) !important; mask-image: url(/assets/icons/law.png) !important; -webkit-mask-size: contain !important; -webkit-mask-repeat: no-repeat !important; -webkit-mask-position: center !important; opacity: 1 !important; border-radius: 0 !important; }
+.boot { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; font-size: 14px; color: #6B7080; }
+.boot-dots { display: flex; gap: 5px; }
+.boot-dots i { width: 9px; height: 9px; border-radius: 50%; animation: bootHop 1s ease-in-out infinite; }
+.boot-dots i:nth-child(1) { background: #5B5BD6; }
+.boot-dots i:nth-child(2) { background: #0E9384; animation-delay: .12s; }
+.boot-dots i:nth-child(3) { background: #E0A21B; animation-delay: .24s; }
+.boot-dots i:nth-child(4) { background: #D6457A; animation-delay: .36s; }
+@keyframes bootHop { 0%, 100% { transform: none; } 40% { transform: translateY(-7px); } }
+@media (prefers-reduced-motion: reduce) { .boot-dots i { animation: none; } }

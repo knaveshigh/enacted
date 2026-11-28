@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Following on a phone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+%%FONT%%
+<style>
+%%CSS%%
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; display: flex; flex-direction: column; background: #FAFAF7; color: #16181D; font-family: Inter, system-ui, sans-serif; font-size: 14px">
+
+<header style="flex: none; display: flex; align-items: center; gap: 4px; padding: 8px 16px 0 6px">
+<a href="Mobile.dc.html" aria-label="Back to your feed" style="width: 44px; height: 44px; display: grid; place-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16181D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<h1 style="flex: 1; margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 28px">Following</h1>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #6B7080">{{followCount}}</span>
+</header>
+
+<div style="flex: 1; min-height: 0; overflow-y: auto; padding: 6px 0 76px">
+<div style="margin: 0 16px; border-radius: 14px; background: #16181D; color: #FFFFFF">
+<button onClick="{{tgPriv}}" aria-expanded="{{privExp}}" style="width: 100%; min-height: 48px; padding: 0 14px; border: 0; background: none; display: flex; align-items: center; gap: 10px; color: #FFFFFF; font-size: 13px; font-weight: 600; text-align: left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5B83D" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg><span style="flex: 1">Stored only on this phone</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9CAD1" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="transform: rotate({{privRot}})"><path d="M6 9l6 6 6-6"></path></svg></button>
+<sc-if value="{{privOpen}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 0 14px 14px 40px; font-size: 12.5px; line-height: 1.5; color: #C9CAD1">No account and no tracking. Enacted downloads public law bundles and builds your feed here. Nothing you follow is sent anywhere.</p></sc-if>
+</div>
+
+<div style="display: flex; align-items: center; gap: 8px; height: 44px; margin: 12px 16px 0; padding: 0 14px; border: 1px solid #E7E6E1; border-radius: 12px; background: #FFFFFF; position: relative">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6B7080" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<label for="mq" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Follow a place, topic or law</label>
+<input id="mq" value="{{query}}" onChange="{{setQuery}}" placeholder="Follow a place, topic or law" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font-size: 14px; color: #16181D">
+</div>
+<div class="frail" style="padding-top: 10px">
+<sc-for list="{{suggest}}" as="g" hint-placeholder-count="4">
+<button onClick="{{g.add}}" style="display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px 0 10px; border-radius: 999px; border: 1px solid {{g.border}}; background: {{g.bg}}; color: {{g.fg}}; font-size: 12.5px; font-weight: 600"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>{{g.label}}</button>
+</sc-for>
+</div>
+
+<sc-for list="{{groups}}" as="grp" hint-placeholder-count="3">
+<section style="margin: 12px 16px 0; background: #FFFFFF; border: 1px solid #E7E6E1; border-radius: 16px; overflow: hidden">
+<button onClick="{{grp.toggle}}" aria-expanded="{{grp.exp}}" style="width: 100%; height: 48px; padding: 0 14px; border: 0; background: none; display: flex; align-items: center; gap: 8px; text-align: left; color: #16181D">
+<span style="flex: 1; font-family: 'Instrument Serif', serif; font-size: 22px">{{grp.title}}</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6B7080">{{grp.count}}</span>
+<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B7080" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="transform: rotate({{grp.rot}})"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+<sc-if value="{{grp.open}}" hint-placeholder-val="{{ true }}">
+<div>
+<sc-for list="{{grp.rows}}" as="f" hint-placeholder-count="2">
+<div onClick="{{f.rowTap}}" style="display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 6px 8px 14px; border-top: 1px solid #EFEEE9; cursor: pointer">
+<span style="width: 36px; height: 36px; flex: none; border-radius: 10px; background: {{f.solid}}; color: {{f.ink}}; display: grid; place-items: center"><span class="ic i-{{f.icon}}" style="width: 19px; height: 19px"></span></span>
+<span style="flex: 1; min-width: 0"><span style="display: block; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{f.name}}</span><span style="display: block; margin-top: 1px; font-size: 12px; color: #6B7080; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{f.sub}}</span></span>
+<button onClick="{{f.action}}" aria-label="{{f.actionLabel}}" style="flex: none; min-width: 40px; height: 40px; padding: 0 8px; border: 0; border-radius: 10px; background: transparent; display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; color: {{f.actionColor}}">{{f.actionText}}<sc-if value="{{f.isFollow}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B7080" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="margin: 0 auto"><path d="M9 6l6 6-6 6"></path></svg></sc-if></button>
+</div>
+</sc-for>
+<sc-if value="{{grp.empty}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 12px 14px 14px; border-top: 1px solid #EFEEE9; font-size: 13px; color: #6B7080">{{grp.emptyText}}</p></sc-if>
+</div>
+</sc-if>
+</section>
+</sc-for>
+
+<section style="margin: 12px 16px 0; padding: 14px; background: #FFFFFF; border: 1px solid #E7E6E1; border-radius: 16px">
+<h2 style="margin: 0 0 10px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7080">Move to another device</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<button onClick="{{exportFile}}" style="height: 56px; border: 1px solid #E7E6E1; border-radius: 12px; background: #FAFAF7; font-size: 12px; font-weight: 600; color: #16181D">Export file</button>
+<button onClick="{{showQr}}" style="height: 56px; border: 1px solid #E7E6E1; border-radius: 12px; background: #FAFAF7; font-size: 12px; font-weight: 600; color: #16181D">QR code</button>
+<button onClick="{{importFile}}" style="height: 56px; border: 1px solid #E7E6E1; border-radius: 12px; background: #FAFAF7; font-size: 12px; font-weight: 600; color: #16181D">Import</button>
+</div>
+<button onClick="{{eraseAll}}" style="display: block; margin-top: 12px; padding: 4px 0; border: 0; background: none; font-size: 13px; font-weight: 600; color: #A02A58">Erase everything on this phone</button>
+</section>
+</div>
+
+<nav aria-label="Main" style="position: absolute; left: 0; right: 0; bottom: 0; height: 58px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #FFFFFF; border-top: 1px solid #E7E6E1; font-size: 10.5px; font-weight: 500">
+<a href="Mobile.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #6B7080"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B7080" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"></path></svg>Your feed</a>
+<a href="Place.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #6B7080"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B7080" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"></path><path d="M9 3v15M15 6v15"></path></svg>Explore</a>
+<a href="#calendar" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #6B7080"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B7080" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16M9 3v4M15 3v4"></path></svg>Calendar</a>
+<a href="MobileFollowing.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #16181D"><svg width="20" height="20" viewBox="0 0 24 24" fill="#16181D" stroke="#16181D" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"></path></svg>Following</a>
+</nav>
+
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+<div class="toast" role="status" style="position: absolute; left: 12px; right: 12px; bottom: 70px; z-index: 30; display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 16px; border-radius: 999px; background: #16181D; color: #FFFFFF; font-size: 13px; box-shadow: 0 8px 24px rgba(22, 24, 29, 0.25)">
+<span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{toastText}}</span>
+<button onClick="{{undo}}" style="height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: #F5B83D; color: #16181D; font-size: 13px; font-weight: 600">Undo</button>
+</div>
+</sc-if>
+
+<sc-if value="{{hasEdit}}" hint-placeholder-val="{{ false }}">
+<button class="scrim" onClick="{{closeEdit}}" aria-label="Close" style="position: absolute; inset: 0; z-index: 40; border: 0; background: rgba(22, 24, 29, 0.42)"></button>
+<div class="sheet" role="dialog" aria-label="{{ed.name}}" style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 41; padding: 8px 16px 20px; border-radius: 22px 22px 0 0; background: #FFFFFF; display: flex; flex-direction: column; gap: 14px">
+<span aria-hidden="true" style="align-self: center; width: 36px; height: 4px; border-radius: 2px; background: #D8D6CE"></span>
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="width: 40px; height: 40px; flex: none; border-radius: 12px; background: {{ed.solid}}; color: {{ed.ink}}; display: grid; place-items: center"><span class="ic i-{{ed.icon}}" style="width: 21px; height: 21px"></span></span>
+<div style="flex: 1; min-width: 0"><div style="font-family: 'Instrument Serif', serif; font-size: 24px; line-height: 1.1">{{ed.name}}</div><div style="margin-top: 2px; font-size: 12px; color: #6B7080">{{ed.sub}}</div></div>
+</div>
+<sc-if value="{{ed.isPlace}}" hint-placeholder-val="{{ true }}">
+<div>
+<div style="margin-bottom: 8px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7080">What to include</div>
+<div role="radiogroup" aria-label="What to include" style="display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{ed.scopes}}" as="o" hint-placeholder-count="3">
+<button role="radio" aria-checked="{{o.checked}}" onClick="{{o.pick}}" style="display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 12px; border-radius: 12px; border: {{o.border}}; background: {{o.bg}}; text-align: left; color: #16181D"><span style="width: 16px; height: 16px; flex: none; box-sizing: border-box; border-radius: 50%; border: {{o.dot}}"></span><span><span style="display: block; font-size: 13.5px; font-weight: 600">{{o.title}}</span><span style="display: block; font-size: 11.5px; color: #6B7080">{{o.desc}}</span></span></button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ed.isTopic}}" hint-placeholder-val="{{ false }}">
+<div>
+<div style="margin-bottom: 8px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7080">Where</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{ed.areas}}" as="o" hint-placeholder-count="4">
+<button role="radio" aria-checked="{{o.checked}}" onClick="{{o.pick}}" style="height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid {{o.border}}; background: {{o.bg}}; color: {{o.fg}}; font-size: 12.5px; font-weight: 500">{{o.title}}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<div>
+<div style="margin-bottom: 8px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7080">Alerts on this phone</div>
+<div role="radiogroup" aria-label="Alerts" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; padding: 4px; background: #EFEEE9; border-radius: 999px">
+<sc-for list="{{ed.alertOpts}}" as="a" hint-placeholder-count="3">
+<button role="radio" aria-checked="{{a.checked}}" onClick="{{a.pick}}" style="height: 36px; border-radius: 999px; border: 1px solid {{a.border}}; background: {{a.bg}}; color: {{a.fg}}; font-size: 12px; font-weight: 500">{{a.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; gap: 8px; padding-top: 4px">
+<button onClick="{{ed.unfollow}}" style="flex: 1; height: 48px; border: 1px solid #C93A6E; border-radius: 999px; background: #FFFFFF; color: #A02A58; font-size: 14px; font-weight: 600">Unfollow</button>
+<button onClick="{{closeEdit}}" style="flex: 1; height: 48px; border: 0; border-radius: 999px; background: #16181D; color: #FFFFFF; font-size: 14px; font-weight: 600">Done</button>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"demo":{"editor":"enum","options":["list","edit"],"default":"list"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { data: this.loadStore(), open: { place: true, topic: true, law: true, muted: false }, priv: false, edit: props.demo === 'edit' ? 'p-dekalb' : null, query: '', toast: null };
+  }
+%%STORE%%
+  renderVals() {
+    const LV = { Nation: { solid: '#5B5BD6', ink: '#FFFFFF', icon: 'nation' }, State: { solid: '#0B7F72', ink: '#FFFFFF', icon: 'state' }, County: { solid: '#F5B83D', ink: '#16181D', icon: 'county' }, City: { solid: '#C93A6E', ink: '#FFFFFF', icon: 'city' } };
+    const TI = { Housing: 'housing', Taxes: 'taxes', Transportation: 'transportation', Environment: 'environment', Labor: 'labor', Health: 'health', Infrastructure: 'infrastructure', Veterans: 'veterans', Business: 'business' };
+    const LAWS = [
+      { key: 'dk-tree', pk: 'dekalb', topic: 'Environment', title: 'Tree canopy replanting fee update' }, { key: 'tk-dine', pk: 'tucker', topic: 'Business', title: 'Sidewalk dining permits move online' },
+      { key: 'mi-sick', pk: 'mi', topic: 'Labor', title: 'Part-time workers added to paid sick leave' }, { key: 'us-bb', pk: 'us', topic: 'Infrastructure', title: 'Rural Broadband Access Extension Act' },
+      { key: 'ck-debt', pk: 'cook', topic: 'Health', title: 'Medical debt relief program renewed' }, { key: 'dc-adu', pk: 'decatur', topic: 'Housing', title: 'Accessory dwelling units allowed by right' },
+      { key: 'au-bike', pk: 'austin', topic: 'Transportation', title: 'Bike lane maintenance standards set' }, { key: 'us-va', pk: 'us', topic: 'Veterans', title: 'Veterans Benefits Claims Modernization Act' },
+      { key: 'dk-str', pk: 'dekalb', topic: 'Housing', title: 'Short-term rental registration' }, { key: 'ga-tax', pk: 'ga', topic: 'Taxes', title: 'School supply sales tax holiday' }, { key: 'ga-hf', pk: 'ga', topic: 'Transportation', title: 'Hands-free driving fines updated' }
+    ];
+    const SCOPE = { applies: 'applies here', only: 'own laws', inside: 'with places inside' };
+    const ALERT = { feed: 'no alerts', passed: 'alert on pass', effect: 'alert on start', changes: 'status alerts' };
+    const AREA = { us: 'anywhere', ga: 'Georgia', dekalb: 'DeKalb County', decatur: 'Decatur' };
+    const s = this.state;
+    const d = s.data;
+    const iconOf = (f) => (f.kind === 'place' ? LV[f.level].icon : f.kind === 'topic' ? TI[f.topic] || 'housing' : 'law');
+    const look = (f) => { const c = f.kind === 'place' ? LV[f.level] : null; return { solid: c ? c.solid : f.kind === 'law' ? '#16181D' : '#EFEEE9', ink: c ? c.ink : f.kind === 'law' ? '#FFFFFF' : '#16181D' }; };
+    const count = (f) => LAWS.filter((l) => this.matches(f, l)).length;
+    const subOf = (f) => (f.kind === 'law' ? 'Single law' : count(f) + (count(f) === 1 ? ' law · ' : ' laws · ') + (f.kind === 'place' ? SCOPE[f.scope] : 'topic')) + ' · ' + ALERT[f.alerts || 'feed'];
+    const row = (f) => ({ name: this.label(f), sub: subOf(f), icon: iconOf(f), ...look(f), isFollow: true, rowTap: () => this.setState({ edit: f.id }), actionText: '', actionLabel: 'Edit ' + this.label(f), actionColor: '#16181D', action: () => this.setState({ edit: f.id }) });
+    const muted = d.muted.map((t) => ({ name: 'Muted: ' + t, sub: 'Left out of your feed', icon: TI[t] || 'hide', solid: '#EFEEE9', ink: '#6B7080', isFollow: false, rowTap: () => {}, actionText: 'Unmute', actionLabel: 'Unmute ' + t, actionColor: '#3E3EA8', action: () => this.change('Unmuted ' + t, (n) => { n.muted = n.muted.filter((y) => y !== t); }) }))
+      .concat(d.hidden.map((k) => { const l = LAWS.find((y) => y.key === k); return { name: l ? l.title : k, sub: 'Hidden from your feed', icon: 'hide', solid: '#EFEEE9', ink: '#6B7080', isFollow: false, rowTap: () => {}, actionText: 'Unhide', actionLabel: 'Unhide', actionColor: '#3E3EA8', action: () => this.change('Showing it again', (n) => { n.hidden = n.hidden.filter((y) => y !== k); }) }; }));
+    const G = [['place', 'Places', 'No places yet.'], ['topic', 'Topics', 'No topics yet.'], ['law', 'Laws', 'No single laws yet.'], ['muted', 'Muted and hidden', 'Nothing muted or hidden.']];
+    const groups = G.map(([k, title, emptyText]) => { const rows = k === 'muted' ? muted : d.follows.filter((f) => f.kind === k).map(row); const open = !!s.open[k]; return { title, emptyText, rows, count: rows.length, empty: rows.length === 0, open, exp: open ? 'true' : 'false', rot: open ? '180deg' : '0deg', toggle: () => this.setState({ open: { ...this.state.open, [k]: !this.state.open[k] } }) }; });
+    const SUG = [
+      { id: 'p-ga', kind: 'place', pk: 'ga', name: 'Georgia', level: 'State', scope: 'only', alerts: 'feed', topics: [] },
+      { id: 'p-tucker', kind: 'place', pk: 'tucker', name: 'Tucker', level: 'City', scope: 'only', alerts: 'feed', topics: [] },
+      { id: 't-taxes-ga', kind: 'topic', topic: 'Taxes', area: 'ga', areaName: 'Georgia', alerts: 'feed' },
+      { id: 'p-us', kind: 'place', pk: 'us', name: 'Congress', level: 'Nation', scope: 'only', alerts: 'feed', topics: [] },
+      { id: 'p-dekalb', kind: 'place', pk: 'dekalb', name: 'DeKalb County', level: 'County', scope: 'applies', alerts: 'passed', topics: [] }
+    ];
+    const q = (s.query || '').trim().toLowerCase();
+    const suggest = SUG.filter((g) => !d.follows.some((f) => f.id === g.id) && (!q || this.label(g).toLowerCase().includes(q))).map((g) => { const c = g.kind === 'place' ? LV[g.level] : null; return { label: this.label(g), bg: c ? c.solid : '#FFFFFF', fg: c ? c.ink : '#16181D', border: c ? c.solid : '#E7E6E1', add: () => this.change('Following ' + this.label(g), (n) => { n.follows.push(g); }) }; });
+    const quiet = (fn) => { const n = JSON.parse(JSON.stringify(this.state.data)); fn(n); this.saveStore(n); this.setState({ data: n }); };
+    const ef = d.follows.find((f) => f.id === s.edit);
+    let ed = { scopes: [], areas: [], alertOpts: [] };
+    if (ef) {
+      const setF = (patch) => quiet((n) => { const t = n.follows.find((y) => y.id === ef.id); if (t) Object.assign(t, patch); });
+      const SO = [['applies', 'Laws that apply here', 'Its own laws plus state and federal'], ['only', 'Only its own laws', 'Just what this place passes'], ['inside', 'Including places inside', 'Its laws plus cities within it']];
+      const AO = ef.kind === 'law' ? [['changes', 'Status'], ['effect', 'In effect'], ['feed', 'Off']] : [['feed', 'Feed only'], ['passed', 'Passed'], ['effect', 'In effect']];
+      ed = { name: this.label(ef), sub: count(ef) + ' laws in your feed now', icon: iconOf(ef), ...look(ef), isPlace: ef.kind === 'place', isTopic: ef.kind === 'topic',
+        scopes: SO.map(([k, title, desc]) => { const on = ef.scope === k; return { title, desc, checked: on ? 'true' : 'false', border: on ? '2px solid #16181D' : '1px solid #E7E6E1', bg: on ? '#F3F1EA' : '#FFFFFF', dot: on ? '5px solid #16181D' : '2px solid #C9C7BF', pick: () => setF({ scope: k }) }; }),
+        areas: Object.keys(AREA).map((k) => { const on = ef.area === k; return { title: k === 'us' ? 'Anywhere' : AREA[k], checked: on ? 'true' : 'false', border: on ? '#16181D' : '#E7E6E1', bg: on ? '#16181D' : '#FFFFFF', fg: on ? '#FFFFFF' : '#16181D', pick: () => setF({ area: k, areaName: AREA[k] }) }; }),
+        alertOpts: AO.map(([k, label]) => { const on = (ef.alerts || 'feed') === k; return { label, checked: on ? 'true' : 'false', border: on ? '#E7E6E1' : 'transparent', bg: on ? '#FFFFFF' : 'transparent', fg: on ? '#16181D' : '#6B7080', pick: () => setF({ alerts: k }) }; }),
+        unfollow: () => this.change('Unfollowed ' + this.label(ef), (n) => { n.follows = n.follows.filter((y) => y.id !== ef.id); }) };
+    }
+    const note = (text) => () => { clearTimeout(this._tt); this._tt = setTimeout(() => this.setState({ toast: null }), 4000); this.setState({ toast: { text, prev: this.state.data } }); };
+    return {
+      followCount: d.follows.length,
+      privOpen: s.priv, privExp: s.priv ? 'true' : 'false', privRot: s.priv ? '180deg' : '0deg', tgPriv: () => this.setState({ priv: !this.state.priv }),
+      query: s.query,
+      setQuery: (e) => this.setState({ query: e && e.target ? e.target.value : '' }),
+      suggest,
+      groups,
+      hasEdit: !!ef,
+      ed,
+      closeEdit: () => this.setState({ edit: null }),
+      exportFile: note('Saved enacted-follows.json (sample)'),
+      showQr: note('QR code shown for your other device (sample)'),
+      importFile: note('Import shows a preview before replacing anything'),
+      eraseAll: () => this.change('Erased everything on this phone', (n) => { n.follows = []; n.muted = []; n.hidden = []; }),
+      hasToast: !!s.toast,
+      toastText: s.toast ? s.toast.text : '',
+      undo: () => this.undoChange()
+    };
+  }
+}
+</script>
+</body>
+</html>

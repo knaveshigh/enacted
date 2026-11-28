@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Law page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FAFAF7}
+a{color:#16181D;text-decoration:none}a:hover{color:#3E3EA8}
+button,input,select{font-family:inherit}button{cursor:pointer}
+.ic{display:inline-block;flex:none;width:18px;height:18px;background:currentColor;border-radius:50%;opacity:.35;-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
+.ph{background:#E9E7E0 center/cover no-repeat}
+.i-nation{-webkit-mask-image:url(/_blob/2586dbaa99849e18b613fe9e1dca84d7);mask-image:url(/_blob/2586dbaa99849e18b613fe9e1dca84d7);opacity:1;border-radius:0}
+.i-state{-webkit-mask-image:url(/_blob/ffec0df604d3348df2cd90dca4f840f5);mask-image:url(/_blob/ffec0df604d3348df2cd90dca4f840f5);opacity:1;border-radius:0}
+.i-county{-webkit-mask-image:url(/_blob/c0c85c2f1c8fc3a28babcb61ed734ccb);mask-image:url(/_blob/c0c85c2f1c8fc3a28babcb61ed734ccb);opacity:1;border-radius:0}
+.i-city{-webkit-mask-image:url(/_blob/47161e2860fbf29b2529512002fb2687);mask-image:url(/_blob/47161e2860fbf29b2529512002fb2687);opacity:1;border-radius:0}
+.i-housing{-webkit-mask-image:url(/_blob/dacd8d3f15153064870df9871c0e8edc);mask-image:url(/_blob/dacd8d3f15153064870df9871c0e8edc);opacity:1;border-radius:0}
+.i-taxes{-webkit-mask-image:url(/_blob/62e5096de7f068d41e43e926189c68e8);mask-image:url(/_blob/62e5096de7f068d41e43e926189c68e8);opacity:1;border-radius:0}
+.i-transportation{-webkit-mask-image:url(/_blob/add148a61a719c50db4666a1bf29b4c5);mask-image:url(/_blob/add148a61a719c50db4666a1bf29b4c5);opacity:1;border-radius:0}
+.i-environment{-webkit-mask-image:url(/_blob/bcda42ce25e8d8b9f9b33862f1d1c564);mask-image:url(/_blob/bcda42ce25e8d8b9f9b33862f1d1c564);opacity:1;border-radius:0}
+.i-labor{-webkit-mask-image:url(/_blob/f2dc9c27dd0a80e6607f9bcf00241a06);mask-image:url(/_blob/f2dc9c27dd0a80e6607f9bcf00241a06);opacity:1;border-radius:0}
+.i-health{-webkit-mask-image:url(/_blob/47f3aa5cf27b2c1b0c26ebe43722a4ad);mask-image:url(/_blob/47f3aa5cf27b2c1b0c26ebe43722a4ad);opacity:1;border-radius:0}
+.i-infrastructure{-webkit-mask-image:url(/_blob/4b10115c7a2de19616959a343d85967d);mask-image:url(/_blob/4b10115c7a2de19616959a343d85967d);opacity:1;border-radius:0}
+.i-veterans{-webkit-mask-image:url(/_blob/e889a65bf98b67f6a875d951d1e6c152);mask-image:url(/_blob/e889a65bf98b67f6a875d951d1e6c152);opacity:1;border-radius:0}
+.i-business{-webkit-mask-image:url(/_blob/34d131e69746aec5fb4c3e460d0739a8);mask-image:url(/_blob/34d131e69746aec5fb4c3e460d0739a8);opacity:1;border-radius:0}
+.i-safety{-webkit-mask-image:url(/_blob/444c66817631addb739704ac45fee246);mask-image:url(/_blob/444c66817631addb739704ac45fee246);opacity:1;border-radius:0}
+.i-education{-webkit-mask-image:url(/_blob/fd91bbdd796445fadfb5426ac68efd4f);mask-image:url(/_blob/fd91bbdd796445fadfb5426ac68efd4f);opacity:1;border-radius:0}
+.i-renters{-webkit-mask-image:url(/_blob/6826da3a9a3e9f47223f141078ede89e);mask-image:url(/_blob/6826da3a9a3e9f47223f141078ede89e);opacity:1;border-radius:0}
+.i-builders{-webkit-mask-image:url(/_blob/a8ddae3603a4fac15a50c3466bfa794b);mask-image:url(/_blob/a8ddae3603a4fac15a50c3466bfa794b);opacity:1;border-radius:0}
+.ph-georgia{background-image:url(/_blob/c5a93d64e66410b420d2896a3d8f5536)}
+.ph-rural{background-image:url(/_blob/a19c2de483b7dc3d1af8a8cd909583a0)}
+.ph-cottage{background-image:url(/_blob/1c601aa2527056fed4510db6b16663e4)}
+.ph-street{background-image:url(/_blob/b1b269b42fa27757657a6db71c9641ac)}
+.ph-meeting{background-image:url(/_blob/3fe7ce06828c921f026d203d7b61392b)}
+.i-law{-webkit-mask-image:url(/_blob/e5ba866fa1307ed3e2a2740e5b9f2e5e);mask-image:url(/_blob/e5ba866fa1307ed3e2a2740e5b9f2e5e);opacity:1;border-radius:0}
+.i-hide{-webkit-mask-image:url(/_blob/c84f404382c28dde2f633b4eb2209887);mask-image:url(/_blob/c84f404382c28dde2f633b4eb2209887);opacity:1;border-radius:0}
+.chev{transition:transform .2s ease}.tile{transition:transform .15s ease}.tile:hover{transform:translateY(-2px)}
+.frail{display:flex;flex-wrap:wrap;gap:8px}.mi:hover{background:#F3F1EA}
+/* Motion: small, purposeful, and off when the reader asks for reduced motion. */
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pageIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes dotIn{0%{opacity:0;transform:translateY(-7px) scale(.4)}70%{transform:translateY(1px) scale(1.15)}100%{opacity:1;transform:none}}
+@keyframes dotHop{0%,100%{transform:none}40%{transform:translateY(-5px)}}
+@keyframes popA{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes popB{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes toastIn{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+@keyframes accIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+@keyframes menuIn{from{opacity:0;transform:translateY(-4px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+@keyframes mark{to{background-size:100% 100%}}
+@keyframes develop{from{filter:saturate(.15) brightness(1.08);transform:scale(1.035)}to{filter:none;transform:none}}
+@keyframes drawA{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes drawB{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes chipA{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes chipB{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(22,24,29,.35)}100%{box-shadow:0 0 0 9px rgba(22,24,29,0)}}
+main{animation:pageIn .45s cubic-bezier(.2,.7,.2,1) backwards}
+.dots>span{animation:dotIn .5s cubic-bezier(.3,1.4,.5,1) both}.dots>span:nth-child(2){animation-delay:.07s}.dots>span:nth-child(3){animation-delay:.14s}.dots>span:nth-child(4){animation-delay:.21s}
+a:hover>.dots>span,a:focus-visible>.dots>span{animation:dotHop .5s ease both}a:hover>.dots>span:nth-child(2){animation-delay:.06s}a:hover>.dots>span:nth-child(3){animation-delay:.12s}a:hover>.dots>span:nth-child(4){animation-delay:.18s}
+.fc{display:inline-block;animation:popA .45s cubic-bezier(.3,1.6,.5,1)}.fc1,.fc3,.fc5,.fc7,.fc9,.fc11,.fc13,.fc15,.fc17,.fc19,.fc21,.fc23,.fc25,.fc27,.fc29,.fc31,.fc33,.fc35,.fc37,.fc39,.fc41,.fc43,.fc45,.fc47,.fc49,.fc51,.fc53,.fc55,.fc57,.fc59,.fc61,.fc63,.fc65,.fc67,.fc69,.fc71,.fc73,.fc75,.fc77,.fc79{animation-name:popB}
+button{transition:background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .12s ease,opacity .18s ease}button:active{transform:scale(.97)}
+.lcard,.card,.tcard,.tile{animation:rise .5s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(min(var(--i,0),8) * 45ms)}
+.lcard,.card{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}.lcard:hover,.card:hover{transform:translateY(-2px);box-shadow:0 12px 28px -16px rgba(22,24,29,.35);border-color:#D8D6CE!important}
+.lc-ph,.card .ph{transition:transform .6s cubic-bezier(.2,.7,.2,1)}.lcard:hover .lc-ph,.card:hover .ph{transform:scale(1.04)}
+.feat-ph{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}.feat:hover .feat-ph{transform:scale(1.04)}
+.hero-ph{animation:develop 1.2s cubic-bezier(.2,.7,.2,1) both}
+.toast{animation:toastIn .35s cubic-bezier(.2,.9,.3,1.25) both}
+[aria-expanded="true"]+*{animation:accIn .28s cubic-bezier(.2,.7,.2,1) both}
+.chev{transition:transform .28s cubic-bezier(.3,1.5,.5,1)}
+[role="menu"]{transform-origin:top right;animation:menuIn .18s ease-out both}
+.sheet{animation:sheetUp .34s cubic-bezier(.2,.9,.3,1) both}.scrim{animation:fadeIn .25s ease both}.fsheet{animation:menuIn .22s ease-out both}
+.bar{transition:width .55s cubic-bezier(.2,.8,.2,1)}.tc-bar>span,.grow{transform-origin:left center;animation:grow .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(min(var(--i,0),8) * 45ms + .15s)}
+.mp{transition:fill .45s ease,opacity .12s ease}
+.sel-line{stroke-dasharray:1;stroke-dashoffset:0}.drawA{animation:drawA .7s cubic-bezier(.3,.7,.2,1) both}.drawB{animation:drawB .7s cubic-bezier(.3,.7,.2,1) both}
+.swapA .cal-chip{animation:chipA .35s ease both}.swapB .cal-chip{animation:chipB .35s ease both}.cal-cell{transition:background-color .15s ease,box-shadow .2s ease}.today{animation:ring 1.4s .6s ease-out 2}
+mark.hl{background:linear-gradient(#FCE7A8,#FCE7A8) no-repeat 0 0/0% 100%;animation:mark .6s .3s cubic-bezier(.2,.8,.2,1) forwards}
+.knob{transition:transform .22s cubic-bezier(.3,1.5,.5,1)}.track{transition:background-color .2s ease}
+.lp{position:relative;overflow:hidden}.lp::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#F5B83D;transform:scaleX(0);transform-origin:left}.lp:active::after{transform:scaleX(1);transition:transform .45s linear}
+.obar{transition:background-color .35s ease}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media (max-width:640px){
+.hdr-in{padding:10px 16px!important;gap:8px!important}.hdr-logo{margin-right:auto}.hdr-word{font-size:27px!important}.hdr-search{display:none!important}.hdr-sample{order:1;font-size:11px!important;padding:3px 8px!important}.hdr-sbtn{order:2;display:grid!important}.hdr-sign{order:3;padding:12px 14px!important;font-size:13px!important;gap:6px!important}.fol-t{display:none}
+.fsheet{animation-name:sheetUp!important}.hdr-nav{order:9;flex-basis:100%;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px!important;font-size:13px!important}.hdr-nav a{padding:12px 0!important;text-align:center}.nav-x{display:none}.nav-more{display:block!important}
+.pg{padding-left:16px!important;padding-right:16px!important}.pt{padding-top:20px!important}.cols{gap:24px!important;margin-top:24px!important}.rail-l,.rail-r{max-width:none!important;flex-basis:100%!important}.h2{font-size:30px!important}
+.seg{width:100%;box-sizing:border-box}.seg button{flex:1;padding:0 6px!important}.hero-ph{min-height:210px!important;flex-basis:100%!important}
+.frail{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}.frail::-webkit-scrollbar{display:none}.frail>*{flex:none}.toast{left:16px!important;right:16px!important;transform:none!important;bottom:16px!important}
+.lcard{padding:14px!important;gap:12px!important;border-radius:16px!important}.lc-t{font-size:21px!important}.lc-s{font-size:13.5px!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.lc-ph{width:72px!important;height:72px!important;align-self:flex-start!important;border-radius:12px!important}.lc-id,.lc-cov{display:none}.foot{padding-top:28px!important;padding-bottom:32px!important;gap:24px!important}
+.h1-law{font-size:40px!important}.lead{font-size:17px!important}.hero-act>*{flex:1 1 auto;justify-content:center}.hero-act>*:first-child{flex-basis:100%}.facts{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.fact{padding:12px 14px!important}.fact-v{font-size:16px!important}
+.acc-body{padding:0 16px 14px 18px!important}.sec-body{padding:0 4px 16px 0!important}.sec-num{width:44px!important}.path{grid-template-columns:1fr!important}.path li{border-top:0!important;border-left:4px var(--s,solid) var(--c);padding:0 0 18px 20px!important;position:relative}.path li:last-child{padding-bottom:0!important}.path .dot{position:absolute;top:2px;left:calc(-2px - var(--d) / 2);margin:0!important}.path .pd{margin-top:0!important}
+}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #FAFAF7; color: #16181D; font-family: Inter, system-ui, sans-serif; font-size: 15px">
+<header style="background: #FFFFFF; border-bottom: 1px solid #E7E6E1">
+<div class="hdr-in" style="max-width: 1280px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; box-sizing: border-box">
+<a class="hdr-logo" href="Main.dc.html" aria-label="Enacted home" style="display: flex; align-items: center; gap: 8px">
+<span class="hdr-word" style="font-family: 'Instrument Serif', serif; font-size: 32px; line-height: 1">Enacted</span>
+<span class="dots" aria-hidden="true" style="display: flex; gap: 3px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #5B5BD6"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #0E9384"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #E0A21B"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #D6457A"></span></span>
+</a>
+<nav class="hdr-nav" aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px; font-size: 14px; font-weight: 500">
+<a href="Main.dc.html" style="padding: 8px 14px; border-radius: 999px">Your feed</a>
+<a href="Place.dc.html" style="padding: 8px 14px; border-radius: 999px">Explore</a>
+<a href="Topics.dc.html" style="padding: 8px 14px; border-radius: 999px">Topics</a>
+<a href="Calendar.dc.html" style="padding: 8px 14px; border-radius: 999px">Calendar</a>
+<a class="nav-x" href="Map.dc.html" style="padding: 8px 14px; border-radius: 999px">Map</a>
+<a class="nav-x" href="Compare.dc.html" style="padding: 8px 14px; border-radius: 999px">Compare</a>
+<a class="nav-more" href="#site-footer" style="display: none; padding: 8px 14px; border-radius: 999px">More</a>
+</nav>
+<a class="hdr-search" href="Search.dc.html" style="flex: 1 1 150px; display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 16px; border: 1px solid #E7E6E1; border-radius: 999px; background: #FAFAF7; box-sizing: border-box; color: #6B7080; font-size: 14px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B7080" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Search laws and places</span>
+</a>
+<a class="hdr-sbtn" href="Search.dc.html" aria-label="Search" style="display: none; width: 44px; height: 44px; border-radius: 999px; background: #F3F1EA; place-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16181D" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></a>
+<span class="hdr-sample" style="font-size: 12px; color: #6B7080; padding: 4px 10px; border: 1px dashed #C9C7BF; border-radius: 999px; white-space: nowrap">Sample data</span>
+<a class="hdr-sign" href="Following.dc.html" aria-label="Following, {{followCount}} follows" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: #F5B83D; color: #16181D; font-size: 14px; font-weight: 600; white-space: nowrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"></path></svg><span class="fol-t">Following</span><span class="fc fc{{followCount}}" style="font-family: 'JetBrains Mono', monospace; font-size: 12px">{{followCount}}</span></a>
+</div>
+</header>
+
+<section style="background: #FBE8EF">
+<div class="pg pt" style="max-width: 1280px; margin: 0 auto; padding: 28px 32px 36px; box-sizing: border-box">
+<nav aria-label="Breadcrumb" style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; color: #7A3A55">
+<a href="Place.dc.html" style="color: #7A3A55">United States</a><span aria-hidden="true">/</span>
+<a href="Place.dc.html" style="color: #7A3A55">Georgia</a><span aria-hidden="true">/</span>
+<a href="Main.dc.html" style="color: #7A3A55">DeKalb County</a><span aria-hidden="true">/</span>
+<a href="Place.dc.html" style="color: #7A3A55">Decatur</a><span aria-hidden="true">/</span>
+<span style="color: #16181D; font-weight: 500">Ord. O-26-31</span>
+</nav>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; margin-top: 22px; align-items: stretch">
+<div style="flex: 999 1 520px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px">
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: #C93A6E; color: #FFFFFF; font-size: 12px; font-weight: 600"><span class="ic i-city" style="width: 14px; height: 14px"></span>City</span>
+<span style="color: #5A2A40">Decatur, GA · City Commission</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: {{feedPillBg}}; color: {{feedPillFg}}; font-size: 12px; font-weight: 500"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>{{inFeedLine}}</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5A2A40">Ord. O-26-31</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: #FFFFFF; font-size: 12px; font-weight: 500"><span class="ic i-housing" style="width: 14px; height: 14px"></span>Housing</span>
+</div>
+<h1 class="h1-law" style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 64px; line-height: 1; letter-spacing: -0.015em">Accessory dwelling units allowed by right</h1>
+<p class="lead" style="margin: 0; max-width: 640px; font-size: 19px; line-height: 1.55; color: #2A2D35">Decatur homeowners can add one small second home on their lot, in a backyard cottage, over a garage or in a basement, without asking for a variance.</p>
+<div class="hero-act" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto">
+<button onClick="{{toggleLawFollow}}" aria-pressed="{{lawFollowed}}" style="height: 44px; padding: 0 20px; display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; border: 1px solid #16181D; background: {{fbBg}}; color: {{fbFg}}; font-size: 14px; font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" fill="{{fbFill}}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"></path></svg>{{fbLabel}}</button>
+<a href="#text" style="height: 44px; padding: 0 20px; display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; background: #FFFFFF; font-size: 14px; font-weight: 600">Read the adopted text</a>
+<a href="#share" style="height: 44px; padding: 0 20px; display: inline-flex; align-items: center; border-radius: 999px; border: 1px solid #16181D; font-size: 14px; font-weight: 600">Share</a>
+</div>
+</div>
+<div class="ph hero-ph ph-cottage" role="img" aria-label="Small wooden backyard unit with a patio" style="flex: 1 1 380px; min-height: 340px; border-radius: 20px"></div>
+</div>
+</div>
+</section>
+
+<main class="pg" style="max-width: 1280px; margin: 0 auto; padding: 0 32px 80px; box-sizing: border-box">
+<div class="facts" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: -1px; padding-top: 24px">
+<div class="fact" style="background: #FFFFFF; border: 1px solid #E7E6E1; border-radius: 16px; padding: 18px 20px">
+<div style="font-size: 12px; color: #6B7080">Adopted</div>
+<div class="fact-v" style="margin-top: 6px; font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 500">Nov 18, 2026</div>
+<div style="margin-top: 2px; font-size: 12px; color: #6B7080">City Commission meeting</div>
+</div>
+<div class="fact" style="background: #C93A6E; color: #FFFFFF; border-radius: 16px; padding: 18px 20px">
+<div style="font-size: 12px">Takes effect</div>
+<div class="fact-v" style="margin-top: 6px; font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 500">Jan 1, 2027</div>
+<div style="margin-top: 2px; font-size: 12px">in 34 days</div>
+</div>
+<div class="fact" style="background: #FFFFFF; border: 1px solid #E7E6E1; border-radius: 16px; padding: 18px 20px">
+<div style="font-size: 12px; color: #6B7080">Final vote</div>
+<div class="fact-v" style="margin-top: 6px; font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 500">4 – 1</div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; margin-top: 8px" role="img" aria-label="4 yes, 1 no"><span style="height: 6px; border-radius: 3px; background: #16181D"></span><span style="height: 6px; border-radius: 3px; background: #16181D"></span><span style="height: 6px; border-radius: 3px; background: #16181D"></span><span style="height: 6px; border-radius: 3px; background: #16181D"></span><span style="height: 6px; border-radius: 3px; background: #D8D6CE"></span></div>
+</div>
+<div class="fact" style="background: #FFFFFF; border: 1px solid #E7E6E1; border-radius: 16px; padding: 18px 20px">
+<div style="font-size: 12px; color: #6B7080">News coverage</div>
+<div class="fact-v" style="margin-top: 6px; font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 500">4 stories</div>
+<div style="margin-top: 2px; font-size: 12px; color: #6B7080">3 local · 1 state</div>
+</div>
+</div>
+
+<div class="cols" style="display: flex; flex-wrap: wrap; gap: 40px; margin-top: 40px; align-items: flex-start">
+<article style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 44px">
+
+<section>
+<h2 class="h2" style="margin: 0 0 14px; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 34px">What changes</h2>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{changes}}" as="c" hint-placeholder-count="3">
+<div style="background: #FFFFFF; border: 1px solid {{c.border}}; border-radius: 14px">
+<button onClick="{{c.toggle}}" aria-expanded="{{c.exp}}" style="width: 100%; min-height: 56px; padding: 12px 18px; border: 0; background: none; display: flex; align-items: center; gap: 14px; text-align: left; font-size: 16px; font-weight: 500; color: #16181D">
+<span style="flex: none; width: 28px; height: 28px; border-radius: 50%; background: {{c.numBg}}; color: {{c.numFg}}; display: grid; place-items: center; font-family: 'JetBrains Mono', monospace; font-size: 13px">{{c.n}}</span>
+<span style="flex: 1">{{c.title}}</span>
+<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B7080" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="transform: rotate({{c.rot}})"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+<sc-if value="{{c.open}}" hint-placeholder-val="{{ false }}">
+<div class="acc-body" style="padding: 0 18px 16px 60px; display: flex; flex-direction: column; gap: 8px; line-height: 1.55; color: #3D404A">
+<p style="margin: 0">{{c.detail}}</p>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A02A58">{{c.ref}}</span>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; font-size: 13px; color: #6B7080">Who it affects
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: #FBE8EF; color: #16181D"><span class="ic i-housing" style="width: 14px; height: 14px"></span>Homeowners</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: #EEEEFB; color: #16181D"><span class="ic i-renters" style="width: 14px; height: 14px"></span>Renters</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: #FCF1D6; color: #16181D"><span class="ic i-builders" style="width: 14px; height: 14px"></span>Builders</span>
+</div>
+</section>
+
+<section>
+<h2 class="h2" style="margin: 0 0 18px; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 34px">The path</h2>
+<ol class="path" style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr))">
+<li style="--c:#16181D; padding-right: 12px; border-top: 4px solid var(--c)"><div class="dot" style="--d:14px; width: 14px; height: 14px; margin-top: -9px; border-radius: 50%; box-sizing: border-box; background: var(--c)"></div><div class="pd" style="margin-top: 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6B7080">Sep 8</div><div style="margin-top: 4px; font-weight: 500; color: #16181D">Introduced</div></li>
+<li style="--c:#16181D; padding-right: 12px; border-top: 4px solid var(--c)"><div class="dot" style="--d:14px; width: 14px; height: 14px; margin-top: -9px; border-radius: 50%; box-sizing: border-box; background: var(--c)"></div><div class="pd" style="margin-top: 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6B7080">Oct 6</div><div style="margin-top: 4px; font-weight: 500; color: #16181D">First reading</div></li>
+<li style="--c:#16181D; padding-right: 12px; border-top: 4px solid var(--c)"><div class="dot" style="--d:14px; width: 14px; height: 14px; margin-top: -9px; border-radius: 50%; box-sizing: border-box; background: var(--c)"></div><div class="pd" style="margin-top: 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6B7080">Nov 3</div><div style="margin-top: 4px; font-weight: 500; color: #16181D">Public hearing</div></li>
+<li style="--c:#C93A6E; padding-right: 12px; border-top: 4px solid var(--c)"><div class="dot" style="--d:18px; width: 18px; height: 18px; margin-top: -11px; border-radius: 50%; box-sizing: border-box; background: var(--c); box-shadow: 0 0 0 4px #FBE8EF"></div><div class="pd" style="margin-top: 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A02A58">Nov 18</div><div style="margin-top: 4px; font-weight: 600; color: #16181D">Adopted, 4–1</div></li>
+<li style="--c:#E0A9BE; --s:dashed; padding-right: 12px; border-top: 4px dashed var(--c)"><div class="dot" style="--d:14px; width: 14px; height: 14px; margin-top: -9px; border-radius: 50%; box-sizing: border-box; background: #FAFAF7; border: 2px solid var(--c)"></div><div class="pd" style="margin-top: 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6B7080">Jan 1</div><div style="margin-top: 4px; font-weight: 500; color: #6B7080">Takes effect</div></li>
+</ol>
+</section>
+
+<section id="text">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px">
+<h2 class="h2" style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 34px">The adopted text, by section</h2>
+<button onClick="{{toggleAllSections}}" style="padding: 0; border: 0; background: none; font-size: 14px; font-weight: 600; color: #3E3EA8">{{allSectionsLabel}}</button>
+</div>
+<div style="border-top: 1px solid #E7E6E1">
+<sc-for list="{{sections}}" as="s" hint-placeholder-count="5">
+<div style="border-bottom: 1px solid #E7E6E1">
+<button onClick="{{s.toggle}}" aria-expanded="{{s.exp}}" style="width: 100%; min-height: 52px; padding: 10px 0; border: 0; background: none; display: flex; align-items: center; gap: 16px; text-align: left; font-size: 15px; color: #16181D">
+<span class="sec-num" style="width: 56px; flex: none; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6B7080">{{s.num}}</span>
+<span style="flex: 1; font-weight: 500">{{s.title}}</span>
+<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B7080" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="transform: rotate({{s.rot}})"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+<sc-if value="{{s.open}}" hint-placeholder-val="{{ false }}">
+<p class="sec-body" style="margin: 0; padding: 0 32px 18px 72px; line-height: 1.6; color: #3D404A">{{s.body}}</p>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section>
+<h2 class="h2" style="margin: 0 0 10px; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 34px">Questions people ask</h2>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{faqs}}" as="f" hint-placeholder-count="3">
+<div style="border-radius: 14px; background: {{f.bg}}">
+<button onClick="{{f.toggle}}" aria-expanded="{{f.exp}}" style="width: 100%; min-height: 52px; padding: 12px 18px; border: 0; background: none; display: flex; align-items: center; gap: 12px; text-align: left; font-size: 16px; font-weight: 500; color: #16181D">
+<span style="flex: 1">{{f.q}}</span>
+<span style="flex: none; width: 26px; height: 26px; border-radius: 50%; background: {{f.btnBg}}; color: {{f.btnFg}}; display: grid; place-items: center; font-size: 18px; line-height: 1">{{f.sign}}</span>
+</button>
+<sc-if value="{{f.open}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; padding: 0 18px 16px; line-height: 1.6; color: #3D404A">{{f.a}}</p>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px">
+<h2 class="h2" style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 34px">Coverage</h2>
+<span style="font-size: 13px; color: #6B7080">Grouped by outlet · sample headlines</span>
+</div>
+<div style="display: flex; flex-direction: column">
+<a href="#story1" style="display: flex; gap: 16px; align-items: center; padding: 14px 0; border-top: 1px solid #E7E6E1"><span class="ph ph-cottage" role="img" aria-label="Backyard cottage" style="width: 88px; height: 64px; flex: none; border-radius: 10px"></span><span style="flex: 1; min-width: 0"><span style="display: block; font-size: 17px; font-weight: 500; line-height: 1.35">Backyard cottages get the green light after two-month debate</span><span style="display: block; margin-top: 4px; font-size: 13px; color: #6B7080">[Local weekly] · Nov 19 · Local</span></span></a>
+<a href="#story2" style="display: flex; gap: 16px; align-items: center; padding: 14px 0; border-top: 1px solid #E7E6E1"><span class="ph ph-street" role="img" aria-label="Residential street" style="width: 88px; height: 64px; flex: none; border-radius: 10px"></span><span style="flex: 1; min-width: 0"><span style="display: block; font-size: 17px; font-weight: 500; line-height: 1.35">What the new accessory unit rules mean for your lot</span><span style="display: block; margin-top: 4px; font-size: 13px; color: #6B7080">[Metro daily] · Nov 20 · Local</span></span></a>
+<a href="#story3" style="display: flex; gap: 16px; align-items: center; padding: 14px 0; border-top: 1px solid #E7E6E1"><span class="ph ph-meeting" role="img" aria-label="Public meeting" style="width: 88px; height: 64px; flex: none; border-radius: 10px"></span><span style="flex: 1; min-width: 0"><span style="display: block; font-size: 17px; font-weight: 500; line-height: 1.35">Commission splits 4–1 on owner-occupancy requirement</span><span style="display: block; margin-top: 4px; font-size: 13px; color: #6B7080">[Public radio] · Nov 18 · Local</span></span></a>
+<a href="#story4" style="display: flex; gap: 16px; align-items: center; padding: 14px 0; border-top: 1px solid #E7E6E1; border-bottom: 1px solid #E7E6E1"><span style="width: 88px; height: 64px; flex: none; border-radius: 10px; background: #E3F4F2; color: #0A6B60; display: grid; place-items: center"><span class="ic i-state" style="width: 28px; height: 28px"></span></span><span style="flex: 1; min-width: 0"><span style="display: block; font-size: 17px; font-weight: 500; line-height: 1.35">More Georgia cities loosen rules on second units</span><span style="display: block; margin-top: 4px; font-size: 13px; color: #6B7080">[State outlet] · Nov 24 · State</span></span></a>
+</div>
+</section>
+</article>
+
+<aside class="rail-r" style="flex: 1 1 300px; max-width: 360px; display: flex; flex-direction: column; gap: 16px">
+<section id="follow" style="background: #C93A6E; color: #FFFFFF; border-radius: 16px; padding: 22px">
+<span class="ic i-city" style="width: 30px; height: 30px"></span>
+<h2 style="margin: 10px 0 6px; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 28px">{{sideTitle}}</h2>
+<p style="margin: 0 0 16px; font-size: 14px; line-height: 1.5">{{sideText}}</p>
+<button onClick="{{toggleLawFollow}}" aria-pressed="{{lawFollowed}}" style="width: 100%; height: 44px; border: 1px solid #FFFFFF; border-radius: 999px; background: {{sbBg}}; color: {{sbFg}}; font-size: 14px; font-weight: 600">{{sbLabel}}</button>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E7E6E1; border-radius: 16px; padding: 20px">
+<h2 style="margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7080">Official record</h2>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<a href="#text" style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px; border: 1px solid #E7E6E1; border-radius: 10px; font-size: 14px; font-weight: 500"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16181D" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4M9 12h6M9 16h6"></path></svg>Adopted text (PDF)</a>
+<a href="#record" style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px; border: 1px solid #E7E6E1; border-radius: 10px; font-size: 14px; font-weight: 500"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16181D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"></path><path d="M18 14v6H4V6h6"></path></svg>City record page</a>
+</div>
+<button onClick="{{toggleMethod}}" aria-expanded="{{methodExp}}" style="width: 100%; margin-top: 12px; padding: 8px 0 0; border: 0; border-top: 1px solid #EFEEE9; background: none; display: flex; align-items: center; justify-content: space-between; min-height: 40px; font-size: 13px; font-weight: 500; color: #16181D">How this summary was made<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B7080" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="transform: rotate({{methodRot}})"><path d="M6 9l6 6 6-6"></path></svg></button>
+<sc-if value="{{methodOpen}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 4px 0 0; font-size: 13px; line-height: 1.55; color: #3D404A">Drafted from the adopted text, then checked line by line against it. The official record wins wherever the two differ. Source checked Nov 27.</p>
+</sc-if>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E7E6E1; border-radius: 16px; padding: 20px">
+<h2 style="margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7080">Same topic nearby</h2>
+<a href="Law.dc.html" style="display: flex; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid #EFEEE9">
+<span style="width: 40px; height: 40px; flex: none; border-radius: 12px; background: #F5B83D; color: #16181D; display: grid; place-items: center"><span class="ic i-county" style="width: 22px; height: 22px"></span></span>
+<span><span style="display: block; font-size: 12px; font-weight: 600; color: #7A5306">County · DeKalb</span><span style="display: block; margin-top: 2px; font-size: 15px; line-height: 1.3">Short-term rental registration</span></span>
+</a>
+<a href="Law.dc.html" style="display: flex; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid #EFEEE9">
+<span style="width: 40px; height: 40px; flex: none; border-radius: 12px; background: #C93A6E; color: #FFFFFF; display: grid; place-items: center"><span class="ic i-city" style="width: 22px; height: 22px"></span></span>
+<span><span style="display: block; font-size: 12px; font-weight: 600; color: #A02A58">City · Tucker</span><span style="display: block; margin-top: 2px; font-size: 15px; line-height: 1.3">Sidewalk dining permits move online</span></span>
+</a>
+<a href="#compare" style="display: block; padding-top: 12px; border-top: 1px solid #EFEEE9; font-size: 14px; font-weight: 600; color: #3E3EA8">Compare second-unit rules across metro cities</a>
+</section>
+</aside>
+</div>
+</main>
+<footer id="site-footer" style="border-top: 1px solid #E7E6E1; background: #FFFFFF">
+<div class="pg foot" style="max-width: 1280px; margin: 0 auto; padding: 40px 32px 48px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 48px">
+<div style="flex: 2 1 280px; display: flex; flex-direction: column; gap: 10px">
+<a href="Main.dc.html" aria-label="Enacted home" style="display: flex; align-items: center; gap: 8px"><span style="font-family: 'Instrument Serif', serif; font-size: 28px; line-height: 1">Enacted</span><span class="dots" aria-hidden="true" style="display: flex; gap: 3px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #5B5BD6"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #0E9384"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #E0A21B"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #D6457A"></span></span></a>
+<p style="margin: 0; max-width: 360px; font-size: 14px; line-height: 1.5; color: #3D404A">Laws that actually passed, from Congress to your city council.</p>
+<p style="margin: 0; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: #6B7080"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#6B7080" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>No accounts. What you follow stays on this device.</p>
+</div>
+<nav aria-label="Browse" style="flex: 1 1 140px; display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7080">Browse</span>
+<a href="Place.dc.html">Explore places</a><a href="Topics.dc.html">Topics</a><a href="Calendar.dc.html">Calendar</a><a href="Map.dc.html">Map</a><a href="Compare.dc.html">Compare</a>
+</nav>
+<nav aria-label="About Enacted" style="flex: 1 1 140px; display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7080">About</span>
+<a href="About.dc.html">About</a><a href="About.dc.html#method">Methodology</a><a href="About.dc.html#sources">Sources</a><a href="About.dc.html#privacy">Privacy</a><a href="About.dc.html#api">API and feeds</a>
+</nav>
+</div>
+</footer>
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+<div class="toast" role="status" style="position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 30; display: flex; align-items: center; gap: 12px; padding: 6px 6px 6px 18px; border-radius: 999px; background: #16181D; color: #FFFFFF; font-size: 14px; box-shadow: 0 8px 24px rgba(22, 24, 29, 0.25)">
+<span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{toastText}}</span>
+<button onClick="{{undo}}" style="height: 40px; padding: 0 16px; border: 0; border-radius: 999px; background: #F5B83D; color: #16181D; font-size: 14px; font-weight: 600">Undo</button>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2420}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { data: this.loadStore(), open: { c1: true }, method: false, toast: null };
+  }
+  seed() {
+    return { follows: [
+      { id: 'p-dekalb', kind: 'place', pk: 'dekalb', name: 'DeKalb County', level: 'County', scope: 'applies', alerts: 'passed', topics: [] },
+      { id: 'p-decatur', kind: 'place', pk: 'decatur', name: 'Decatur', level: 'City', scope: 'only', alerts: 'effect', topics: [] },
+      { id: 't-housing-ga', kind: 'topic', topic: 'Housing', area: 'ga', areaName: 'Georgia', alerts: 'feed' },
+      { id: 't-labor-us', kind: 'topic', topic: 'Labor', area: 'us', areaName: 'anywhere', alerts: 'feed' },
+      { id: 'l-ck-debt', kind: 'law', key: 'ck-debt', name: 'Medical debt relief program', level: 'County', alerts: 'changes' }
+    ], muted: [], hidden: [] };
+  }
+  loadStore() {
+    try { const s = JSON.parse(window.localStorage.getItem('enacted.v1') || 'null'); if (s && Array.isArray(s.follows)) return { follows: s.follows, muted: s.muted || [], hidden: s.hidden || [] }; } catch (e) {}
+    return this.seed();
+  }
+  saveStore(d) { try { window.localStorage.setItem('enacted.v1', JSON.stringify(d)); } catch (e) {} }
+  matches(f, l) {
+    const ANC = { us: [], ga: ['us'], tx: ['us'], il: ['us'], mi: ['us'], dekalb: ['ga', 'us'], fulton: ['ga', 'us'], chatham: ['ga', 'us'], decatur: ['dekalb', 'ga', 'us'], tucker: ['dekalb', 'ga', 'us'], atlanta: ['fulton', 'ga', 'us'], savannah: ['chatham', 'ga', 'us'], cook: ['il', 'us'], travis: ['tx', 'us'], austin: ['travis', 'tx', 'us'] };
+    const up = ANC[l.pk] || [];
+    if (f.kind === 'law') return l.key === f.key;
+    if (f.kind === 'topic') return l.topic === f.topic && (f.area === 'us' || l.pk === f.area || up.includes(f.area));
+    if (f.kind === 'place') {
+      if (f.topics && f.topics.length && !f.topics.includes(l.topic)) return false;
+      if (f.scope === 'only') return l.pk === f.pk;
+      if (f.scope === 'inside') return l.pk === f.pk || up.includes(f.pk);
+      return l.pk === f.pk || (ANC[f.pk] || []).includes(l.pk);
+    }
+    return false;
+  }
+  label(f) { return f.kind === 'topic' ? f.topic + (f.area === 'us' ? ' anywhere' : ' in ' + f.areaName) : f.name; }
+  change(text, fn) {
+    const prev = JSON.parse(JSON.stringify(this.state.data));
+    const next = JSON.parse(JSON.stringify(prev));
+    fn(next);
+    this.saveStore(next);
+    clearTimeout(this._tt);
+    this._tt = setTimeout(() => this.setState({ toast: null }), 6000);
+    this.setState({ data: next, toast: { text, prev }, menu: null, sheet: null });
+  }
+  undoChange() { const t = this.state.toast; if (!t) return; this.saveStore(t.prev); clearTimeout(this._tt); this.setState({ data: t.prev, toast: null }); }
+  componentDidMount() { this._onStorage = (e) => { if (e.key === 'enacted.v1') this.setState({ data: this.loadStore() }); }; try { window.addEventListener('storage', this._onStorage); } catch (e) {} }
+  componentWillUnmount() { try { window.removeEventListener('storage', this._onStorage); } catch (e) {} clearTimeout(this._tt); clearTimeout(this._t); }
+  renderVals() {
+    const o = this.state.open;
+    const flip = (k) => () => this.setState({ open: { ...this.state.open, [k]: !this.state.open[k] } });
+    const acc = (k) => ({ open: !!o[k], exp: o[k] ? 'true' : 'false', rot: o[k] ? '180deg' : '0deg', toggle: flip(k) });
+    const CH = [
+      ['c1', 'One accessory unit per lot, no variance needed', 'In single-family zones, a homeowner may build one accessory unit: a detached cottage, a unit over a garage, or a basement apartment. Permits are reviewed by staff instead of going to the zoning board.', 'Sec. 3(a)'],
+      ['c2', 'Size and setback limits', 'The unit is capped at a set share of the main house’s floor area and must meet the zone’s rear and side setbacks. Height may not exceed the main house.', 'Sec. 3(b)–(d)'],
+      ['c3', 'The owner lives on the property', 'The owner must live in either the main house or the accessory unit. This was the provision behind the one vote against.', 'Sec. 4']
+    ];
+    const changes = CH.map(([k, title, detail, ref], i) => {
+      const a = acc(k);
+      return { ...a, n: i + 1, title, detail, ref, border: a.open ? '#E0A9BE' : '#E7E6E1', numBg: a.open ? '#C93A6E' : '#FBE8EF', numFg: a.open ? '#FFFFFF' : '#A02A58' };
+    });
+    const SEC = [
+      ['s1', 'Sec. 1', 'Purpose', 'States the city’s aim of adding modest housing options within existing neighborhoods. (Sample text.)'],
+      ['s2', 'Sec. 2', 'Definitions', 'Defines accessory dwelling unit, principal dwelling, and owner-occupant for this ordinance. (Sample text.)'],
+      ['s3', 'Sec. 3', 'Standards', 'Sets the size cap, setbacks, height limit and parking rules for accessory units. (Sample text.)'],
+      ['s4', 'Sec. 4', 'Owner occupancy', 'Requires the owner to live on the property and record a covenant with the county. (Sample text.)'],
+      ['s5', 'Sec. 5', 'Effective date', 'This ordinance takes effect January 1, 2027. (Sample text.)']
+    ];
+    const sections = SEC.map(([k, num, title, body]) => ({ ...acc(k), num, title, body }));
+    const allOpen = SEC.every(([k]) => o[k]);
+    const FQ = [
+      ['f1', 'Can I rent out the new unit?', 'Yes. Either the main house or the accessory unit can be rented, as long as the owner lives in the other one. Short-term rental rules still apply. (Sample answer.)'],
+      ['f2', 'When can I apply for a permit?', 'Applications open when the ordinance takes effect on January 1, 2027. (Sample answer.)'],
+      ['f3', 'Does this apply outside city limits?', 'No. It covers the City of Decatur only. Unincorporated DeKalb County follows county zoning. (Sample answer.)']
+    ];
+    const faqs = FQ.map(([k, q, a]) => {
+      const x = acc(k);
+      return { ...x, q, a, bg: x.open ? '#FBE8EF' : '#F3F1EA', sign: x.open ? '−' : '+', btnBg: x.open ? '#C93A6E' : '#FFFFFF', btnFg: x.open ? '#FFFFFF' : '#16181D' };
+    });
+    const LAW = { key: 'dc-adu', pk: 'decatur', topic: 'Housing', title: 'Accessory dwelling units allowed by right', level: 'City' };
+    const follows = this.state.data.follows;
+    const by = follows.filter((f) => this.matches(f, LAW));
+    const lawF = follows.find((f) => f.kind === 'law' && f.key === LAW.key);
+    const lawFollowed = !!lawF;
+    const others = by.filter((f) => f.kind !== 'law');
+    const toggleLawFollow = () => lawFollowed
+      ? this.change('Unfollowed this law', (n) => { n.follows = n.follows.filter((f) => !(f.kind === 'law' && f.key === LAW.key)); })
+      : this.change('Following this law', (n) => { n.follows.push({ id: 'l-' + LAW.key, kind: 'law', key: LAW.key, name: LAW.title, level: LAW.level, alerts: 'changes' }); });
+    return {
+      followCount: follows.length,
+      lawFollowed: lawFollowed ? 'true' : 'false',
+      toggleLawFollow,
+      fbLabel: lawFollowed ? 'Following this law' : 'Follow this law',
+      fbBg: lawFollowed ? '#FFFFFF' : '#16181D',
+      fbFg: lawFollowed ? '#16181D' : '#FFFFFF',
+      fbFill: lawFollowed ? 'currentColor' : 'none',
+      inFeedLine: by.length ? 'In your feed from ' + this.label(by[0]) + (by.length > 1 ? ' and ' + (by.length - 1) + ' more' : '') : 'Not in your feed',
+      feedPillBg: by.length ? '#FFFFFF' : 'transparent',
+      feedPillFg: by.length ? '#16181D' : '#5A2A40',
+      sideTitle: lawFollowed ? 'You follow this law' : 'Follow this law',
+      sideText: lawFollowed ? 'You get an alert on this device when it takes effect, is amended, or is challenged in court.' : (others.length ? 'It is already in your feed from ' + this.label(others[0]) + '. Follow it to get status alerts too.' : 'Get an alert on this device when it takes effect, is amended, or is challenged in court.'),
+      sbLabel: lawFollowed ? 'Unfollow' : 'Follow',
+      sbBg: lawFollowed ? 'transparent' : '#FFFFFF',
+      sbFg: lawFollowed ? '#FFFFFF' : '#16181D',
+      hasToast: !!this.state.toast,
+      toastText: this.state.toast ? this.state.toast.text : '',
+      undo: () => this.undoChange(),
+      changes,
+      sections,
+      allSectionsLabel: allOpen ? 'Collapse all' : 'Expand all',
+      toggleAllSections: () => { const n = { ...this.state.open }; SEC.forEach(([k]) => { n[k] = !allOpen; }); this.setState({ open: n }); },
+      faqs,
+      methodOpen: this.state.method,
+      methodExp: this.state.method ? 'true' : 'false',
+      methodRot: this.state.method ? '180deg' : '0deg',
+      toggleMethod: () => this.setState({ method: !this.state.method })
+    };
+  }
+}
+</script>
+</body>
+</html>

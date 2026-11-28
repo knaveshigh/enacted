@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Place page: Georgia</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+%%FONT%%
+<style>
+%%CSS%%
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #FAFAF7; color: #16181D; font-family: Inter, system-ui, sans-serif; font-size: 15px">
+%%HEADER%%
+
+<section style="background: #0B7F72; color: #FFFFFF">
+<div class="pg pt" style="max-width: 1280px; margin: 0 auto; padding: 28px 32px 36px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px; align-items: stretch">
+<div style="flex: 999 1 520px; display: flex; flex-direction: column; gap: 14px">
+<nav aria-label="Breadcrumb" style="display: flex; gap: 8px; font-size: 13px; color: #CDEBE6">
+<a href="Main.dc.html" style="color: #CDEBE6">United States</a><span aria-hidden="true">/</span><span style="color: #FFFFFF; font-weight: 500">Georgia</span>
+</nav>
+<span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: #FFFFFF; color: #0A6B60; font-size: 12px; font-weight: 600"><span class="ic i-state" style="width: 14px; height: 14px"></span>State</span>
+<h1 class="h1-place" style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 96px; line-height: 0.9; letter-spacing: -0.02em">Georgia</h1>
+<p class="lead2" style="margin: 0; font-size: 17px; color: #E3F4F2">General Assembly · 159 counties · showing the state and everything inside it</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: auto">
+<div class="seg" role="group" aria-label="Scope" style="display: flex; gap: 2px; padding: 4px; background: #096A5F; border-radius: 999px">
+<button aria-pressed="false" style="height: 36px; padding: 0 16px; border-radius: 999px; border: 0; background: transparent; color: #E3F4F2; font-size: 14px; font-weight: 500">Applies here</button>
+<button aria-pressed="false" style="height: 36px; padding: 0 16px; border-radius: 999px; border: 0; background: transparent; color: #E3F4F2; font-size: 14px; font-weight: 500">Only here</button>
+<button aria-pressed="true" style="height: 36px; padding: 0 16px; border-radius: 999px; border: 0; background: #FFFFFF; color: #0A6B60; font-size: 14px; font-weight: 600">Inside</button>
+</div>
+<button onClick="{{openSheet}}" aria-haspopup="dialog" style="height: 44px; padding: 0 20px; display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; border: 0; background: {{gfBg}}; color: {{gfFg}}; font-size: 14px; font-weight: 600"><sc-if value="{{gaFollowing}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></sc-if><sc-if value="{{gaNotFollowing}}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></sc-if>{{gfLabel}}</button>
+</div>
+</div>
+<div class="ph hero-ph ph-georgia" role="img" aria-label="Downtown Atlanta skyline" style="flex: 1 1 380px; min-height: 320px; border-radius: 20px"></div>
+</div>
+</section>
+
+<main class="pg" style="max-width: 1280px; margin: 0 auto; padding: 24px 32px 80px; box-sizing: border-box">
+<div class="stats" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+<div class="stat" style="background: #E3F4F2; border-radius: 16px; padding: 20px; color: #0A6B60">
+<span class="ic i-state" style="width: 24px; height: 24px"></span>
+<div class="stat-n" style="margin-top: 10px; font-family: 'Instrument Serif', serif; font-size: 52px; line-height: 1; color: #16181D">418</div>
+<div style="margin-top: 6px; font-size: 13px; font-weight: 500">passed in 2026, all levels</div>
+</div>
+<div class="stat" style="background: #16181D; border-radius: 16px; padding: 20px; color: #FFFFFF">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F5B83D" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16M9 3v4M15 3v4"></path></svg>
+<div class="stat-n" style="margin-top: 10px; font-family: 'Instrument Serif', serif; font-size: 52px; line-height: 1">37</div>
+<div style="margin-top: 6px; font-size: 13px; font-weight: 500; color: #F5B83D">take effect Jan 1, in 34 days</div>
+</div>
+<div class="stat" style="background: #FCF1D6; border-radius: 16px; padding: 20px; color: #7A5306">
+<span class="ic i-county" style="width: 24px; height: 24px"></span>
+<div class="stat-n" style="margin-top: 10px; font-family: 'Instrument Serif', serif; font-size: 52px; line-height: 1; color: #16181D">3 <span style="font-size: 26px; color: #7A5306">of 159</span></div>
+<div style="margin-top: 6px; font-size: 13px; font-weight: 500">counties tracked, pilot metro</div>
+</div>
+<div class="stat" style="background: #FBE8EF; border-radius: 16px; padding: 20px; color: #A02A58">
+<span class="ic i-city" style="width: 24px; height: 24px"></span>
+<div class="stat-n" style="margin-top: 10px; font-family: 'Instrument Serif', serif; font-size: 52px; line-height: 1; color: #16181D">9</div>
+<div style="margin-top: 6px; font-size: 13px; font-weight: 500">cities tracked inside them</div>
+</div>
+</div>
+
+<div class="cols" style="display: flex; flex-wrap: wrap; gap: 40px; margin-top: 40px; align-items: flex-start">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 44px">
+
+<section>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px">
+<h2 class="h2" style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 36px">Inside Georgia</h2>
+<div style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border: 1px solid #E7E6E1; border-radius: 999px; background: #FFFFFF; position: relative">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B7080" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<label for="pf" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Find a county or city</label>
+<input id="pf" placeholder="Find a county or city" style="width: 180px; border: 0; outline: none; background: transparent; font-size: 14px">
+</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E7E6E1; border-radius: 16px; overflow: hidden">
+<sc-for list="{{counties}}" as="c" hint-placeholder-count="6">
+<div style="border-top: {{c.topBorder}}">
+<sc-if value="{{c.tracked}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{c.toggle}}" aria-expanded="{{c.exp}}" style="width: 100%; min-height: 60px; padding: 10px 18px; border: 0; background: {{c.rowBg}}; display: flex; align-items: center; gap: 14px; text-align: left; color: #16181D">
+<span style="width: 36px; height: 36px; flex: none; border-radius: 10px; background: #F5B83D; color: #16181D; display: grid; place-items: center"><span class="ic i-county" style="width: 20px; height: 20px"></span></span>
+<span style="flex: 1; min-width: 0"><span style="display: block; font-size: 16px; font-weight: 600">{{c.name}}</span><span style="display: block; margin-top: 2px; font-size: 12px; color: #6B7080">{{c.note}}</span></span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px">{{c.count}} laws</span>
+<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B7080" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="transform: rotate({{c.rot}})"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+<sc-if value="{{c.open}}" hint-placeholder-val="{{ false }}">
+<div class="cities" style="padding: 4px 18px 14px 68px; background: {{c.rowBg}}; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px">
+<sc-for list="{{c.cities}}" as="t" hint-placeholder-count="3">
+<a href="{{t.href}}" style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: #FFFFFF; border: 1px solid #F2D3DF">
+<span style="width: 24px; height: 24px; flex: none; border-radius: 7px; background: #C93A6E; color: #FFFFFF; display: grid; place-items: center"><span class="ic i-city" style="width: 14px; height: 14px"></span></span>
+<span style="flex: 1; font-size: 14px; font-weight: 500">{{t.name}}</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A02A58">{{t.count}}</span>
+</a>
+</sc-for>
+</div>
+</sc-if>
+</sc-if>
+<sc-if value="{{c.untracked}}" hint-placeholder-val="{{ false }}">
+<div style="min-height: 60px; padding: 10px 18px; display: flex; align-items: center; gap: 14px; color: #6B7080">
+<span style="width: 36px; height: 36px; flex: none; border-radius: 10px; background: #F3F1EA; display: grid; place-items: center"><span class="ic i-county" style="width: 20px; height: 20px"></span></span>
+<span style="flex: 1"><span style="display: block; font-size: 16px; font-weight: 500; color: #16181D">{{c.name}}</span><span style="display: block; margin-top: 2px; font-size: 12px">{{c.note}}</span></span>
+<a href="#request" style="font-size: 13px; font-weight: 600; color: #3E3EA8">Request</a>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+<a href="#all" style="display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 600; color: #3E3EA8">All 159 counties</a>
+</section>
+
+<section id="topics">
+<h2 class="h2" style="margin: 0 0 4px; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 36px">Housing and taxes led 2026</h2>
+<p style="margin: 0 0 18px; font-size: 14px; color: #6B7080">Laws passed in 2026 by topic, all levels inside Georgia</p>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="6">
+<a class="bar" href="#topic" style="display: grid; grid-template-columns: 170px minmax(0, 1fr) 44px; align-items: center; gap: 14px; font-size: 14px">
+<span style="display: flex; align-items: center; gap: 10px"><span style="width: 30px; height: 30px; flex: none; border-radius: 9px; background: #E3F4F2; color: #0A6B60; display: grid; place-items: center"><span class="ic i-{{b.icon}}" style="width: 17px; height: 17px"></span></span>{{b.name}}</span>
+<span style="height: 24px; background: #EFEEE9; border-radius: 7px; overflow: hidden"><span style="display: block; height: 100%; width: {{b.pct}}; background: {{b.fill}}; border-radius: 7px"></span></span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; text-align: right">{{b.n}}</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px">
+<h2 class="h2" style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 36px">Latest inside Georgia</h2>
+<a href="Main.dc.html" style="font-size: 14px; font-weight: 600; color: #3E3EA8">Open in feed</a>
+</div>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{latest}}" as="l" hint-placeholder-count="4">
+<a class="latest-row" href="Law.dc.html" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 14px 0; border-top: 1px solid #E7E6E1">
+<span style="width: 40px; height: 40px; flex: none; border-radius: 12px; background: {{l.solid}}; color: {{l.ink}}; display: grid; place-items: center"><span class="ic i-{{l.icon}}" style="width: 22px; height: 22px"></span></span>
+<span class="latest-t" style="flex: 1 1 300px; min-width: 0"><span style="display: block; font-size: 12px; font-weight: 600; color: {{l.deep}}">{{l.where}}</span><span class="latest-h" style="display: block; margin-top: 2px; font-family: 'Instrument Serif', serif; font-size: 23px; line-height: 1.2">{{l.title}}</span></span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6B7080">{{l.when}}</span>
+</a>
+</sc-for>
+</div>
+</section>
+</div>
+
+<aside class="rail-r" style="flex: 1 1 300px; max-width: 360px; display: flex; flex-direction: column; gap: 16px">
+<section id="calendar" style="background: #FFFFFF; border: 1px solid #E7E6E1; border-radius: 16px; padding: 20px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 26px">January 2027</h2>
+<span style="font-size: 12px; color: #6B7080">Takes effect</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-top: 14px; font-size: 11px; color: #6B7080; text-align: center">
+<span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-top: 6px">
+<sc-for list="{{days}}" as="d" hint-placeholder-count="36">
+<div style="height: 40px; border-radius: 9px; background: {{d.bg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: {{d.fg}}">
+<span>{{d.n}}</span>
+<span style="display: flex; gap: 2px; height: 5px"><sc-for list="{{d.dots}}" as="c" hint-placeholder-count="0"><span style="width: 5px; height: 5px; border-radius: 50%; background: {{c.hue}}"></span></sc-for></span>
+</div>
+</sc-for>
+</div>
+<p style="margin: 14px 0 0; font-size: 13px; color: #6B7080; line-height: 1.5">37 laws take effect Jan 1: state, DeKalb County and Decatur.</p>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E7E6E1; border-radius: 16px; padding: 20px">
+<h2 style="margin: 0 0 10px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7080">Local coverage</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.5">County and city laws come from each council's own records. Untracked places show state and federal laws only.</p>
+<button onClick="{{toggleWhy}}" aria-expanded="{{whyExp}}" style="width: 100%; margin-top: 10px; min-height: 40px; padding: 0; border: 0; border-top: 1px solid #EFEEE9; background: none; display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 500; color: #16181D">Why some places say coming soon<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B7080" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="transform: rotate({{whyRot}})"><path d="M6 9l6 6 6-6"></path></svg></button>
+<sc-if value="{{whyOpen}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0 0 6px; font-size: 13px; line-height: 1.55; color: #3D404A">Each council publishes its records differently. A place goes live once its records can be read reliably and checked against the official minutes.</p>
+</sc-if>
+<a href="#request" style="margin-top: 10px; height: 44px; display: grid; place-items: center; border-radius: 999px; background: #0B7F72; color: #FFFFFF; font-size: 14px; font-weight: 600">Request your city</a>
+</section>
+</aside>
+</div>
+</main>
+%%FOOTER%%
+<sc-if value="{{sheetOpen}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{closeSheet}}" aria-label="Close" style="position: fixed; inset: 0; z-index: 20; border: 0; background: rgba(22, 24, 29, 0.45)"></button>
+<div class="fsheet" role="dialog" aria-modal="true" aria-label="{{sheetTitle}}" style="position: fixed; z-index: 21; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 48px); overflow-y: auto; box-sizing: border-box; padding: 24px; border-radius: 22px; background: #FFFFFF; box-shadow: 0 24px 60px rgba(22, 24, 29, 0.3); display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="width: 44px; height: 44px; flex: none; border-radius: 12px; background: #0B7F72; color: #FFFFFF; display: grid; place-items: center"><span class="ic i-state" style="width: 24px; height: 24px"></span></span>
+<div style="flex: 1">
+<h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 30px; line-height: 1.05">{{sheetTitle}}</h2>
+<p style="margin: 2px 0 0; font-size: 13px; color: #6B7080">Saved on this device only</p>
+</div>
+<button onClick="{{closeSheet}}" aria-label="Close" style="width: 44px; height: 44px; border: 0; border-radius: 999px; background: #F3F1EA; display: grid; place-items: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16181D" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px">
+<legend style="padding: 0 0 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7080">What to include</legend>
+<sc-for list="{{scopeOpts}}" as="o" hint-placeholder-count="3">
+<button role="radio" aria-checked="{{o.checked}}" onClick="{{o.pick}}" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; border: {{o.border}}; background: {{o.bg}}; text-align: left; color: #16181D">
+<span style="width: 18px; height: 18px; flex: none; box-sizing: border-box; border-radius: 50%; border: {{o.dot}}"></span>
+<span><span style="display: block; font-size: 15px; font-weight: 600">{{o.title}}</span><span style="display: block; margin-top: 2px; font-size: 13px; color: #6B7080">{{o.desc}}</span></span>
+</button>
+</sc-for>
+</fieldset>
+<fieldset style="margin: 0; padding: 0; border: 0">
+<legend style="padding: 0 0 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7080">Topics</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{topicOpts}}" as="t" hint-placeholder-count="7">
+<button onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" style="display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px 0 10px; border-radius: 999px; border: 1px solid {{t.border}}; background: {{t.bg}}; color: {{t.fg}}; font-size: 13px; font-weight: 500"><span class="ic i-{{t.icon}}" style="width: 14px; height: 14px"></span>{{t.name}}</button>
+</sc-for>
+</div>
+</fieldset>
+<fieldset style="margin: 0; padding: 0; border: 0">
+<legend style="padding: 0 0 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7080">Alerts</legend>
+<div class="seg" role="radiogroup" aria-label="Alerts" style="display: flex; gap: 2px; padding: 4px; background: #EFEEE9; border-radius: 999px">
+<sc-for list="{{alertOpts}}" as="a" hint-placeholder-count="3">
+<button role="radio" aria-checked="{{a.checked}}" onClick="{{a.pick}}" style="flex: 1; height: 36px; padding: 0 10px; border-radius: 999px; border: 1px solid {{a.border}}; background: {{a.bg}}; color: {{a.fg}}; font-size: 13px; font-weight: 500">{{a.label}}</button>
+</sc-for>
+</div>
+</fieldset>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 4px; border-top: 1px solid #EFEEE9">
+<sc-if value="{{gaFollowing}}" hint-placeholder-val="{{ false }}"><button onClick="{{unfollowGa}}" style="height: 44px; padding: 0 12px; border: 0; background: none; color: #A02A58; font-size: 14px; font-weight: 600">Unfollow</button></sc-if>
+<span style="flex: 1"></span>
+<button onClick="{{closeSheet}}" style="height: 44px; padding: 0 18px; border: 1px solid #E7E6E1; border-radius: 999px; background: #FFFFFF; font-size: 14px; font-weight: 600">Cancel</button>
+<button onClick="{{saveSheet}}" style="height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: #0B7F72; color: #FFFFFF; font-size: 14px; font-weight: 600">{{saveLabel}}</button>
+</div>
+</div>
+</sc-if>
+%%TOAST%%
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"demo":{"editor":"enum","options":["page","sheet"],"default":"page"},"$preview":{"width":1440,"height":2080}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const demo = props.demo === 'sheet';
+    this.state = { data: this.loadStore(), open: { dekalb: true }, why: false, toast: null, sheet: demo, draft: { scope: 'applies', topics: [], alerts: 'passed' } };
+  }
+%%STORE%%
+  renderVals() {
+    const o = this.state.open;
+    const C = [
+      { key: 'dekalb', name: 'DeKalb County', note: 'Tracked · 6 cities', count: 19, tracked: true, cities: [['Decatur', 8, '#decatur'], ['Tucker', 5, '#tucker'], ['Brookhaven', 6, '#brookhaven'], ['Dunwoody', 4, '#dunwoody'], ['Chamblee', 3, '#chamblee'], ['Doraville', 2, '#doraville']] },
+      { key: 'fulton', name: 'Fulton County', note: 'Tracked · 2 cities', count: 24, tracked: true, cities: [['Atlanta', 31, '#atlanta'], ['Sandy Springs', 9, '#sandy']] },
+      { key: 'cobb', name: 'Cobb County', note: 'Tracked · 1 city', count: 15, tracked: true, cities: [['Marietta', 7, '#marietta']] },
+      { key: 'gwinnett', name: 'Gwinnett County', note: 'Coming soon', tracked: false },
+      { key: 'chatham', name: 'Chatham County', note: 'Coming soon', tracked: false },
+      { key: 'athens', name: 'Athens-Clarke County', note: 'Consolidated city-county · coming soon', tracked: false }
+    ];
+    const counties = C.map((c, i) => {
+      const isOpen = !!o[c.key];
+      return { name: c.name, note: c.note, count: c.count, tracked: c.tracked, untracked: !c.tracked, open: isOpen, exp: isOpen ? 'true' : 'false', rot: isOpen ? '180deg' : '0deg', rowBg: isOpen ? '#FFFBF0' : '#FFFFFF', topBorder: i === 0 ? '0' : '1px solid #EFEEE9', cities: (c.cities || []).map(([name, count, href]) => ({ name, count, href })), toggle: () => this.setState({ open: { ...this.state.open, [c.key]: !this.state.open[c.key] } }) };
+    });
+    const TOP = [['Housing', 'housing', 64], ['Taxes', 'taxes', 58], ['Transportation', 'transportation', 47], ['Public safety', 'safety', 41], ['Health', 'health', 38], ['Education', 'education', 33]];
+    const bars = TOP.map(([name, icon, n], i) => ({ name, icon, n, pct: Math.round((n / 64) * 100) + '%', fill: i < 2 ? '#0B7F72' : '#7CC4BA' }));
+    const latest = [
+      { where: 'County · DeKalb', icon: 'county', solid: '#F5B83D', ink: '#16181D', deep: '#7A5306', title: 'Tree canopy replanting fee update', when: 'Nov 25' },
+      { where: 'City · Tucker', icon: 'city', solid: '#C93A6E', ink: '#FFFFFF', deep: '#A02A58', title: 'Sidewalk dining permits move online', when: 'Nov 24' },
+      { where: 'City · Decatur', icon: 'city', solid: '#C93A6E', ink: '#FFFFFF', deep: '#A02A58', title: 'Accessory dwelling units allowed by right', when: 'Nov 18' },
+      { where: 'State · Georgia', icon: 'state', solid: '#0B7F72', ink: '#FFFFFF', deep: '#0A6B60', title: 'School supply sales tax holiday', when: 'May 6' }
+    ];
+    const dots = { 1: ['#0E9384', '#E0A21B', '#D6457A'], 15: ['#E0A21B'] };
+    const days = [];
+    for (let i = 0; i < 36; i++) {
+      const n = i - 4;
+      const real = n >= 1 && n <= 31;
+      const ds = real && dots[n] ? dots[n].map((hue) => ({ hue })) : [];
+      days.push({ n: real ? n : '', dots: ds, bg: n === 1 ? '#FCF1D6' : (real && ds.length ? '#F3F1EA' : 'transparent'), fg: real ? '#16181D' : 'transparent' });
+    }
+    const follows = this.state.data.follows;
+    const gaF = follows.find((f) => f.id === 'p-ga');
+    const dr = this.state.draft;
+    const setDraft = (patch) => this.setState({ draft: { ...this.state.draft, ...patch } });
+    const SO = [['applies', 'Laws that apply in Georgia', 'State laws plus federal laws'], ['only', 'Only Georgia’s own laws', 'Laws passed by the General Assembly'], ['inside', 'Georgia and everything inside it', 'State laws plus every tracked county and city']];
+    const scopeOpts = SO.map(([k, title, desc]) => { const on = dr.scope === k; return { title, desc, checked: on ? 'true' : 'false', border: on ? '2px solid #0B7F72' : '1px solid #E7E6E1', bg: on ? '#E3F4F2' : '#FFFFFF', dot: on ? '6px solid #0B7F72' : '2px solid #C9C7BF', pick: () => setDraft({ scope: k }) }; });
+    const TOPS = [['All topics', null], ['Housing', 'housing'], ['Taxes', 'taxes'], ['Transportation', 'transportation'], ['Health', 'health'], ['Education', 'education'], ['Public safety', 'safety']];
+    const topicOpts = TOPS.map(([name, icon]) => { const on = icon === null ? dr.topics.length === 0 : dr.topics.includes(name); return { name, icon: icon || 'state', pressed: on ? 'true' : 'false', border: on ? '#16181D' : '#E7E6E1', bg: on ? '#16181D' : '#FFFFFF', fg: on ? '#FFFFFF' : '#16181D', pick: () => { if (icon === null) return setDraft({ topics: [] }); const t = this.state.draft.topics; setDraft({ topics: t.includes(name) ? t.filter((x) => x !== name) : t.concat([name]) }); } }; });
+    const AO = [['feed', 'In feed only'], ['passed', 'When passed'], ['effect', 'When in effect']];
+    const alertOpts = AO.map(([k, label]) => { const on = dr.alerts === k; return { label, checked: on ? 'true' : 'false', border: on ? '#E7E6E1' : 'transparent', bg: on ? '#FFFFFF' : 'transparent', fg: on ? '#16181D' : '#6B7080', pick: () => setDraft({ alerts: k }) }; });
+    return {
+      followCount: follows.length,
+      gaFollowing: !!gaF,
+      gaNotFollowing: !gaF,
+      gfLabel: gaF ? 'Following Georgia' : 'Follow Georgia',
+      gfBg: gaF ? '#FFFFFF' : '#F5B83D',
+      gfFg: gaF ? '#0A6B60' : '#16181D',
+      openSheet: () => this.setState({ sheet: true, draft: gaF ? { scope: gaF.scope, topics: (gaF.topics || []).slice(), alerts: gaF.alerts } : { scope: 'applies', topics: [], alerts: 'passed' } }),
+      closeSheet: () => this.setState({ sheet: false }),
+      sheetOpen: !!this.state.sheet,
+      sheetTitle: gaF ? 'Following Georgia' : 'Follow Georgia',
+      saveLabel: gaF ? 'Save' : 'Follow',
+      scopeOpts,
+      topicOpts,
+      alertOpts,
+      saveSheet: () => { const dd = this.state.draft; this.change(gaF ? 'Updated Georgia' : 'Following Georgia', (n) => { n.follows = n.follows.filter((f) => f.id !== 'p-ga'); n.follows.push({ id: 'p-ga', kind: 'place', pk: 'ga', name: 'Georgia', level: 'State', scope: dd.scope, topics: dd.topics.slice(), alerts: dd.alerts }); }); },
+      unfollowGa: () => this.change('Unfollowed Georgia', (n) => { n.follows = n.follows.filter((f) => f.id !== 'p-ga'); }),
+      hasToast: !!this.state.toast,
+      toastText: this.state.toast ? this.state.toast.text : '',
+      undo: () => this.undoChange(),
+      counties,
+      bars,
+      latest,
+      days,
+      whyOpen: this.state.why,
+      whyExp: this.state.why ? 'true' : 'false',
+      whyRot: this.state.why ? '180deg' : '0deg',
+      toggleWhy: () => this.setState({ why: !this.state.why })
+    };
+  }
+}
+</script>
+</body>
+</html>
